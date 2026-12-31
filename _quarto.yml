@@ -1,0 +1,63 @@
+project:
+  type: website
+
+website:
+  title: "Lucas Eckert"
+  description: "Lucas Eckert, PhD candidate in evolutionary ecology and genomics at McGill University."
+  favicon: images/logo.png
+  open-graph: true
+
+  # Banner above the menu. Edit the text for new papers, or delete this block to remove it.
+  announcement:
+    content: "**New paper in Current Biology:** Source population identity predicts success better than environmental matching in stickleback introductions. [Read it!](https://doi.org/10.1016/j.cub.2026.10.070){.banner-button}"
+    dismissable: true
+    type: light
+    position: above-navbar
+
+  # Pages not rebuilt yet link to the current Google Site.
+  # As each one is made here, swap its URL for the file, e.g. research.qmd
+  navbar:
+    logo: images/logo.png
+    logo-alt: "Cartoon stickleback head"
+    pinned: true  # keeps the menu visible while scrolling
+    collapse-below: lg
+    search: false
+    right:
+      - text: Home
+        href: index.qmd
+      - text: Research
+        href: https://www.lucaseckert.ca/research
+      - text: Highlights
+        href: https://www.lucaseckert.ca/highlights
+      - text: Publications
+        href: https://www.lucaseckert.ca/publications
+      - text: Interests
+        href: https://www.lucaseckert.ca/interests
+      - text: Photos
+        menu:
+          - text: Fieldwork
+            href: https://www.lucaseckert.ca/photos/fieldwork
+          - text: Birds
+            href: https://www.lucaseckert.ca/photos/birds
+          - text: Macro
+            href: https://www.lucaseckert.ca/photos/macro
+          - text: Film
+            href: https://www.lucaseckert.ca/photos/film
+
+  page-footer:
+    border: false
+    left: "[McGill University](https://www.mcgill.ca/) | [Department of Biology](https://www.mcgill.ca/biology/) | [Barrett Lab](https://www.barrettlab.ca/)"
+    right: |
+      [![iNaturalist](/images/icons/inaturalist.png)](https://www.inaturalist.org/people/3944958)
+      [![eBird](/images/icons/ebird.png)](https://ebird.org/profile/MTM2OTEzMg/CA)
+      [![GitHub](/images/icons/github.png)](https://github.com/lucaseckert)
+      [![Google Scholar](/images/icons/google-scholar.png)](https://scholar.google.com/citations?user=kuzOpLMAAAAJ&hl=en)
+      [![ORCID](/images/icons/orcid.png)](https://orcid.org/0000-0003-3718-773X)
+      [![Bluesky](/images/icons/bluesky.png)](https://bsky.app/profile/lucaseckert.bsky.social)
+      [![Email](/images/icons/email.png)](mailto:lucas.eckert@mail.mcgill.ca)
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    toc: false
+    include-after-body: _site-scripts.html

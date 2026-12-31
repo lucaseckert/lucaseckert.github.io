@@ -1,0 +1,245 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+
+// Colours taken from the stickleback logo
+$olive: #4b4a00;
+$ink: #25261a;
+$divider: #d3d3d3;
+$banner-bg: #f3f3f3;
+
+// Widest the page content gets; raise it for smaller side margins
+$content-width: 1200px;
+
+$font-family-sans-serif: "Lato", Arial, sans-serif;
+$body-color: $ink;
+$link-color: $olive;
+$navbar-bg: #ffffff;
+$navbar-fg: $ink;
+$navbar-hl: $olive;
+$footer-bg: #ffffff;
+$footer-fg: $ink;
+
+/*-- scss:rules --*/
+body { font-size: 1.125rem; line-height: 1.6; }
+
+.navbar-logo { max-height: 34px; }
+.navbar .nav-link.active { font-weight: 700; }
+.navbar .nav-link { padding-block: 0.4rem; }
+// Menu bar height: space above and below the menu
+#quarto-header > .navbar { padding-block: 0.25rem; }
+.navbar .navbar-brand { padding-block: 0; }
+
+// Fine line under the menu bar once the page is scrolled
+#quarto-header { transition: box-shadow 0.2s; }
+.scrolled #quarto-header { box-shadow: 0 1px 0 $divider; }
+
+// Announcement banner: centred text, fine line between it and the menu
+#quarto-announcement {
+  position: relative;
+  padding: 0.6rem 3rem;
+  border: 0;
+  border-bottom: 1px solid $divider;
+  background: $banner-bg;
+  color: $ink;
+  font-size: 0.85rem;
+
+  .quarto-announcement-content { margin: 0 auto; text-align: center; }
+  .quarto-announcement-action { position: absolute; top: 0.8rem; right: 1rem; }
+
+  .banner-button {
+    display: inline-block;
+    margin-left: 0.75rem;
+    padding: 0.15rem 0.85rem;
+    border: 1px solid $olive;
+    border-radius: 6px;
+    background: transparent;
+    color: $olive;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover, &:focus-visible { background: $olive; color: #fff; }
+  }
+}
+
+.content-band {
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+// Quarto sets its own top padding on page sections, so these need the id to win
+#quarto-content > .hero, #quarto-content > .research { padding-top: 0; }
+#quarto-content > .summary { padding-block: 2.5rem; }
+
+// Fine divider lines above and below the about section, inset to the content width
+.about::before, .about::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 1px;
+  background: $divider;
+}
+#quarto-content > .about { padding-block: 0 1rem; }
+
+/* Photo header */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(280px, 44vh, 440px);
+  overflow: hidden;
+  background: #35371f;
+
+  p { margin: 0; }
+  > p, > .quarto-figure { position: absolute; inset: 0; }
+
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 1.5rem;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35); // Keeps the text readable without darkening the photo
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.75rem, 9vw, 5.25rem);
+    font-weight: 900;
+    line-height: 1.05;
+  }
+
+  p { font-size: clamp(1.05rem, 2.5vw, 1.3rem); font-weight: 700; }
+  p + p { margin-top: 0.35rem; }
+}
+
+/* Research summary */
+.summary p {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* Portrait and Bluesky post */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  gap: 2.5rem 3rem;
+
+  .portrait { width: 100%; }
+  p { margin-bottom: 0.4rem; }
+  .about-photo > p:last-child { margin-bottom: 0; }
+}
+
+.bluesky-post {
+  max-width: 600px;
+  transform-origin: 0 0;
+  .bluesky-embed, iframe { margin: 0 !important; }
+}
+
+// Side by side: the portrait fills whatever height the post leaves above the text,
+// so both columns start and end level
+@media (min-width: 768px) {
+  .about-photo { display: flex; flex-direction: column; }
+  .about-photo > :first-child {
+    position: relative;
+    flex: 1;
+    min-height: 22rem;
+    margin-bottom: 1rem;
+  }
+  .about-photo .portrait {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 50%;
+  }
+}
+
+/* Footer: affiliations on the left, profile icons on the right */
+.footer .nav-footer {
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 1.5rem !important; // Quarto sets its own side padding
+  align-items: center;
+  font-size: 1.15rem;
+
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  .nav-footer-left a:hover { text-decoration: underline; }
+  .nav-footer-center { display: none; }
+  .nav-footer-left, .nav-footer-right { flex: 1 1 0; margin: 0; padding: 0; font-size: 1.1rem; }
+  .nav-footer-right p { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .nav-footer-right img { display: block; width: 40px; height: 40px; object-fit: cover; }
+  .nav-footer-right img[alt="ORCID"] { border-radius: 50%; }
+
+  // Icons lift and grow a little on hover or keyboard focus
+  .nav-footer-right img { transition: transform 0.2s ease-out; }
+  .nav-footer-right a:hover img, .nav-footer-right a:focus-visible img { transform: translateY(-4px) scale(1.18); }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-footer-right img { transition: none; }
+    .nav-footer-right a:hover img, .nav-footer-right a:focus-visible img { transform: none; }
+  }
+}
+
+/* Research themes */
+.research {
+  h2 { margin: 0 0 1.5rem; border: 0; font-size: 2rem; font-weight: 900; }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.research-card {
+  position: relative;
+
+  figure, .quarto-figure, > p { margin: 0; }
+
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: filter 0.2s;
+  }
+
+  // Tints photos that have a plain white background so their edges show
+  p:has(.on-white), figure:has(.on-white) { background: #eceade; }
+  .on-white { display: block; mix-blend-mode: multiply; }
+
+  h3 { margin: 1rem 0 0.4rem; font-size: 1.3rem; font-weight: 700; }
+  h3 a { font-weight: inherit; text-decoration: none; }
+  // Makes the whole card clickable
+  h3 a::after { content: ""; position: absolute; inset: 0; }
+
+  &:hover img { filter: brightness(1.1); }
+  &:hover h3 a, h3 a:focus-visible { text-decoration: underline; }
+}
+
+/* Phones and small tablets */
+@media (max-width: 767.98px) {
+  #quarto-announcement .banner-button { margin: 0.4rem 0 0; }
+  .content-band { padding: 2.5rem 1.25rem; }
+  .about, .cards { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .footer .nav-footer {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-inline: 1rem !important;
+    text-align: center;
+
+    .nav-footer-right p { gap: 0.6rem; }
+    .nav-footer-right img { width: 36px; height: 36px; }
+  }
+}
