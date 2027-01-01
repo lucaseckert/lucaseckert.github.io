@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1d75f32d1aef448c7f3dd4a1c1d2e35f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-efd87394d3262fed51dcb9d0238a0d9a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -229,8 +229,6 @@ window.Quarto = {
     
     <button type="button" data-tag="haida-gwaii" aria-pressed="false">Haida Gwaii</button>
     
-    <button type="button" data-tag="other" aria-pressed="false">Other</button>
-    
   </div>
 </div>
 <p class="pub-count" role="status"></p>
@@ -270,7 +268,7 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-tags="other">
+    <li class="pub" data-tags="">
       <span class="pub-year">Accepted</span>
       <div class="pub-text">
         <p class="pub-journal">FACETS</p>
@@ -414,7 +412,7 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-tags="other" data-first="">
+    <li class="pub" data-tags="" data-first="">
       <span class="pub-year">2025</span>
       <div class="pub-text">
         <p class="pub-journal">Evolution</p>
@@ -450,7 +448,7 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-tags="other">
+    <li class="pub" data-tags="">
       <span class="pub-year">2023</span>
       <div class="pub-text">
         <p class="pub-journal">Fisheries Research</p>
@@ -466,9 +464,6 @@ window.Quarto = {
 </section>
 
 <div class="listing-no-matching d-none">No matching items</div>
-</div>
-<div class="pub-note">
-<p>* indicates equal authorship</p>
 </div>
 <div class="pub-cover">
 <p><a href="https://doi.org/10.1093/evolut/qpaf062"><img src="evolution-cover.jpg" class="img-fluid" alt="Cover of the July 2025 issue of Evolution, with a close-up of a fish's eye beside its newly hatched young"></a></p>
@@ -500,8 +495,8 @@ window.Quarto = {
   if (name && home) name.href = home.href;
 })();
 
-// Keeps the footer tucked away at the bottom of the window, with only a small tab showing.
-// Hovering or clicking the tab slides it up, and it is always open at the end of the page.
+// Keeps the footer tucked away at the bottom of the window, with only a round "i" button showing.
+// Hovering or clicking the button slides it up, and it is always open at the end of the page.
 // The sliding is in styles.scss; without this script the footer is just at the end of the page.
 // Waits for the whole page, as Quarto puts the footer after this script.
 addEventListener("DOMContentLoaded", () => {
@@ -510,7 +505,8 @@ addEventListener("DOMContentLoaded", () => {
   const tab = document.createElement("button");
   tab.type = "button";
   tab.className = "footer-tab";
-  tab.textContent = "Connect";
+  tab.setAttribute("aria-label", "Affiliations and contact links");
+  tab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="1.7"/><rect x="10.6" y="10" width="2.8" height="9" rx="1.4"/></svg>';
   footer.prepend(tab);
   const open = (on) => {
     footer.classList.toggle("open", on);
