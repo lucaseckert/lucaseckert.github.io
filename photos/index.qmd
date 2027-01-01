@@ -1,5 +1,5 @@
 ---
-pagetitle: "Photos – Lucas Eckert"
+pagetitle: "Photos"
 page-layout: custom
 body-classes: lake-100
 image: headers/fieldwork.jpg

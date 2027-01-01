@@ -1,5 +1,5 @@
 ---
-pagetitle: "Highlights – Lucas Eckert"
+pagetitle: "Highlights"
 page-layout: custom
 body-classes: lake-25
 image: hero-highlights.jpg

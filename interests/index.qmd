@@ -1,5 +1,5 @@
 ---
-pagetitle: "Interests – Lucas Eckert"
+pagetitle: "Interests"
 page-layout: custom
 body-classes: lake-75
 image: hero-interests.jpg

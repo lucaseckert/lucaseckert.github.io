@@ -1,5 +1,5 @@
 ---
-pagetitle: "Research – Lucas Eckert"
+pagetitle: "Research"
 page-layout: custom
 body-classes: lake-0
 image: hero-research.jpg

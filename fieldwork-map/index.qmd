@@ -1,5 +1,5 @@
 ---
-pagetitle: "Stickleback Introductions – Lucas Eckert"
+pagetitle: "Stickleback Introductions"
 page-layout: custom
 body-classes: lake-0
 image: header/hero-fieldwork.jpg
