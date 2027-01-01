@@ -1,30 +1,30 @@
 <!-- Research preview cards, taken off the homepage for now.
-     To bring them back, add this line to index.qmd:  {{< include _research-cards.qmd >}} -->
+     To bring them back, add this line to index.qmd:  {{< include home/_research-cards.qmd >}} -->
 
 ::::::: {.research .content-band}
 ## Research
 
 :::::: {.cards}
 ::: {.research-card}
-![](images/stickleback-in-hand.jpg){fig-alt="A threespine stickleback resting on an open hand"}
+![](research/photos/stickleback-in-hand.jpg){fig-alt="A threespine stickleback resting on an open hand"}
 
-### [Experimental evolution in nature](https://www.lucaseckert.ca/research)
+### [Experimental evolution in nature](research/index.qmd#experimental-evolution)
 
 Introducing populations of threespine stickleback into natural settings in Alaska and Haida Gwaii and tracking their evolutionary responses.
 :::
 
 ::: {.research-card}
-![](images/stickleback-head.jpg){.on-white fig-alt="Close-up of a stickleback's head"}
+![](research/photos/stickleback-head.jpg){.on-white fig-alt="Close-up of a stickleback's head"}
 
-### [Adaptive divergence and speciation](https://www.lucaseckert.ca/research)
+### [Adaptive divergence and speciation](research/index.qmd#divergence-speciation)
 
 Exploring how divergence among stickleback populations might influence mate choice and reproductive isolation when they are brought together.
 :::
 
 ::: {.research-card}
-![](images/fireweed.jpg){fig-alt="Pink fireweed in flower"}
+![](research/photos/fireweed.jpg){fig-alt="Pink fireweed in flower"}
 
-### [Scaling up genetic data](https://www.lucaseckert.ca/research)
+### [Scaling up genetic data](research/index.qmd#genetic-data)
 
 Compiling stickleback genetic data to explore global patterns of adaptation, and using herbarium specimens to study genetic change across taxa.
 :::

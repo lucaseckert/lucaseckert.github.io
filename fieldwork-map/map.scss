@@ -1,0 +1,214 @@
+/*-- scss:rules --*/
+#quarto-content > .fieldwork { padding-block: 2.5rem 1rem; }
+
+.fieldwork {
+  // Introduction, with a fine divider line below it
+  > p { margin-bottom: 1.75rem; padding-bottom: 1.75rem; border-bottom: 1px solid $divider; text-align: center; }
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid $olive; outline-offset: 2px; }
+  }
+}
+
+// Alaska / Haida Gwaii switch
+.fw-regions {
+  scroll-margin-top: 5rem;
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 1.75rem;
+  padding: 4px;
+  border-radius: 999px;
+  background: #ededea;
+
+  button {
+    padding: 0.35rem 1.5rem;
+    border-radius: 999px;
+    color: #5b5c50;
+    font-size: 1rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  button:hover { color: $ink; }
+  button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); color: $olive; font-weight: 700; }
+}
+
+.fw-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  height: 620px;
+  overflow: hidden;
+  border: 1px solid $divider;
+  border-radius: $radius;
+}
+
+.fw-map-box { position: relative; min-width: 0; }
+#fw-map { height: 100%; z-index: 0; font-family: inherit; }
+
+.fw-panel {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 1.25rem;
+  border-left: 1px solid $divider;
+  font-size: 0.95rem;
+  line-height: 1.5;
+
+  h2 { margin: 0 0 0.4rem; padding: 0; border: 0; font-size: 1.4rem; font-weight: 700; }
+  h3 { margin: 1.1rem 0 0.3rem; font-size: 1rem; font-weight: 700; em { float: right; font-style: normal; font-weight: 400; } }
+  p { margin: 0 0 0.75rem; }
+  img { width: 100%; margin-bottom: 0.75rem; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  li button {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.3rem 0.25rem;
+    border-bottom: 1px solid $banner-bg;
+    &:hover { background: $banner-bg; }
+    em { margin-left: auto; font-style: normal; }
+  }
+
+  i { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; }
+  i.recipient { border-radius: 2px; }
+
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 0; }
+  dt { font-weight: 400; color: #5b5c50; }
+  dd { margin: 0; text-align: right; }
+
+  .fw-small { font-size: 0.85rem; color: #5b5c50; }
+  .fw-key {
+    margin: 0.5rem 0 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid $divider;
+    li { display: flex; align-items: center; gap: 0.6rem; padding: 0.15rem 0; }
+    .open { border: 2px solid #8a8b80; }
+  }
+  .fw-land { margin: auto 0 0; }
+  .fw-back { align-self: flex-start; margin-bottom: 0.75rem; padding: 0; color: $olive; }
+}
+
+// Zoom button, over the bottom of the map
+.fieldwork .fw-button {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  padding: 0.3rem 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  color: $olive;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: background 0.2s, color 0.2s;
+  &:hover { background: $olive; color: #fff; }
+}
+
+// Round markers are source lakes, square ones are where fish were introduced
+.fieldwork .fw-marker {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  z-index: 1;
+  &.several { width: 28px; height: 28px; }
+  &.recipient { z-index: 2; }
+  &:hover, &.selected { z-index: 3; }
+
+  b {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1;
+    text-shadow: 0 0 3px #000;
+    transition: opacity 0.2s;
+  }
+
+  &.recipient b { border-radius: 4px; }
+  &.selected b { outline: 3px solid #ffd84a; }
+  &.dim b { opacity: 0.65; }
+  &.dim .fw-label { opacity: 0; }
+  &.dim:hover .fw-label { opacity: 1; }
+}
+
+.fw-label {
+  position: absolute;
+  padding: 0 0.3rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.88);
+  color: $ink;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  &.left { top: 50%; right: calc(100% + 7px); transform: translateY(-50%); }
+  &.right { top: 50%; left: calc(100% + 7px); transform: translateY(-50%); }
+  &.top { bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
+  &.bottom { top: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
+}
+
+// Satellite / Map switch, matching the region switch
+.fieldwork .fw-layers {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  color: #5b5c50;
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  label { padding: 0.1rem 0.75rem; border-radius: 999px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  label:hover { color: $ink; }
+  label:has(:checked) { background: $olive; color: #fff; }
+  label:has(:focus-visible) { outline: 2px solid $olive; outline-offset: 2px; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+}
+
+.fw-timeline {
+  display: flex;
+  margin: 2rem 0 1.5rem;
+  padding: 0;
+  border-top: 2px solid $divider;
+  list-style: none;
+
+  li { position: relative; flex: 1; margin: 0; padding: 0.9rem 0.4rem 0; font-size: 0.9rem; line-height: 1.3; text-align: center; }
+  li::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: calc(50% - 7px);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: $olive;
+  }
+  b, span { display: block; }
+}
+
+// Phones and small tablets
+@media (max-width: 767.98px) {
+  .fw-main { grid-template-columns: minmax(0, 1fr); height: auto; }
+  #fw-map { height: 55vh; }
+  .fw-label { padding: 0 0.2rem; font-size: 0.7rem; }
+  .fw-panel { border: 0; border-top: 1px solid $divider; }
+  // The timeline runs down the page on phones
+  .fw-timeline {
+    flex-direction: column;
+    margin-left: 7px;
+    border-top: 0;
+    border-left: 2px solid $divider;
+    li { display: flex; gap: 0.75rem; padding: 0.3rem 0 0.3rem 1.25rem; text-align: left; }
+    li::before { top: calc(50% - 7px); left: -8px; }
+  }
+}

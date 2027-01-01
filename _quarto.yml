@@ -4,7 +4,7 @@ project:
 website:
   title: "Lucas Eckert"
   description: "Lucas Eckert, PhD candidate in evolutionary ecology and genomics at McGill University."
-  favicon: images/logo.png
+  favicon: shared/logo.png
   open-graph: true
 
   # Banner above the menu. Edit the text for new papers, or delete this block to remove it.
@@ -15,9 +15,9 @@ website:
     position: above-navbar
 
   # Pages not rebuilt yet link to the current Google Site.
-  # As each one is made here, swap its URL for the file, e.g. research.qmd
+  # As each one is made here, swap its URL for the file, e.g. research/index.qmd
   navbar:
-    logo: images/logo.png
+    logo: shared/logo.png
     logo-alt: "Cartoon stickleback head"
     pinned: true  # keeps the menu visible while scrolling
     collapse-below: lg
@@ -26,7 +26,7 @@ website:
       - text: Home
         href: index.qmd
       - text: Research
-        href: https://www.lucaseckert.ca/research
+        href: research/index.qmd
       - text: Highlights
         href: https://www.lucaseckert.ca/highlights
       - text: Publications
@@ -48,16 +48,21 @@ website:
     border: false
     left: "[McGill University](https://www.mcgill.ca/) | [Department of Biology](https://www.mcgill.ca/biology/) | [Barrett Lab](https://www.barrettlab.ca/)"
     right: |
-      [![iNaturalist](/images/icons/inaturalist.png)](https://www.inaturalist.org/people/3944958)
-      [![eBird](/images/icons/ebird.png)](https://ebird.org/profile/MTM2OTEzMg/CA)
-      [![GitHub](/images/icons/github.png)](https://github.com/lucaseckert)
-      [![Google Scholar](/images/icons/google-scholar.png)](https://scholar.google.com/citations?user=kuzOpLMAAAAJ&hl=en)
-      [![ORCID](/images/icons/orcid.png)](https://orcid.org/0000-0003-3718-773X)
-      [![Bluesky](/images/icons/bluesky.png)](https://bsky.app/profile/lucaseckert.bsky.social)
-      [![Email](/images/icons/email.png)](mailto:lucas.eckert@mail.mcgill.ca)
+      [![iNaturalist](/shared/icons/inaturalist.png)](https://www.inaturalist.org/people/3944958)
+      [![eBird](/shared/icons/ebird.png)](https://ebird.org/profile/MTM2OTEzMg/CA)
+      [![GitHub](/shared/icons/github.png)](https://github.com/lucaseckert)
+      [![Google Scholar](/shared/icons/google-scholar.png)](https://scholar.google.com/citations?user=kuzOpLMAAAAJ&hl=en)
+      [![ORCID](/shared/icons/orcid.png)](https://orcid.org/0000-0003-3718-773X)
+      [![Bluesky](/shared/icons/bluesky.png)](https://bsky.app/profile/lucaseckert.bsky.social)
+      [![Email](/shared/icons/email.png)](mailto:lucas.eckert@mail.mcgill.ca)
 
 format:
   html:
-    theme: [cosmo, styles.scss]
+    theme:
+      - cosmo
+      - shared/styles.scss
+      - home/home.scss
+      - research/research.scss
+      - fieldwork-map/map.scss
     toc: false
-    include-after-body: _site-scripts.html
+    include-after-body: shared/scripts.html

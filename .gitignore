@@ -9,3 +9,6 @@
 **/*.quarto_ipynb
 
 .DS_Store
+
+# Original video footage (only the small web versions are published)
+*.mov

@@ -1,0 +1,90 @@
+/*-- scss:rules --*/
+// Quarto sets its own top padding on page sections, so this needs the id to win
+#quarto-content > .research { padding-top: 0; }
+
+// Fine divider line above the about section, inset to the content width
+.about::before {
+  content: "";
+  grid-column: 1 / -1;
+  height: 1px;
+  background: $divider;
+}
+#quarto-content > .about { padding-block: 0 2.5rem; }
+
+/* Portrait and Bluesky post */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  gap: 2.5rem 3rem;
+
+  .portrait { width: 100%; border-radius: $radius; }
+  p { margin-bottom: 0.4rem; }
+  .about-photo > p:last-child { margin-bottom: 0; }
+}
+
+.bluesky-post {
+  max-width: 600px;
+  transform-origin: 0 0;
+  .bluesky-embed, iframe { margin: 0 !important; }
+}
+
+// Side by side: the portrait fills whatever height the post leaves above the text,
+// so both columns start and end level
+@media (min-width: 768px) {
+  .about-photo { display: flex; flex-direction: column; }
+  .about-photo > :first-child {
+    position: relative;
+    flex: 1;
+    min-height: 22rem;
+    margin-bottom: 1rem;
+  }
+  .about-photo .portrait {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 50%;
+  }
+}
+
+/* Research preview cards (_research-cards.qmd, not shown for now) */
+.research {
+  h2 { margin: 0 0 1.5rem; border: 0; font-size: 2rem; font-weight: 900; }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.research-card {
+  position: relative;
+
+  figure, .quarto-figure, > p { margin: 0; }
+
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: $radius;
+    object-fit: cover;
+    transition: filter 0.2s;
+  }
+
+  // Tints photos that have a plain white background so their edges show
+  p:has(.on-white), figure:has(.on-white) { background: #eceade; }
+  .on-white { display: block; mix-blend-mode: multiply; }
+
+  h3 { margin: 1rem 0 0.4rem; font-size: 1.3rem; font-weight: 700; }
+  h3 a { font-weight: inherit; text-decoration: none; }
+  // Makes the whole card clickable
+  h3 a::after { content: ""; position: absolute; inset: 0; }
+
+  &:hover img { filter: brightness(1.1); }
+  &:hover h3 a, h3 a:focus-visible { text-decoration: underline; }
+}
+
+// Phones and small tablets
+@media (max-width: 767.98px) {
+  .about, .cards { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}

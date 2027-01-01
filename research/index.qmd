@@ -1,0 +1,114 @@
+---
+pagetitle: "Research – Lucas Eckert"
+page-layout: custom
+image: hero-research.jpg
+---
+
+:::: {.hero}
+![](hero-research.jpg){.hero-image .nolightbox alt=""}
+
+::: {.hero-text}
+# Research
+:::
+::::
+
+::: {.summary .content-band}
+My research broadly revolves around the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns resulting from that adaptive divergence.
+:::
+
+::::::::: {.topics .content-band}
+::::: {.topic}
+:::: {.topic-text}
+## Experimental evolution in nature {#experimental-evolution}
+
+Experimental manipulations in nature can provide unique insight into the process of adaptation in real time, though opportunities for such studies are rare. Fortunately, I've had the chance to be involved in a few studies doing exactly this, introducing populations of threespine stickleback into natural settings in Alaska and Haida Gwaii and tracking their evolutionary responses. Through these systems, we can explore how factors like genetic variation, demography, and environment impact the ability for populations to adapt to new environments.
+
+::: {.papers}
+Relevant publications:
+
+<details class="paper">
+<summary><span>Eckert <em>et al.</em> 2027. Current Bio</span></summary>
+
+Which populations succeed in which environments? Across our whole-lake transplants in Alaska, some stickleback populations were consistently more successful whatever the conditions, suggesting that population characteristics matter more than environmental matching. [Read the paper](https://doi.org/10.1016/j.cub.2026.10.070)
+
+</details>
+
+<details class="paper">
+<summary><span>Bolnick <em>et al.</em> 2026. Am Nat</span></summary>
+
+We tracked a tapeworm parasite and a heritable immune trait for seven years in nine newly founded stickleback populations. The populations first escaped the parasite, then infection and immunity fluctuated strongly from year to year, as expected if host and parasite were shaping each other. [Read the paper](https://doi.org/10.1086/741682)
+
+</details>
+:::
+::::
+
+:::: {.topic-side}
+![](photos/stickleback-in-hand.jpg){fig-alt="A threespine stickleback resting on an open hand"}
+
+{{< include _map-teaser.qmd >}}
+::::
+:::::
+
+::::: {.topic}
+:::: {.topic-text}
+## Adaptive divergence and speciation {#divergence-speciation}
+
+I'm also interested in how the process of adaptation can give rise to ecological divergence and contribute to speciation. Again making use of our whole-lake transplant experiment in Alaska, we've explored how divergence among stickleback populations might influence mate choice and reproductive isolation when those populations are brought together experimentally.
+
+::: {.papers}
+Relevant publications:
+
+<details class="paper">
+<summary><span>Eckert <em>et al.</em> 2026. bioRxiv</span></summary>
+
+When we brought diverged stickleback populations together in natural lakes, they showed no preference for mating with their own kind. In several lakes there were actually more hybrids than expected, which challenges our expectations of ecological speciation. [Read the paper](https://doi.org/10.64898/2026.04.28.721371)
+
+</details>
+:::
+::::
+
+![](photos/stickleback-head.jpg){.white-photo fig-alt="Close-up of a stickleback's head"}
+:::::
+
+::::: {.topic}
+:::: {.topic-text}
+## Scaling up genetic data {#genetic-data}
+
+Generating genetic data is becoming increasingly cheap and feasible, enabling efforts to compile genetic data to study patterns across broad geographic and taxonomic scales. I've been involved in several areas of research using this approach, including compiling genetic data from numerous stickleback studies to explore global patterns of adaptation and using herbarium specimens to study genetic change across taxa.
+
+::: {.papers}
+Relevant publications:
+
+<details class="paper">
+<summary><span>Eckert <em>et al.</em> 2026. New Phyt</span></summary>
+
+The world's roughly 406 million herbarium specimens are a largely untapped source of genetic data. We discuss how they could be used for genetic monitoring, understanding local extinctions, and finding the targets of selection under global change. [Read the paper](https://doi.org/10.1111/nph.70454)
+
+</details>
+
+<details class="paper">
+<summary><span>Eckert <em>et al.</em> 2026. BioScience</span></summary>
+
+Could herbarium specimens tell us how plant populations are changing genetically? We show that digitized collections could support around 162,000 measures of genetic diversity and change, covering more than 41,000 species and the past 250 years. [Read the paper](https://doi.org/10.1093/biosci/biag048)
+
+</details>
+:::
+::::
+
+![](photos/fireweed.jpg){fig-alt="Pink fireweed in flower"}
+:::::
+
+::: {.highlights-link}
+For some summaries from specific papers and projects, check out my research [Highlights](https://www.lucaseckert.ca/highlights)!
+:::
+
+::::: {.collaborators}
+## Key Collaborators {#collaborators}
+
+- [![](collaborators/rowan-barrett.jpg){alt=""} Rowan Barrett](https://www.barrettlab.ca/)
+- [![](collaborators/andrew-hendry.jpg){alt=""} Andrew Hendry](https://www.andrew-hendry.ca/)
+- [![](collaborators/katie-peichel.jpg){alt=""} Katie Peichel](https://www.ee.iee.unibe.ch/about_us/team/persons/prof_dr_peichel_catherine_katie/index_eng.html)
+- [![](collaborators/dan-bolnick.jpg){alt=""} Dan Bolnick](https://bolnicklab.wordpress.com/)
+- [![](collaborators/alison-derry.jpg){alt=""} Alison Derry](https://aquaticecoevo.uqam.ca/)
+:::::
+:::::::::

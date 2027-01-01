@@ -1,0 +1,48 @@
+---
+pagetitle: "Evolution in Nature – Lucas Eckert"
+page-layout: custom
+image: header/hero-fieldwork.jpg
+search: false
+# Not in the menu, and search engines are asked to skip it
+include-in-header:
+  text: |
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="maplibre/maplibre-gl.css">
+include-after-body:
+  text: |
+    <script type="module" src="map.js"></script>
+resources:
+  - data/*.csv
+  - maplibre/*
+  - map.js
+  - header/fish-header.*
+---
+
+:::: {.hero}
+```{=html}
+<video class="hero-image" autoplay muted loop playsinline poster="header/fish-header.jpg" aria-hidden="true" tabindex="-1">
+  <source src="header/fish-header.mp4" type="video/mp4">
+</video>
+```
+
+::: {.hero-text}
+# Evolution in Nature
+:::
+::::
+
+::::: {.fieldwork .content-band}
+How do populations evolve when they are moved somewhere new? These two sets of experiments moved threespine stickleback into lakes and ponds that had none. Choose a region, then click a lake to see where its fish went or came from.
+
+```{=html}
+<div class="fw-regions" role="group" aria-label="Region"></div>
+<div class="fw-main">
+  <div class="fw-map-box">
+    <div id="fw-map" role="region" aria-label="Map of study lakes"></div>
+    <button type="button" class="fw-button" data-zoom hidden></button>
+  </div>
+  <div class="fw-panel" aria-live="polite"></div>
+</div>
+<ol class="fw-timeline" aria-label="Timeline"></ol>
+<noscript>This map needs JavaScript to run.</noscript>
+```
+:::::

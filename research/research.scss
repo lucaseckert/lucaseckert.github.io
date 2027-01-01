@@ -1,0 +1,184 @@
+/*-- scss:rules --*/
+#quarto-content > .topics { padding-block: 0 1rem; }
+
+.topics {
+  // Fine divider line above every section
+  > * { padding-block: 2.5rem; border-top: 1px solid $divider; }
+
+  h2 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.6rem; font-weight: 700; }
+  p { margin-bottom: 1rem; }
+  // Stops the pinned menu covering a heading when it is linked to directly
+  section, h2 { scroll-margin-top: 6rem; }
+}
+
+.topic {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem 3rem;
+  align-items: start;
+
+  p:last-child { margin-bottom: 0; }
+  img { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: $radius; object-fit: cover; }
+  // Trims the faint edge line on photos with a white background
+  .white-photo { clip-path: inset(3px 0 round $radius); }
+}
+
+// Preview of the fieldwork map, under the first photo
+.topic-side {
+  display: grid;
+  gap: 1.25rem;
+  p { margin: 0; }
+}
+
+#quarto-content .map-teaser {
+  --benthic: #96e07f;
+  --limnetic: #8fd0ff;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 460 / 112;
+  border-radius: $radius;
+  background: #2a7485;
+  text-decoration: none;
+
+  svg { display: block; width: 100%; height: 100%; }
+  .land { fill: #3f4f27; stroke: #a9b77c; stroke-width: 0.8; }
+  .new-home { fill: #fff; stroke: $ink; stroke-width: 2; }
+  .benthic { --fish: var(--benthic); }
+  .limnetic { --fish: var(--limnetic); }
+  circle { fill: var(--fish); stroke: #fff; stroke-width: 2; }
+  g path { fill: none; stroke: var(--fish); stroke-width: 1.5; stroke-dasharray: 1 5; stroke-linecap: round; opacity: 0.8; }
+  use { fill: var(--fish); offset-rotate: auto; animation: swim linear infinite; }
+
+  .teaser-button {
+    position: absolute;
+    top: 50%;
+    left: 0.9rem;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+    color: $olive;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transform: translateY(-50%);
+    transition: background 0.2s, color 0.2s;
+    b { display: inline-block; font-weight: 400; transition: transform 0.2s; }
+  }
+
+  &:hover .teaser-button, &:focus-visible .teaser-button { background: $olive; color: #fff; b { transform: translateX(4px); } }
+  &:focus-visible { outline: 2px solid $olive; outline-offset: 2px; }
+}
+
+// Where the banner is narrow, it is a little taller and the button sits below the lakes
+@media (max-width: 1099.98px) {
+  #quarto-content .map-teaser {
+    aspect-ratio: 460 / 172;
+    .teaser-button { top: auto; bottom: 0.6rem; left: 0.6rem; padding: 0.25rem 0.8rem; font-size: 0.85rem; transform: none; }
+  }
+}
+
+@keyframes swim {
+  from { offset-distance: 0%; opacity: 0; }
+  12%, 88% { opacity: 1; }
+  to { offset-distance: 100%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quarto-content .map-teaser use { animation: none; offset-distance: var(--at); }
+}
+
+// Papers that open to show a short takeaway
+.papers { font-size: 1rem; > p { margin-bottom: 0.4rem; font-weight: 700; } }
+
+.paper {
+  interpolate-size: allow-keywords;
+  margin: 0 !important;
+  border-top: 1px solid $divider;
+  &:last-child { border-bottom: 1px solid $divider; }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0.25rem;
+    color: $olive;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    // Round + button that turns into an x when open
+    &::after {
+      content: "";
+      flex: none;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background:
+        linear-gradient($olive, $olive) center / 0.7rem 1.5px no-repeat,
+        linear-gradient($olive, $olive) center / 1.5px 0.7rem no-repeat,
+        #ededea;
+      transition: transform 0.2s;
+    }
+    &:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  }
+
+  &[open] summary::after { transform: rotate(45deg); }
+  > p { margin: 0; padding: 0 2rem 0.9rem 0.25rem; }
+
+  // Slides open in browsers that support it; others just open
+  &::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.25s ease, content-visibility 0.25s allow-discrete;
+  }
+  &[open]::details-content { height: auto; }
+}
+
+// Sections fade in the first time they are scrolled to (see shared/scripts.html)
+.fade-in > * { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.fade-in:not(.seen) > * { opacity: 0; transform: translateY(20px); }
+@media (prefers-reduced-motion: reduce) {
+  .paper::details-content, .paper summary::after { transition: none; }
+}
+@media print { .fade-in > * { opacity: 1 !important; transform: none !important; } }
+.highlights-link { text-align: center; p { margin: 0; } }
+
+.collaborators {
+  text-align: center;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 2rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li { width: 170px; margin: 0; }
+  a { color: inherit; font-size: 1rem; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.2s ease-out;
+  }
+
+  a:hover img, a:focus-visible img { transform: translateY(-4px) scale(1.05); }
+  @media (prefers-reduced-motion: reduce) {
+    img, a:hover img, a:focus-visible img { transition: none; transform: none; }
+  }
+}
+
+// Phones and small tablets
+@media (max-width: 767.98px) {
+  .collaborators li { width: 130px; }
+  .topic { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}

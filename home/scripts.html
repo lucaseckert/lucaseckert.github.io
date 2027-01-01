@@ -1,14 +1,4 @@
 <script>
-// Header photo scrolls at half the speed of the page, so the text seems to float over it
-(() => {
-  const photo = document.querySelector(".hero-image");
-  if (!photo || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const speed = 0.5; // 1 = photo stays still, 0 = no effect
-  const move = () => { photo.style.transform = `translateY(${Math.max(0, scrollY) * speed}px)`; };
-  addEventListener("scroll", () => requestAnimationFrame(move), { passive: true });
-  move();
-})();
-
 // Bluesky limits posts to 600px wide, so enlarge the post to fill its column
 (() => {
   const column = document.querySelector(".bluesky-column");

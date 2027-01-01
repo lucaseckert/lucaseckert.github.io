@@ -1,12 +1,13 @@
 ---
 pagetitle: "Lucas Eckert"
 page-layout: custom
-image: images/hero-moss.jpg
-include-after-body: _homepage-scripts.html
+body-classes: home
+image: home/hero-moss.jpg
+include-after-body: home/scripts.html
 ---
 
 :::: {.hero}
-![](images/hero-moss.jpg){.hero-image .nolightbox alt=""}
+![](home/hero-moss.jpg){.hero-image .nolightbox alt=""}
 
 ::: {.hero-text}
 # Lucas Eckert
@@ -23,7 +24,7 @@ My research broadly revolves around the causes and consequences of natural selec
 
 :::::: {.about .content-band}
 :::: {.about-photo}
-![](images/lucas-eckert.jpg){.portrait fig-alt="Lucas Eckert on a grassy hillside above the sea"}
+![](home/lucas-eckert.jpg){.portrait fig-alt="Lucas Eckert on a grassy hillside above the sea"}
 
 All photos on this website are my own.
 

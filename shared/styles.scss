@@ -1,4 +1,6 @@
 /*-- scss:defaults --*/
+// Styles for every page: colours, menu, banner, header photo and footer.
+// Each page's own styles are in its folder.
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
 
 // Colours taken from the stickleback logo
@@ -9,6 +11,9 @@ $banner-bg: #f3f3f3;
 
 // Widest the page content gets; raise it for smaller side margins
 $content-width: 1200px;
+
+// Rounded corners on photos and boxes
+$radius: 14px;
 
 $font-family-sans-serif: "Lato", Arial, sans-serif;
 $body-color: $ink;
@@ -29,9 +34,34 @@ body { font-size: 1.125rem; line-height: 1.6; }
 #quarto-header > .navbar { padding-block: 0.25rem; }
 .navbar .navbar-brand { padding-block: 0; }
 
+// A line slides in under menu items on hover
+.navbar-nav > .nav-item > .nav-link .menu-text {
+  background: linear-gradient($olive, $olive) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.25s ease-out;
+}
+.navbar-nav > .nav-item > .nav-link:is(:hover, :focus-visible, .active) .menu-text { background-size: 100% 2px; }
+
+// Photos menu: rounded, with a soft shadow
+.navbar .dropdown-menu {
+  padding: 0.4rem;
+  border: 0;
+  border-radius: $radius;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+
+  .dropdown-item { padding: 0.35rem 0.9rem; border-radius: 8px; }
+  .dropdown-item:hover, .dropdown-item:focus-visible { background: $banner-bg; color: $olive; }
+}
+
+// Links in the text: a light underline that darkens on hover
+#quarto-content a { text-decoration-color: rgba($olive, 0.35); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s; }
+#quarto-content a:hover { text-decoration-color: currentColor; }
+
 // Fine line under the menu bar once the page is scrolled
 #quarto-header { transition: box-shadow 0.2s; }
 .scrolled #quarto-header { box-shadow: 0 1px 0 $divider; }
+
+// The banner shows on the homepage only; delete this line to show it everywhere
+body:not(.home) #quarto-announcement { display: none; }
 
 // Announcement banner: centred text, fine line between it and the menu
 #quarto-announcement {
@@ -51,7 +81,7 @@ body { font-size: 1.125rem; line-height: 1.6; }
     margin-left: 0.75rem;
     padding: 0.15rem 0.85rem;
     border: 1px solid $olive;
-    border-radius: 6px;
+    border-radius: 999px;
     background: transparent;
     color: $olive;
     font-weight: 400;
@@ -68,18 +98,9 @@ body { font-size: 1.125rem; line-height: 1.6; }
   padding: 4rem 1.5rem;
 }
 
-// Quarto sets its own top padding on page sections, so these need the id to win
-#quarto-content > .hero, #quarto-content > .research { padding-top: 0; }
+// Quarto sets its own top padding on page sections, so this needs the id to win
+#quarto-content > .hero { padding-top: 0; }
 #quarto-content > .summary { padding-block: 2.5rem; }
-
-// Fine divider lines above and below the about section, inset to the content width
-.about::before, .about::after {
-  content: "";
-  grid-column: 1 / -1;
-  height: 1px;
-  background: $divider;
-}
-#quarto-content > .about { padding-block: 0 1rem; }
 
 /* Photo header */
 .hero {
@@ -130,43 +151,18 @@ body { font-size: 1.125rem; line-height: 1.6; }
   text-wrap: pretty;
 }
 
-/* Portrait and Bluesky post */
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
-  gap: 2.5rem 3rem;
-
-  .portrait { width: 100%; }
-  p { margin-bottom: 0.4rem; }
-  .about-photo > p:last-child { margin-bottom: 0; }
-}
-
-.bluesky-post {
-  max-width: 600px;
-  transform-origin: 0 0;
-  .bluesky-embed, iframe { margin: 0 !important; }
-}
-
-// Side by side: the portrait fills whatever height the post leaves above the text,
-// so both columns start and end level
-@media (min-width: 768px) {
-  .about-photo { display: flex; flex-direction: column; }
-  .about-photo > :first-child {
-    position: relative;
-    flex: 1;
-    min-height: 22rem;
-    margin-bottom: 1rem;
-  }
-  .about-photo .portrait {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    object-fit: cover;
-    object-position: 70% 50%;
-  }
-}
-
 /* Footer: affiliations on the left, profile icons on the right */
+// Fine divider line above the footer, inset to the content width
+.footer::before {
+  content: "";
+  display: block;
+  width: calc(100% - 3rem);
+  max-width: calc($content-width - 3rem);
+  height: 1px;
+  margin: 0 auto;
+  background: $divider;
+}
+
 .footer .nav-footer {
   max-width: $content-width;
   margin: 0 auto;
@@ -192,47 +188,11 @@ body { font-size: 1.125rem; line-height: 1.6; }
   }
 }
 
-/* Research themes */
-.research {
-  h2 { margin: 0 0 1.5rem; border: 0; font-size: 2rem; font-weight: 900; }
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-.research-card {
-  position: relative;
-
-  figure, .quarto-figure, > p { margin: 0; }
-
-  img {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    transition: filter 0.2s;
-  }
-
-  // Tints photos that have a plain white background so their edges show
-  p:has(.on-white), figure:has(.on-white) { background: #eceade; }
-  .on-white { display: block; mix-blend-mode: multiply; }
-
-  h3 { margin: 1rem 0 0.4rem; font-size: 1.3rem; font-weight: 700; }
-  h3 a { font-weight: inherit; text-decoration: none; }
-  // Makes the whole card clickable
-  h3 a::after { content: ""; position: absolute; inset: 0; }
-
-  &:hover img { filter: brightness(1.1); }
-  &:hover h3 a, h3 a:focus-visible { text-decoration: underline; }
-}
-
-/* Phones and small tablets */
+// Phones and small tablets
 @media (max-width: 767.98px) {
   #quarto-announcement .banner-button { margin: 0.4rem 0 0; }
   .content-band { padding: 2.5rem 1.25rem; }
-  .about, .cards { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .footer::before { width: calc(100% - 2.5rem); }
   .footer .nav-footer {
     flex-direction: column;
     gap: 1.25rem;
