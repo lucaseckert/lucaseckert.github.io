@@ -35,7 +35,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../shared/logo.png" rel="icon" type="image/png">
+<link href="../shared/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-48863b755ded7a62aa6915e2c8f8a40c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-1d75f32d1aef448c7f3dd4a1c1d2e35f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -153,21 +153,21 @@ ul.task-list li input[type="checkbox"] {
 <div class="topic">
 <section id="community-science" class="level2 topic-text">
 <h2 data-anchor-id="community-science">Community Science</h2>
-<p>I’ve always come at science from a natural history perspective. So how could I not love community science platforms that combine a love of nature with an interest in science? My interest in birds specifically was sparked through a research internship in undergrad, and since then birding has become a favourite pastime of mine. Following my avid engagement with <a href="https://ebird.org/profile/MTM2OTEzMg/CA">eBird</a>, I discovered <a href="https://www.inaturalist.org/people/3944958">iNaturalist</a> and found out that birds aren’t the only cool things living out there.</p>
+<p>I’ve always come at science from a natural history perspective. So how could I not love community science platforms that combine a love of nature with an interest in science? My interest in birds specifically was sparked by a research internship in undergrad, and since then birding has become a favourite pastime of mine. Following my avid engagement with <a href="https://ebird.org/profile/MTM2OTEzMg/CA">eBird</a>, I discovered <a href="https://www.inaturalist.org/people/3944958">iNaturalist</a> and found out that birds aren’t the only cool things living out there.</p>
 </section>
 <p><img src="photos/butterfly.jpg" class="img-fluid" alt="A pale butterfly feeding on yellow flowers"></p>
 </div>
 <div class="topic">
 <section id="hiking-camping" class="level2 topic-text">
 <h2 data-anchor-id="hiking-camping">Hiking &amp; Camping</h2>
-<p>No surprise that my love of nature is paired with a love of outdoor activities, most notably camping and hiking. I hope to get out every summer and find a new trail or park to explore, and have a long list of trips I want to do in the future. At the moment, I’m keen to stay local and explore all the nature that Quebec has to offer.</p>
+<p>No surprise that my love of nature is paired with a love of outdoor activities, most notably camping and hiking. I hope to get out every summer and find a new trail or park to explore, and I have a long list of trips I want to do in the future. At the moment, I’m keen to stay local and explore all the nature that Quebec has to offer.</p>
 </section>
 <p><img src="photos/camping.jpg" class="img-fluid" alt="A tent among trees at sunset, with mountains in the distance"></p>
 </div>
 <div class="topic">
 <section id="photography" class="level2 topic-text">
 <h2 data-anchor-id="photography">Photography</h2>
-<p>Photography is fun and happens to complement my other interests perfectly. I’ve always been interested in photography, but only really got into it through taking pictures of <a href="../photos/index.html#birds">birds</a>. Since then, I’ve acquired a passion for <a href="../photos/index.html#macro">macro</a> photography, for insects and other small things, and <a href="../photos/index.html#film">film</a> photography for landscapes and everything else. And check out some of my photos of <a href="../photos/index.html#fieldwork">fieldwork</a>!</p>
+<p>Photography is fun and happens to complement my other interests perfectly. I’ve always been interested in photography, but only really got into it through taking pictures of <a href="../photos/index.html#birds">birds</a>. Since then, I’ve acquired a passion for <a href="../photos/index.html#macro">macro</a> photography for insects and other small things, and <a href="../photos/index.html#film">film</a> photography for landscapes and everything else. You can also check out some of my photos from <a href="../photos/index.html#fieldwork">fieldwork</a>!</p>
 </section>
 <p><img src="photos/camera.jpg" class="img-fluid" alt="Holding a film camera in a snowy forest"></p>
 </div>
@@ -177,7 +177,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script>
-// Marks the page as scrolled, so styles.scss can add a line under the menu bar,
+// Marks the page as scrolled, so styles.scss can add a shadow under the menu bar,
 // and as past the header photo, so the fish badge can tuck into the bar
 (() => {
   const photo = document.querySelector(".hero");
@@ -188,6 +188,44 @@ ul.task-list li input[type="checkbox"] {
   addEventListener("scroll", mark, { passive: true });
   mark();
 })();
+
+// The fish badge opens the game (logo-href in _quarto.yml), but the name beside it goes to the homepage.
+// Quarto gives both the same link, so the name copies the one from the Home menu item.
+(() => {
+  const name = document.querySelector(".navbar-title")?.closest("a"), home = document.querySelector(".navbar-nav .nav-link");
+  if (name && home) name.href = home.href;
+})();
+
+// Keeps the footer tucked away at the bottom of the window, with only a small tab showing.
+// Hovering or clicking the tab slides it up, and it is always open at the end of the page.
+// The sliding is in styles.scss; without this script the footer is just at the end of the page.
+// Waits for the whole page, as Quarto puts the footer after this script.
+addEventListener("DOMContentLoaded", () => {
+  const footer = document.querySelector("footer.footer");
+  if (!footer) return;
+  const tab = document.createElement("button");
+  tab.type = "button";
+  tab.className = "footer-tab";
+  tab.textContent = "Connect";
+  footer.prepend(tab);
+  const open = (on) => {
+    footer.classList.toggle("open", on);
+    tab.setAttribute("aria-expanded", on);
+  };
+  const mark = () => footer.classList.toggle("at-end", document.documentElement.scrollHeight - innerHeight - scrollY < footer.offsetHeight * 0.6);
+  new ResizeObserver(() => {
+    footer.style.setProperty("--height", `${footer.offsetHeight}px`);
+    mark();
+  }).observe(footer);
+  new ResizeObserver(mark).observe(document.body);
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  tab.addEventListener("click", () => open(!footer.classList.contains("open")));
+  document.addEventListener("click", (event) => { if (!footer.contains(event.target)) open(false); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") open(false); });
+  open(false);
+  footer.classList.add("tucks");
+});
 
 // Fades in the research, highlights and interests page sections as they are scrolled to.
 // Sections already on screen when the page opens are left alone.
@@ -281,6 +319,24 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/lucaseckert\.github\.io\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -295,6 +351,12 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }

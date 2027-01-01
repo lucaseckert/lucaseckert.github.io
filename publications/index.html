@@ -35,7 +35,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../shared/logo.png" rel="icon" type="image/png">
+<link href="../shared/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-listing/list.min.js"></script>
 <script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-48863b755ded7a62aa6915e2c8f8a40c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-1d75f32d1aef448c7f3dd4a1c1d2e35f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -86,9 +86,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-section','listing-year','listing-journal','listing-authors','listing-theme','listing-preprint','listing-link','listing-pdf',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-title','listing-section','listing-year','listing-journal','listing-authors','listing-tags','listing-preprint','listing-link','listing-pdf',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-title","listing-section","listing-year","listing-journal","listing-authors","listing-theme","listing-preprint","listing-link","listing-pdf"],
+      searchColumns: ["listing-title","listing-section","listing-year","listing-journal","listing-authors","listing-tags","listing-preprint","listing-link","listing-pdf"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -208,19 +208,30 @@ window.Quarto = {
 <div id="listing-pub-list" class="quarto-listing quarto-listing-container-custom">
 
 <div class="pub-filters" hidden="">
-  <div class="pub-themes" role="group" aria-label="Research theme">
-    <button type="button" data-theme="" aria-pressed="true">All</button>
-    
-    <button type="button" data-theme="experimental" aria-pressed="false"><i class="pub-dot experimental"></i>Experimental evolution</button>
-    
-    <button type="button" data-theme="divergence" aria-pressed="false"><i class="pub-dot divergence"></i>Divergence &amp; speciation</button>
-    
-    <button type="button" data-theme="macrogenetics" aria-pressed="false"><i class="pub-dot macrogenetics"></i>Macrogenetics</button>
-    
-    <button type="button" data-theme="other" aria-pressed="false"><i class="pub-dot other"></i>Other</button>
-    
+  <div class="pub-modes" role="group" aria-label="Filter">
+    <button type="button" class="pub-all" aria-pressed="true">All</button>
+    <button type="button" class="pub-by-tag" aria-pressed="false" aria-expanded="false" aria-controls="pub-tags">Filter by tags<i></i></button>
   </div>
   <button type="button" class="pub-first" role="switch" aria-checked="false"><i></i>First author only</button>
+  <div class="pub-tags" id="pub-tags" role="group" aria-label="Tags" hidden="">
+    
+    <button type="button" data-tag="experimental" aria-pressed="false">Experimental evolution</button>
+    
+    <button type="button" data-tag="divergence" aria-pressed="false">Divergence &amp; speciation</button>
+    
+    <button type="button" data-tag="macrogenetics" aria-pressed="false">Macrogenetics</button>
+    
+    <button type="button" data-tag="stickleback" aria-pressed="false">Stickleback</button>
+    
+    <button type="button" data-tag="plants" aria-pressed="false">Plants</button>
+    
+    <button type="button" data-tag="alaska" aria-pressed="false">Alaska</button>
+    
+    <button type="button" data-tag="haida-gwaii" aria-pressed="false">Haida Gwaii</button>
+    
+    <button type="button" data-tag="other" aria-pressed="false">Other</button>
+    
+  </div>
 </div>
 <p class="pub-count" role="status"></p>
 
@@ -228,10 +239,10 @@ window.Quarto = {
   <h2>In review / revision</h2>
   <ul class="pubs">
     
-    <li class="pub" data-themes="macrogenetics" data-first="">
+    <li class="pub" data-tags="macrogenetics" data-first="">
       <span class="pub-year">In review</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot macrogenetics" role="img" aria-label="Macrogenetics" title="Macrogenetics"></i>Ecology Letters</p>
+        <p class="pub-journal">Ecology Letters</p>
         <h3>Linking genetic diversity to range shift dynamics</h3>
         <p class="pub-authors"><b>Lucas Eckert</b>, Isaac Eckert, Chloé Schmidt, Colin Garroway</p>
       </div>
@@ -247,10 +258,10 @@ window.Quarto = {
   <h2>Published / accepted</h2>
   <ul class="pubs">
     
-    <li class="pub" data-themes="divergence" data-first="">
+    <li class="pub" data-tags="experimental divergence stickleback alaska" data-first="">
       <span class="pub-year">Accepted</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot divergence" role="img" aria-label="Divergence &amp; speciation" title="Divergence &amp; speciation"></i>Evolution Letters</p>
+        <p class="pub-journal">Evolution Letters</p>
         <h3><a href="https://doi.org/10.64898/2026.04.28.721371">Hybrid excess upon secondary contact in replicated experimental introductions</a></h3>
         <p class="pub-authors"><b>Lucas Eckert</b>, Daniel Bolnick, Catherine Peichel, Andrew Hendry, Rowan Barrett</p>
       </div>
@@ -259,10 +270,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="other">
+    <li class="pub" data-tags="other">
       <span class="pub-year">Accepted</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot other" role="img" aria-label="Other" title="Other"></i>FACETS</p>
+        <p class="pub-journal">FACETS</p>
         <h3><a href="https://doi.org/10.32942/X2T09G">Blitz the Gap: a nation-wide effort to guide citizen science toward the needs of biodiversity science</a></h3>
         <p class="pub-authors">Katherine Hébert, Nathan Early, John Reynolds, Diane Srivastava, Brian Starzomski, Michelle Tseng, Guillaume Larocque, James Pagé, Ciara Raudsepp-Hearne, Peter Soroye, Sandra Emery, David Hunt, Pierre Rogy, Christophe Brabant, Stephen Deedes, Camila Diaz-Corzo, <b>Lucas Eckert</b>, ... Laura Pollock</p>
       </div>
@@ -271,10 +282,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="experimental" data-first="">
+    <li class="pub" data-tags="experimental stickleback alaska" data-first="">
       <span class="pub-year">2027</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot experimental" role="img" aria-label="Experimental evolution" title="Experimental evolution"></i>Current Biology</p>
+        <p class="pub-journal">Current Biology</p>
         <h3><a href="https://doi.org/10.1016/j.cub.2026.10.070">Source population identity predicts success better than environmental matching in stickleback introductions</a></h3>
         <p class="pub-authors"><b>Lucas Eckert</b>, Daniel Bolnick, Alison Derry, Grant Haines, Alexis Heckley, Åsa Lind, Catherine Peichel, Allison Roth, Natalie Steinel, Kristen Vlahiotis, Jesse Weber, Andrew Hendry, Rowan Barrett</p>
       </div>
@@ -283,10 +294,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="other">
+    <li class="pub" data-tags="stickleback alaska">
       <span class="pub-year">2026</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot other" role="img" aria-label="Other" title="Other"></i>Canadian Journal of Zoology</p>
+        <p class="pub-journal">Canadian Journal of Zoology</p>
         <h3><a href="https://doi.org/10.1139/cjz-2026-0075">Speeding up shape: the StickleSnake pipeline for automated landmarking of threespine stickleback (<em>Gasterosteus aculeatus</em>) from photographs</a></h3>
         <p class="pub-authors">Benjamin Sulser, Thomas Schiller, <b>Lucas Eckert</b>, Catherine Peichel</p>
       </div>
@@ -295,10 +306,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="other" data-first="">
+    <li class="pub" data-tags="stickleback haida-gwaii" data-first="">
       <span class="pub-year">2026</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot other" role="img" aria-label="Other" title="Other"></i>Canadian Journal of Zoology</p>
+        <p class="pub-journal">Canadian Journal of Zoology</p>
         <h3><a href="https://doi.org/10.1139/cjz-2026-0090">The combined effect of selection and drift on phenotypic change during bottlenecks</a></h3>
         <p class="pub-authors"><b>Lucas Eckert</b>, Rowan Barrett*, Andrew Hendry*, Sarah Sanderson*</p>
       </div>
@@ -307,10 +318,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="macrogenetics">
+    <li class="pub" data-tags="macrogenetics plants">
       <span class="pub-year">2026</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot macrogenetics" role="img" aria-label="Macrogenetics" title="Macrogenetics"></i>BioScience</p>
+        <p class="pub-journal">BioScience</p>
         <h3><a href="https://doi.org/10.1093/biosci/biag048">The utility of herbarium collections for genetic monitoring</a></h3>
         <p class="pub-authors">Isaac Eckert, <b>Lucas Eckert</b>, Olivia Rahn, Cameron So, Simon Joly, Laura Pollock</p>
       </div>
@@ -319,10 +330,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="macrogenetics">
+    <li class="pub" data-tags="macrogenetics plants">
       <span class="pub-year">2026</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot macrogenetics" role="img" aria-label="Macrogenetics" title="Macrogenetics"></i>Royal Botanic Gardens, Kew</p>
+        <p class="pub-journal">Royal Botanic Gardens, Kew</p>
         <h3><a href="https://www.kew.org/science/state-of-the-worlds-plants-and-fungi">State of the World’s Plants and Fungi 2026</a></h3>
         <p class="pub-authors">Antonelli <em>et al.</em> (414 authors, including <b>Lucas Eckert</b>)</p>
       </div>
@@ -331,10 +342,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="experimental">
+    <li class="pub" data-tags="experimental stickleback alaska">
       <span class="pub-year">2026</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot experimental" role="img" aria-label="Experimental evolution" title="Experimental evolution"></i>American Naturalist</p>
+        <p class="pub-journal">American Naturalist</p>
         <h3><a href="https://doi.org/10.1086/741682">Eco-evolutionary dynamics of infection and immunity in experimentally founded lake populations of threespine stickleback</a></h3>
         <p class="pub-authors">Daniel Bolnick, <b>Lucas Eckert</b>, Rowan Barrett, Emma Choi, Grant Haines, Andrew Hendry, Emily Kerns, Åsa Lind, Kathryn Milligan-McClellan, Catherine Peichel, Kristofer Sasser, Alice Thornton, Cole Wolf, Natalie Steinel, Jesse Weber</p>
       </div>
@@ -343,10 +354,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="experimental">
+    <li class="pub" data-tags="experimental stickleback alaska">
       <span class="pub-year">2026</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot experimental" role="img" aria-label="Experimental evolution" title="Experimental evolution"></i>Freshwater Biology</p>
+        <p class="pub-journal">Freshwater Biology</p>
         <h3><a href="https://doi.org/10.1111/fwb.70214">Correlates of post-introduction displacement in a conservation translocation of threespine stickleback</a></h3>
         <p class="pub-authors">Alexis Heckley, Rowan Barrett, Alison Bell, Daniel Bolnick, Francis Dinh, <b>Lucas Eckert</b>, Grant Haines, Catherine Peichel, Andrew Hendry, Kiyoko Gotanda</p>
       </div>
@@ -355,10 +366,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="other">
+    <li class="pub" data-tags="stickleback haida-gwaii">
       <span class="pub-year">2026</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot other" role="img" aria-label="Other" title="Other"></i>Evolutionary Applications</p>
+        <p class="pub-journal">Evolutionary Applications</p>
         <h3><a href="https://doi.org/10.1111/eva.70189">Contemporary evolution of an at-risk stickleback population during a severe drought</a></h3>
         <p class="pub-authors">Sarah Sanderson, <b>Lucas Eckert</b>, Rowan Barrett, Tom Reimchen, Andrew Hendry</p>
       </div>
@@ -367,10 +378,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="other">
+    <li class="pub" data-tags="plants">
       <span class="pub-year">2026</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot other" role="img" aria-label="Other" title="Other"></i>Annals of Botany</p>
+        <p class="pub-journal">Annals of Botany</p>
         <h3><a href="https://doi.org/10.1093/aob/mcag035">Random and non-random variation in flower colour along an urban-rural gradient in the introduced mustard <em>Hesperis matronalis</em></a></h3>
         <p class="pub-authors">Katherine Maunder, Kaitlyn Dawson, Lauryn Joslin, <b>Lucas Eckert</b>, Marlene Kraml, Chloë Dean-Moore, Christopher Eckert</p>
       </div>
@@ -379,10 +390,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="macrogenetics" data-first="">
+    <li class="pub" data-tags="macrogenetics plants" data-first="">
       <span class="pub-year">2026</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot macrogenetics" role="img" aria-label="Macrogenetics" title="Macrogenetics"></i>New Phytologist</p>
+        <p class="pub-journal">New Phytologist</p>
         <h3><a href="https://doi.org/10.1111/nph.70454">Using herbarium collections to study genetic responses to global change</a></h3>
         <p class="pub-authors"><b>Lucas Eckert</b>, Isaac Eckert, Olivia Rahn, Cameron So, Rowan Barrett</p>
       </div>
@@ -391,10 +402,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="other">
+    <li class="pub" data-tags="plants">
       <span class="pub-year">2025</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot other" role="img" aria-label="Other" title="Other"></i>BioControl</p>
+        <p class="pub-journal">BioControl</p>
         <h3><a href="https://doi.org/10.1007/s10526-025-10338-w">Together again: the invasive mustard <em>Hesperis matronalis</em> suffers devastating seed predation by a recently adventive specialist weevil</a></h3>
         <p class="pub-authors">David Ensing, Tyler Nelson, Chandra Moffat, Lauryn Joslin, <b>Lucas Eckert</b>, Marlene Kraml, Christopher Eckert</p>
       </div>
@@ -403,10 +414,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="other" data-first="">
+    <li class="pub" data-tags="other" data-first="">
       <span class="pub-year">2025</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot other" role="img" aria-label="Other" title="Other"></i>Evolution</p>
+        <p class="pub-journal">Evolution</p>
         <h3><a href="https://doi.org/10.1093/evolut/qpaf062">Parental care drives the evolution of male reproductive accessory glands across ray-finned fishes</a></h3>
         <p class="pub-authors"><b>Lucas Eckert</b>, Jessica Miller, John Fitzpatrick, Sigal Balshine, Benjamin Bolker</p>
       </div>
@@ -415,10 +426,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="other">
+    <li class="pub" data-tags="plants">
       <span class="pub-year">2025</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot other" role="img" aria-label="Other" title="Other"></i>International Journal of Plant Sciences</p>
+        <p class="pub-journal">International Journal of Plant Sciences</p>
         <h3><a href="https://doi.org/10.1086/737468">Viral-induced flower color breaking reveals that Turnip mosaic virus infection prevalence increases with urbanization in the invasive mustard <em>Hesperis matronalis</em></a></h3>
         <p class="pub-authors">Kaitlyn Dawson, Katherine Maunder, <b>Lucas Eckert</b>, Marlene Kraml, Chloë Dean-Moore, Lauryn Joslin, Christopher Eckert</p>
       </div>
@@ -427,10 +438,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="divergence">
+    <li class="pub" data-tags="divergence stickleback">
       <span class="pub-year">2025</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot divergence" role="img" aria-label="Divergence &amp; speciation" title="Divergence &amp; speciation"></i>Behavioral Ecology and Sociobiology</p>
+        <p class="pub-journal">Behavioral Ecology and Sociobiology</p>
         <h3><a href="https://doi.org/10.1007/s00265-025-03599-z">Collective behavior diverges independently of the benthic-limnetic axis in stickleback</a></h3>
         <p class="pub-authors">Kevin Neumann, <b>Lucas Eckert</b>, Damaris Miranda, Andrew Kemp, Alison Bell</p>
       </div>
@@ -439,10 +450,10 @@ window.Quarto = {
       </div>
     </li>
     
-    <li class="pub" data-themes="other">
+    <li class="pub" data-tags="other">
       <span class="pub-year">2023</span>
       <div class="pub-text">
-        <p class="pub-journal"><i class="pub-dot other" role="img" aria-label="Other" title="Other"></i>Fisheries Research</p>
+        <p class="pub-journal">Fisheries Research</p>
         <h3><a href="https://doi.org/10.1016/j.fishres.2022.106524">Subtle fisheries gear model differences substantially influence catch rates of an invasive fish</a></h3>
         <p class="pub-authors">Caitlyn Synyshyn, <b>Lucas Eckert</b>, Adrienne McLean, Megan Cyr, Sigal Balshine</p>
       </div>
@@ -470,7 +481,7 @@ window.Quarto = {
 
 
 <script>
-// Marks the page as scrolled, so styles.scss can add a line under the menu bar,
+// Marks the page as scrolled, so styles.scss can add a shadow under the menu bar,
 // and as past the header photo, so the fish badge can tuck into the bar
 (() => {
   const photo = document.querySelector(".hero");
@@ -481,6 +492,44 @@ window.Quarto = {
   addEventListener("scroll", mark, { passive: true });
   mark();
 })();
+
+// The fish badge opens the game (logo-href in _quarto.yml), but the name beside it goes to the homepage.
+// Quarto gives both the same link, so the name copies the one from the Home menu item.
+(() => {
+  const name = document.querySelector(".navbar-title")?.closest("a"), home = document.querySelector(".navbar-nav .nav-link");
+  if (name && home) name.href = home.href;
+})();
+
+// Keeps the footer tucked away at the bottom of the window, with only a small tab showing.
+// Hovering or clicking the tab slides it up, and it is always open at the end of the page.
+// The sliding is in styles.scss; without this script the footer is just at the end of the page.
+// Waits for the whole page, as Quarto puts the footer after this script.
+addEventListener("DOMContentLoaded", () => {
+  const footer = document.querySelector("footer.footer");
+  if (!footer) return;
+  const tab = document.createElement("button");
+  tab.type = "button";
+  tab.className = "footer-tab";
+  tab.textContent = "Connect";
+  footer.prepend(tab);
+  const open = (on) => {
+    footer.classList.toggle("open", on);
+    tab.setAttribute("aria-expanded", on);
+  };
+  const mark = () => footer.classList.toggle("at-end", document.documentElement.scrollHeight - innerHeight - scrollY < footer.offsetHeight * 0.6);
+  new ResizeObserver(() => {
+    footer.style.setProperty("--height", `${footer.offsetHeight}px`);
+    mark();
+  }).observe(footer);
+  new ResizeObserver(mark).observe(document.body);
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  tab.addEventListener("click", () => open(!footer.classList.contains("open")));
+  document.addEventListener("click", (event) => { if (!footer.contains(event.target)) open(false); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") open(false); });
+  open(false);
+  footer.classList.add("tucks");
+});
 
 // Fades in the research, highlights and interests page sections as they are scrolled to.
 // Sections already on screen when the page opens are left alone.
@@ -501,34 +550,54 @@ window.Quarto = {
 })();
 </script>
 <script>
-// Filters for the publications list: one research theme at a time, and first-author papers only
+// Filters for the publications list: by tags, and first-author papers only.
+// With several tags picked, a paper has to have all of them.
 (() => {
   const filters = document.querySelector(".pub-filters");
   if (!filters) return;
   const papers = [...document.querySelectorAll(".pub")];
-  const themes = [...filters.querySelectorAll("[data-theme]")];
+  const all = filters.querySelector(".pub-all");
+  const byTag = filters.querySelector(".pub-by-tag");
+  const tray = filters.querySelector(".pub-tags");
+  const tags = [...tray.querySelectorAll("[data-tag]")];
   const first = filters.querySelector(".pub-first");
   const count = document.querySelector(".pub-count");
-  let theme = "", firstOnly = false;
+  const picked = new Set();
+  let firstOnly = false;
 
+  const fits = (paper, wanted) => {
+    const own = paper.dataset.tags.split(" ");
+    return (!firstOnly || "first" in paper.dataset) && wanted.every((tag) => own.includes(tag));
+  };
   const update = () => {
     let shown = 0;
     for (const paper of papers) {
-      const fits = (!theme || paper.dataset.themes.split(" ").includes(theme)) && (!firstOnly || "first" in paper.dataset);
-      paper.hidden = !fits;
-      shown += fits;
+      paper.hidden = !fits(paper, [...picked]);
+      shown += !paper.hidden;
     }
     for (const section of document.querySelectorAll(".pub-section")) section.hidden = !section.querySelector(".pub:not([hidden])");
-    for (const button of themes) button.setAttribute("aria-pressed", button.dataset.theme === theme);
+    for (const button of tags) {
+      const { tag } = button.dataset, on = picked.has(tag);
+      button.setAttribute("aria-pressed", on);
+      button.disabled = !on && !papers.some((paper) => fits(paper, [...picked, tag])); // Would leave no papers
+    }
+    all.setAttribute("aria-pressed", !picked.size);
+    byTag.setAttribute("aria-pressed", picked.size > 0);
+    byTag.setAttribute("aria-expanded", !tray.hidden);
     first.setAttribute("aria-checked", firstOnly);
-    count.textContent = shown === papers.length ? `${shown} publications` : shown ? `${shown} of ${papers.length} publications` : "No publications match these filters";
+    const names = tags.filter((button) => picked.has(button.dataset.tag)).map((button) => button.textContent);
+    count.textContent = (shown === papers.length ? `${shown} publications` : shown ? `${shown} of ${papers.length} publications` : "No publications match these filters")
+      + (names.length ? `: ${names.join(" + ")}` : "");
   };
 
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
+    const { tag } = button.dataset;
     if (button === first) firstOnly = !firstOnly;
-    else theme = button.dataset.theme === theme ? "" : button.dataset.theme; // Clicking a theme again clears it
+    else if (button === byTag) tray.hidden = !tray.hidden;
+    else if (button === all) { picked.clear(); tray.hidden = true; }
+    else if (!picked.delete(tag)) picked.add(tag);
     update();
   });
   filters.hidden = false;
@@ -609,6 +678,24 @@ window.Quarto = {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/lucaseckert\.github\.io\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -623,6 +710,12 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }
