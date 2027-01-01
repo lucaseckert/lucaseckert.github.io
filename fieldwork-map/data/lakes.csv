@@ -15,7 +15,7 @@ FL,Fred Lake,Alaska,Kenai,,recipient,limnetic,60.424326,-151.198213,2.47,1.2192,
 LL,Leisure Lake,Alaska,Kenai,,recipient,benthic,60.415269,-151.210414,4.49,7.0104,bottom,photos/lakes/leisure-lake.jpg,photos/fish/leisure-lake.png,
 CC,CC Lake,Alaska,Kenai,,recipient,benthic,60.421843,-151.195096,1.82,3.048,bottom,photos/lakes/cc-lake.jpg,photos/fish/cc-lake.png,
 LP,Leisure Pond,Alaska,Kenai,,recipient,benthic,60.419354,-151.207132,0.61,3.1,top,photos/lakes/leisure-pond.jpg,photos/fish/leisure-pond.png,
-LO,Loon Lake,Alaska,Kenai,,recipient,both,60.519303,-151.049581,8.91,6.7056,top,photos/lakes/loon-lake.jpg,photos/fish/loon-lake.jpg,"One of two lakes to receive both benthic and limnetic fish, from all eight source lakes."
+LO,Loon Lake,Alaska,Kenai,,recipient,both,60.519303,-151.049581,8.91,6.7056,left,photos/lakes/loon-lake.jpg,photos/fish/loon-lake.jpg,"One of two lakes to receive both benthic and limnetic fish, from all eight source lakes."
 MAYER,Mayer Lake,Haida Gwaii,,Mayer,source,limnetic,53.657405,-132.062371,503.3891,,right,photos/lakes/mayer-lake.jpg,,"A large, deep lake with dark, tannin-stained water. Home to ""giant"" stickleback: dark, very large and heavily armoured."
 DRIZZLE,Drizzle Lake,Haida Gwaii,,Drizzle,source,limnetic,53.934427,-132.074178,114.9183,,top,photos/lakes/drizzle-lake.jpg,,"A large, deep lake with dark, tannin-stained water. Its ""giant"" stickleback evolved independently of those in Mayer Lake."
 ROADSIDE,Roadside Pond,Haida Gwaii,,Mayer,recipient,limnetic,53.6249,-132.036489,0.0619,1,right,,,"A tiny, shallow, clear pond with no resident fish before the introduction."

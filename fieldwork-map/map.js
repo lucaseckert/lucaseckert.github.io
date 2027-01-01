@@ -157,7 +157,7 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
 
   const boundsOf = (list) => list.reduce((b, l) => b.extend(l.at), new maplibregl.LngLatBounds());
   // The padding keeps lakes clear of the buttons on the map
-  const padding = () => ({ top: 85, bottom: 105, left: 65, right: 65 });
+  const padding = () => ({ top: 70, bottom: 95, left: 65, right: 65 });
   const show = (list, maxZoom = 14, jump = calm) =>
     map.fitBounds(boundsOf(list), { padding: padding(), maxZoom, duration: jump ? 0 : 1100 });
 
