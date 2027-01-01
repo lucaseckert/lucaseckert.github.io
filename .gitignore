@@ -13,5 +13,6 @@
 # Original video footage (only the small web versions are published)
 *.mov
 
-# Full-size figures and photos (small web versions are in highlights/images)
+# Full-size figures and photos (small web versions are in highlights/images and fieldwork-map/photos)
 /highlights/originals/
+/fieldwork-map/originals/

@@ -16,7 +16,9 @@ resources:
   - data/*.csv
   - maplibre/*
   - map.js
-  - photos/*
+  - photos/**/*.jpg
+  - photos/**/*.png
+  - header/fish-header.*
 ---
 
 :::: {.hero .lake-bar}
