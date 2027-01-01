@@ -2,30 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lucaseckert.github.io/interests/index.html</loc>
-    <lastmod>2027-01-01T07:37:17.161Z</lastmod>
+    <lastmod>2027-01-01T15:18:59.467Z</lastmod>
   </url>
   <url>
     <loc>https://lucaseckert.github.io/highlights/index.html</loc>
-    <lastmod>2027-01-01T07:37:17.151Z</lastmod>
+    <lastmod>2027-01-01T15:18:59.455Z</lastmod>
   </url>
   <url>
-    <loc>https://lucaseckert.github.io/publications/index.html</loc>
-    <lastmod>2027-01-01T07:37:17.502Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lucaseckert.github.io/research/index.html</loc>
-    <lastmod>2027-01-01T07:37:17.521Z</lastmod>
+    <loc>https://lucaseckert.github.io/publications/pdf.html</loc>
+    <lastmod>2027-01-01T15:18:59.676Z</lastmod>
   </url>
   <url>
     <loc>https://lucaseckert.github.io/fieldwork-map/index.html</loc>
-    <lastmod>2027-01-01T07:37:17.112Z</lastmod>
+    <lastmod>2027-01-01T15:18:59.418Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lucaseckert.github.io/research/index.html</loc>
+    <lastmod>2027-01-01T15:18:59.686Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lucaseckert.github.io/publications/index.html</loc>
+    <lastmod>2027-01-01T15:18:59.676Z</lastmod>
   </url>
   <url>
     <loc>https://lucaseckert.github.io/index.html</loc>
-    <lastmod>2027-01-01T07:37:17.158Z</lastmod>
+    <lastmod>2027-01-01T15:18:59.462Z</lastmod>
   </url>
   <url>
     <loc>https://lucaseckert.github.io/photos/index.html</loc>
-    <lastmod>2027-01-01T07:37:17.314Z</lastmod>
+    <lastmod>2027-01-01T15:18:59.628Z</lastmod>
   </url>
 </urlset>
