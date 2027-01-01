@@ -12,14 +12,17 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
 
 // Interactive fieldwork map. All the content comes from data/*.csv.
 (async () => {
-  const COLOURS = { benthic: "#5fae4b", limnetic: "#3f8fd2" };
+  const COLOURS = { benthic: "#5fae4b", limnetic: "#3f8fd2", stream: "#e8a33a" };
+  // "wide" is the area the Zoom out button shows, as [west, south], [east, north]
   const REGIONS = {
     "Alaska": {
-      intro: "In 2019, stickleback from eight source lakes were moved into nine lakes on the Kenai Peninsula, as part of restoring those lakes after invasive fish were removed. Four sources have <em>benthic</em> fish, which feed along the bottom, and four have <em>limnetic</em> fish, which feed in open water. Three lakes received benthic fish, four received limnetic fish, and two received both. Counting a restocking of G Lake in 2022, more than 12,000 fish were moved.",
+      wide: [[-188, 51], [-130, 71.5]], // All of Alaska, including the Aleutian Islands
+      intro: "In 2019, we introduced stickleback from eight source lakes into nine lakes on the Kenai Peninsula, as part of restoring those lakes after invasive fish were removed. Four sources have <em>benthic</em> fish, which feed along the bottom, and four have <em>limnetic</em> fish, which feed in open water. Three lakes received benthic fish, four received limnetic fish, and two received both. More than 12,000 fish in total were introduced to these lakes.",
       land: "These sites are on the traditional and current lands of the Dena’ina Peoples, as well as private land.",
     },
     "Haida Gwaii": {
-      intro: "Beginning in 1993, Tom Reimchen moved “giant” stickleback from two large, dark lakes into three tiny, fishless ponds nearby. The ponds are about a metre deep and very different from the lakes the fish came from.",
+      wide: [[-133.4, 48.2], [-122.5, 54.4]], // Haida Gwaii to Vancouver Island
+      intro: "Beginning in 1993, Tom Reimchen moved “giant” stickleback from two large, dark lakes into three tiny, fishless ponds nearby. We are revisiting these sites to understand how the fish have adapted over time. We are also studying the stream populations connected to the source lakes to see whether this natural divergence between lake and stream populations can predict what happens in the ponds.",
       land: "These sites are on Haida Gwaii, the homeland of the Haida Nation.",
     },
   };
@@ -46,7 +49,13 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
     throw error;
   }
   const byId = new Map(lakes.map((l) => [l.id, Object.assign(l, { at: [+l.lon, +l.lat] })]));
-  moves.forEach((m) => { m.year = +m.year; m.fish = +m.fish || 0; });
+
+  // Streams are listed as an inlet or outlet, and are joined to the lake in the same system
+  for (const l of lakes.filter((l) => ["inlet", "outlet"].includes(l.role))) {
+    l.flow = l.role;
+    l.role = "stream";
+    moves.push({ from: l.id, to: lakes.find((o) => o.system === l.system && o.role === "source").id });
+  }
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const MAX_ZOOM = 16;
@@ -78,7 +87,7 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
           routes("route-lines", ["get", "colour"], ["case", ["get", "active"], 3.5, 2], 1),
         ],
       },
-      center: [-150.5, 61], zoom: 6, minZoom: 3, maxZoom: MAX_ZOOM,
+      center: [-150.5, 61], zoom: 6, minZoom: 1.5, maxZoom: MAX_ZOOM,
       dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: false,
     });
   } catch (error) {
@@ -88,6 +97,15 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+
+  // Zoom out / Zoom in button, beside + and -
+  const wideButton = document.createElement("button");
+  wideButton.type = "button";
+  wideButton.className = "maplibregl-ctrl fw-button fw-wide";
+  wideButton.dataset.wide = "";
+  wideButton.textContent = "Zoom out";
+  map.addControl({ onAdd: () => wideButton, onRemove: () => wideButton.remove() }, "top-left");
+
   map.addControl(new maplibregl.ScaleControl(), "bottom-left");
   map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right");
 
@@ -131,10 +149,10 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
     });
   }
 
-  let region = "Alaska", selected = null;
+  let region = "Alaska", selected = null, homeZoom = 0;
+  const isWide = () => map.getZoom() < homeZoom - 1.5; // Zoomed out well past the region's usual view
   const here = () => lakes.filter((l) => l.region === region);
   const current = () => moves.filter((m) => byId.get(m.from).region === region);
-  const number = (n) => n.toLocaleString("en-CA");
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   const boundsOf = (list) => list.reduce((b, l) => b.extend(l.at), new maplibregl.LngLatBounds());
@@ -145,11 +163,15 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
 
   // Lakes too close together to tell apart share one numbered marker until you zoom in
   const grouped = () => {
+    // Zoomed right out, one dot marks the whole study system
+    if (isWide()) return [{ role: "system", lakes: here(), at: boundsOf(here()).getCenter().toArray(), key: here().map((l) => l.id).join() }];
     const groups = [], scale = 512 * 2 ** map.getZoom();
-    for (const lake of here()) {
+    // Streams are so close to their lakes that they only show once you zoom in
+    const streams = map.getZoom() > homeZoom + 1.5;
+    for (const lake of here().filter((l) => l.role !== "stream" || streams || l.id === selected)) {
       const { x, y } = maplibregl.MercatorCoordinate.fromLngLat(lake.at);
-      const near = groups.find((g) => g.role === lake.role && Math.hypot(g.x - x, g.y - y) * scale < 26);
-      if (near) near.lakes.push(lake);
+      const group = groups.find((g) => g.role === lake.role && Math.hypot(g.x - x, g.y - y) * scale < 26);
+      if (group) group.lakes.push(lake);
       else groups.push({ role: lake.role, x, y, lakes: [lake] });
     }
     for (const g of groups) {
@@ -180,15 +202,16 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
   let drawn = "";
 
   const draw = (groups = grouped()) => {
-    drawn = groups.map((g) => g.key).join("|") + closeUp();
+    drawn = groups.map((g) => g.key).join("|") + closeUp() + isWide();
     const groupOf = (id) => groups.find((g) => g.lakes.some((l) => l.id === id));
     const linked = new Set(selected ? [selected] : []);
     const paths = new Map();
-    for (const m of current()) {
+    for (const m of isWide() ? [] : current()) {
       const active = m.from === selected || m.to === selected;
       if (active) linked.add(m.from).add(m.to);
       if (selected ? !active : closeUp()) continue;
       const from = groupOf(m.from), to = groupOf(m.to);
+      if (!from || !to) continue;
       paths.set(`${m.from}>${to.key}`, {
         type: "Feature", properties: { colour: COLOURS[byId.get(m.from).ecotype], active },
         geometry: { type: "LineString", coordinates: curve(from.at, to.at) },
@@ -201,14 +224,14 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
     for (const g of groups) {
       const one = g.lakes.length === 1 ? g.lakes[0] : null;
       if (!markers.has(g.key)) {
-        const label = one ? one.name : `${g.lakes.length} ${g.role === "source" ? "source lakes" : region === "Alaska" ? "introduction lakes" : "ponds"}`;
+        const label = one ? one.name : g.role === "system" ? "Study sites" : `${g.lakes.length} ${g.role === "source" ? "source lakes" : g.role === "stream" ? "streams" : region === "Alaska" ? "introduction lakes" : "ponds"}`;
         const ecotypes = [...new Set(g.lakes.flatMap(kinds))].sort();
         const side = one ? one.label_side : g.role === "source" ? "bottom" : "right";
         const element = document.createElement("button");
         element.type = "button";
-        element.className = `fw-marker ${g.role}${one ? "" : " several"}`;
+        element.className = `fw-marker ${g.role}${one || g.role === "system" ? "" : " several"}`;
         if (one) element.dataset.lake = one.id; else element.dataset.group = g.key;
-        element.innerHTML = `<b style="background:${fill(ecotypes)}">${one ? "" : g.lakes.length}</b><span class="fw-label ${side}">${esc(label)}</span>`;
+        element.innerHTML = `<b style="background:${g.role === "system" ? "#d8432b" : fill(ecotypes)}">${one || g.role === "system" ? "" : `<span>${g.lakes.length}</span>`}</b><span class="fw-label ${side}">${esc(label)}</span>`;
         markers.set(g.key, new maplibregl.Marker({ element, subpixelPositioning: true }).setLngLat(g.at).addTo(map));
         element.setAttribute("aria-label", label);
       }
@@ -218,40 +241,34 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
     }
   };
 
-  const lakeButton = (lake, extra = "") =>
-    `<li><button type="button" data-lake="${lake.id}"><i class="${lake.role}" style="background:${fill(kinds(lake))}"></i><span>${esc(lake.name)}</span><em>${extra}</em></button></li>`;
-  const size = (ha) => ha >= 1 ? `${number(Math.round(ha * 10) / 10)} ha` : `${number(Math.round(ha * 10000))} m²`;
+  // A lake's photos come from the photo and fish_photo columns in lakes.csv, with a placeholder until there is one
+  const picture = (file, kind, alt, text) => file
+    ? `<img class="fw-photo ${kind}" src="${esc(file)}" alt="${esc(alt)}">`
+    : `<div class="fw-photo ${kind}">${text}</div>`;
 
   const write = () => {
     if (!selected) {
-      const { benthic, limnetic } = COLOURS;
+      const { benthic, limnetic, stream } = COLOURS;
       const key = region === "Alaska"
         ? [["source", benthic, "Benthic fish"], ["source", limnetic, "Limnetic fish"], ["source open", "", "Source lake"], ["recipient open", "", "Introduction lake"]]
-        : [["source", limnetic, "Source lake"], ["recipient", benthic, "Introduction pond"]];
+        : [["source", limnetic, "Source lake"], ["recipient", benthic, "Introduction pond"], ["stream", stream, "Stream"]];
       panel.innerHTML = `<h2>${region}</h2><p>${REGIONS[region].intro}</p>
         <ul class="fw-key" aria-label="Legend">${key.map(([shape, colour, text]) =>
           `<li><i class="${shape}"${colour && ` style="background:${colour}"`}></i>${text}</li>`).join("")}</ul>
         <p class="fw-small fw-land">${REGIONS[region].land}</p>`;
       return;
     }
-    const lake = byId.get(selected), source = lake.role === "source";
-    const mine = current().filter((m) => (source ? m.from : m.to) === selected);
-    const years = [...new Set(mine.map((m) => m.year))].sort((a, b) => a - b);
-    const moved = years.map((y) => {
-      const set = mine.filter((m) => m.year === y), total = set.reduce((n, m) => n + m.fish, 0);
-      return `<h3>${source ? "Sent to" : "Fish from"}, ${y}${total ? ` <em>${number(total)} fish</em>` : ""}</h3><ul>${set.map((m) =>
-        lakeButton(byId.get(source ? m.to : m.from), m.fish ? number(m.fish) : esc(m.note))).join("")}</ul>`;
-    }).join("");
+    const lake = byId.get(selected);
+    const type = lake.flow ? `${lake.flow === "inlet" ? "Inlet" : "Outlet"} stream` : lake.role === "source" ? "Source lake" : region === "Alaska" ? "Introduction lake" : "Introduction pond";
+    const place = { "Kenai": "Kenai Peninsula", "Mat-Su": "Matanuska-Susitna" }[lake.area] ?? region;
     const ecotype = lake.ecotype === "both" ? "Benthic and limnetic" : lake.ecotype[0].toUpperCase() + lake.ecotype.slice(1);
     panel.innerHTML = `<button type="button" class="fw-back" data-back>← All lakes</button>
-      ${lake.photo ? `<img src="${esc(lake.photo)}" alt="${esc(lake.name)}">` : ""}
       <h2>${esc(lake.name)}</h2>
-      <p class="fw-small">${source ? "Source lake" : region === "Alaska" ? "Introduction lake" : "Introduction pond"}${lake.area ? `, ${lake.area === "Kenai" ? "Kenai Peninsula" : "Matanuska-Susitna"}` : ""}</p>
-      ${lake.description ? `<p>${esc(lake.description)}</p>` : ""}
-      <dl><dt>${source ? "Fish" : "Fish received"}</dt><dd>${ecotype}</dd>
-        <dt>Size</dt><dd>${size(+lake.area_ha)}</dd>
-        ${lake.max_depth_m ? `<dt>Maximum depth</dt><dd>${region === "Alaska" ? "" : "about "}${Math.round(lake.max_depth_m * 10) / 10} m</dd>` : ""}</dl>
-      ${moved}`;
+      <dl><dt>Type</dt><dd>${type}</dd>
+        <dt>Region</dt><dd>${place}</dd>
+        <dt>Ecotype</dt><dd>${ecotype}</dd></dl>
+      ${picture(lake.photo, "", lake.name, lake.flow ? "Stream photo" : "Lake photo")}
+      ${picture(lake.fish_photo, "of-fish", `Stickleback from ${lake.name}`, "Fish photo")}`;
   };
 
   // Places the zoom buttons go to. In Haida Gwaii there is one for each "system" in lakes.csv,
@@ -268,8 +285,8 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
       ({ name: `Zoom to ${system}`, lakes: here().filter((l) => l.system === system) }));
   };
 
-  let homeZoom = 0;
   const zoomButtons = () => {
+    wideButton.textContent = isWide() ? "Zoom in" : "Zoom out";
     const zoom = map.getZoom(), edges = map.getBounds(), zoomedIn = zoom > homeZoom + 0.75;
     const inView = (view) => view.lakes.every((l) => edges.contains(l.at));
     const reached = (view) => zoomedIn && inView(view) &&
@@ -303,7 +320,7 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
 
   const timeline = () => {
     $(".fw-timeline").innerHTML = events.filter((e) => e.region === region).map((e) =>
-      `<li><b>${e.year}</b><span>${esc(e.title)}</span></li>`).join("");
+      `<li><b>${e.year}</b><span>${esc(e.title).replace(/\(.*?\)/g, "<span>$&</span>")}</span></li>`).join("");
   };
 
   const setRegion = (name) => {
@@ -328,11 +345,22 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
     else if ("back" in button.dataset) select(null);
     else if (zoom) show(zoom.split(",").map((id) => byId.get(id)));
     else if ("out" in button.dataset) show(here(), 11);
+    else if ("wide" in button.dataset) {
+      if (isWide()) show(here(), 11);
+      else map.fitBounds(REGIONS[region].wide, { padding: { top: 50, bottom: 50, left: 10, right: 10 }, duration: calm ? 0 : 1100 });
+    }
   });
+
+  // When zoomed right out, + heads for the study sites instead of the middle of the map
+  box.addEventListener("click", (event) => {
+    if (!event.target.closest(".maplibregl-ctrl-zoom-in") || !isWide()) return;
+    event.stopPropagation();
+    map.easeTo({ center: boundsOf(here()).getCenter(), zoom: map.getZoom() + 1, duration: calm ? 0 : 500 });
+  }, { capture: true });
 
   map.on("zoom", () => {
     const groups = grouped();
-    if (groups.map((g) => g.key).join("|") + closeUp() !== drawn) draw(groups);
+    if (groups.map((g) => g.key).join("|") + closeUp() + isWide() !== drawn) draw(groups);
   });
   map.on("move", zoomButtons);
   map.once("style.load", () => draw());

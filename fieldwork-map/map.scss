@@ -60,28 +60,31 @@
   line-height: 1.5;
 
   h2 { margin: 0 0 0.4rem; padding: 0; border: 0; font-size: 1.4rem; font-weight: 700; }
-  h3 { margin: 1.1rem 0 0.3rem; font-size: 1rem; font-weight: 700; em { float: right; font-style: normal; font-weight: 400; } }
   p { margin: 0 0 0.75rem; }
-  img { width: 100%; margin-bottom: 0.75rem; }
   ul { margin: 0; padding: 0; list-style: none; }
-
-  li button {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    width: 100%;
-    padding: 0.3rem 0.25rem;
-    border-bottom: 1px solid $pale;
-    &:hover { background: $pale; }
-    em { margin-left: auto; font-style: normal; }
-  }
 
   i { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; }
   i.recipient { border-radius: 2px; }
+  i.stream { border-radius: 2px; transform: rotate(45deg) scale(0.85); }
 
-  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 0; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 0 0 0.25rem; }
   dt { font-weight: 400; color: #5b5c50; }
   dd { margin: 0; text-align: right; }
+
+  .fw-photo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 100%;
+    margin-top: 0.75rem;
+    aspect-ratio: 3 / 2;
+    border-radius: $radius;
+    background: $pale;
+    color: #5b5c50;
+    font-size: 0.85rem;
+    object-fit: cover;
+    &.of-fish { aspect-ratio: 2; }
+  }
 
   .fw-small { font-size: 0.85rem; color: #5b5c50; }
   .fw-key {
@@ -118,14 +121,17 @@
   &:hover { background: $olive; color: #fff; }
 }
 
-// Round markers are source lakes, square ones are where fish were introduced
+// Sits beside + and - instead of under them
+.fieldwork .fw-wide { clear: none; }
+
+// Round markers are source lakes, square ones are where fish were introduced, diamonds are streams
 .fieldwork .fw-marker {
   width: 18px;
   height: 18px;
   padding: 0;
   z-index: 1;
   &.several { width: 28px; height: 28px; }
-  &.recipient { z-index: 2; }
+  &.recipient, &.stream { z-index: 2; }
   &:hover, &.selected { z-index: 3; }
 
   b {
@@ -144,6 +150,7 @@
   }
 
   &.recipient b { border-radius: 4px; }
+  &.stream b { border-radius: 3px; transform: rotate(45deg) scale(0.8); span { transform: rotate(-45deg) scale(1.25); } }
   &.selected b { outline: 3px solid #ffd84a; }
   &.dim b { opacity: 0.65; }
   &.dim .fw-label { opacity: 0; }
@@ -201,6 +208,8 @@
     background: $olive;
   }
   b, span { display: block; }
+  b { white-space: nowrap; }
+  span span { display: inline-block; } // Keeps text in brackets together on one line
 }
 
 // Phones and small tablets

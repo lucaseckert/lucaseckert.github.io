@@ -1,5 +1,5 @@
 ---
-pagetitle: "Evolution in Nature – Lucas Eckert"
+pagetitle: "Stickleback Introductions – Lucas Eckert"
 page-layout: custom
 body-classes: lake-0
 image: header/hero-fieldwork.jpg
@@ -16,26 +16,20 @@ resources:
   - data/*.csv
   - maplibre/*
   - map.js
-  - header/fish-header.*
+  - photos/*
 ---
 
-:::: {.hero}
-```{=html}
-<video class="hero-image" autoplay muted loop playsinline poster="header/fish-header.jpg" aria-hidden="true" tabindex="-1">
-  <source src="header/fish-header.mp4" type="video/mp4">
-</video>
-```
-
+:::: {.hero .lake-bar}
 ::: {.hero-text}
-# Evolution in Nature
+# Stickleback Introductions
 :::
 ::::
 
 ::::: {.fieldwork .content-band}
-How do populations evolve when they are moved somewhere new? These two sets of experiments moved threespine stickleback into lakes and ponds that had none. Choose a region, then click a lake to see where its fish went or came from.
+How do populations evolve when they are moved somewhere new? These two sets of experiments moved threespine stickleback into lakes and ponds that had none. Choose a system to learn more.
 
 ```{=html}
-<div class="fw-regions" role="group" aria-label="Region"></div>
+<div class="fw-regions" role="group" aria-label="System"></div>
 <div class="fw-main">
   <div class="fw-map-box">
     <div id="fw-map" role="region" aria-label="Map of study lakes"></div>
