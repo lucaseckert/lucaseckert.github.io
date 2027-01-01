@@ -40,13 +40,13 @@
 </head>
 <body>
 <canvas aria-label="A stickleback swimming in a pond"></canvas>
-<p id="wait">Filling the pond…</p>
+<p id="wait">Stocking the pond…</p>
 <p id="sorry" hidden>Sorry, this browser can't draw the pond.</p>
 <p id="help"><span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> Steer</span><span>Hold <kbd>Space</kbd> to swim</span><span>Double-tap and hold to sprint</span><span>Eat copepods for stamina and a redder throat</span></p>
 <div id="stamina" role="meter" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><small>Stamina</small><div><i></i></div></div>
 <nav><a href="../">← Back to the site</a><button id="sound" type="button" aria-pressed="true">Sound on</button></nav>
 <script type="module">
-  // Lets "Filling the pond…" appear before the heavy work starts
+  // Lets "Stocking the pond…" appear before the heavy work starts
   requestAnimationFrame(() => setTimeout(() => import("./game.js").catch((error) => {
     console.error(error);
     document.body.className = "failed";
