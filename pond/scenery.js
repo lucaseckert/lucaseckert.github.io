@@ -18,6 +18,7 @@ const noise = (x, y) => {
 };
 
 export const NEST = { x: 3, z: 9 };
+export const TRAP = { x: -18, z: 2, turn: 0.5 };
 export const EDGE = 50; // How far from the middle fish can go
 
 // Height of the bottom at any point; the water surface is at 0
@@ -197,7 +198,10 @@ export const addScenery = (scene) => {
     const a = random(0, 6.28), r = Math.sqrt(random()) * 50, x = Math.cos(a) * r, z = Math.sin(a) * r, s = random(0.06, 0.3);
     rocks.push({ x, y: ground(x, z), z, w: s, h: s * 0.7, turn: a * 9, light: random(0.7, 1) });
   }
-  scatter(rock, faceted, rocks);
+  // Nothing sits on the minnow trap
+  const offTrap = (list, gap) => list.filter((o) => o.a || Math.hypot(o.x - TRAP.x, o.z - TRAP.z) > gap + (o.r ?? o.w));
+  scatter(rock, faceted, offTrap(rocks, 3.4));
+  obstacles.splice(0, obstacles.length, ...offTrap(obstacles, 3.4));
 
   // Logs; the biggest is hollow, and wide enough to swim through
   const logAt = (x, z, turn, length, r, hollow) => {
@@ -238,7 +242,7 @@ export const addScenery = (scene) => {
       if (h < 0.5) continue;
       out.push({ x, y: y - 0.3, z, w: width(h), h: h + 0.25, turn: random(0, 6.28), hue: random(-0.03, 0.08), light: random(0.75, 1) });
     }
-    return out;
+    return offTrap(out, 4);
   };
   const beds = (x, z, shift, cut) => noise(x * 0.09 + shift, z * 0.09 - shift) > cut;
   const stems1 = spots(5200, (x, z) => beds(x, z, 31, 0.6), () => random(4, 11), (h) => h * random(0.75, 1.1));

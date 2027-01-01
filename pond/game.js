@@ -2,6 +2,7 @@
 import * as THREE from "./three.min.js";
 import { addWater, castShadows, inWater, makeLight, makePicture, shared } from "./water.js";
 import { addScenery, distanceToLog, EDGE, ground, NEST, random } from "./scenery.js";
+import { addTrap } from "./trap.js";
 import { makeFish } from "./fish.js";
 import { makeSound } from "./sound.js";
 
@@ -24,7 +25,9 @@ const sunlight = new THREE.DirectionalLight("#fff4d8", 2.6);
 sunlight.position.set(0.34, 1, 0.3);
 scene.add(new THREE.HemisphereLight("#bdf0e6", "#3a5444", 1.7), sunlight);
 const { obstacles, glints, tones, plants } = addScenery(scene);
+const trap = addTrap(scene);
 castShadows(renderer, scene);
+trap.shadowsDone();
 const vents = [[-3, 13], [12, -6], [-14, 8], [20, 20], [-24, -4], [4, -18], [30, -8], [-10, -26]].map(([x, z]) => [x, ground(x, z), z]);
 const water = addWater(scene, { vents, glints, tones }), picture = makePicture(renderer, water.uSize);
 
@@ -51,10 +54,13 @@ const keepClear = (p, gap, big = false) => {
 const newFish = (more) => ({ at: new THREE.Vector3(), yaw: 0, pitch: 0, roll: 0, size: 1, speed: 1, phase: Math.random() * 9, fins: Math.random() * 9, strength: 0.5, bend: 0, turning: 0, red: 0, colour: 1, ...more });
 const me = newFish({ at: new THREE.Vector3(1, -6.2, 1), yaw: 0.25, red: 0, speed: 0 });
 const SHOALS = [[-3, 7], [10, -12], [-20, 14], [18, 14], [0, 30], [-4, -6], [24, -4], [-16, -18], [6, 11]].map(([x, z]) => ({ at: new THREE.Vector3(x, -6, z), goal: new THREE.Vector3(x, -6, z), wait: 0 }));
+// A few sticklebacks are already in the trap
+const caught = { at: trap.at.clone(), caught: true };
 const others = Array.from({ length: 54 }, (_, i) => {
   const shoal = SHOALS[i % SHOALS.length], from = new THREE.Vector3(random(-3, 3), random(-1.3, 1.3), random(-3, 3));
   return newFish({ shoal, from, at: shoal.at.clone().add(from), yaw: random(0, 6.28), size: random(0.62, 0.9), colour: random(0.05, 0.4), red: 0, beat: random(0, 9), fright: 0 });
 });
+for (let i = 0; i < 4; i++) { const from = new THREE.Vector3(0.5 * Math.sin(i * 1.6), i * 0.3 - 0.5, 0.5 * Math.cos(i * 1.6)); others.push(newFish({ shoal: caught, from, at: trap.at.clone().add(from), yaw: i * 1.6, size: 0.65 + i * 0.06, colour: 0.1 * i, beat: i, fright: 0 })); }
 const fish = makeFish(scene, 1), crowd = makeFish(scene, others.length, { crowd: true }), ahead = new THREE.Vector3(), aim = new THREE.Vector3();
 
 // Moves a fish along its heading and works out how its body bends
@@ -84,10 +90,11 @@ const moveOthers = (dt, time) => {
   }
   for (const f of others) {
     f.beat += dt;
+    if (f.shoal.caught) f.from.set(Math.sin(f.beat * 0.45 + f.size * 40), Math.sin(f.beat * 0.3 + f.size * 70) * 0.8, Math.cos(f.beat * 0.4 + f.size * 40)).multiplyScalar(0.8);
     aim.copy(f.shoal.at).add(f.from).sub(f.at);
     const gap = aim.length(), close = f.at.distanceTo(me.at);
     // They dart off when the player charges at them
-    if (close < 2.6 && me.speed > 4.5) f.fright = 1.1;
+    if (close < 2.6 && me.speed > 4.5 && !f.shoal.caught) f.fright = 1.1;
     if (close < (f.fright > 0 ? 7 : 0.8)) aim.copy(f.at).sub(me.at).setLength(3);
     f.fright = Math.max(0, f.fright - dt);
     const turn = turnTo(f.yaw, Math.atan2(aim.x, aim.z)), want = clamp(turn * 2, -2.5, 2.5) * (f.fright ? 2 : 1);
@@ -100,6 +107,7 @@ const moveOthers = (dt, time) => {
     swim(f, dt);
     passTrout(f.at, 0.2);
     keepClear(f.at, 0.2);
+    trap.pass(f.at, 0.2);
   }
 };
 
@@ -122,6 +130,7 @@ const moveTrout = (dt) => {
     nose.copy(f.at).addScaledVector(heading(f.yaw, f.pitch, ahead), 3);
     const x = nose.x, y = nose.y, z = nose.z;
     keepClear(nose, 0.9, true);
+    trap.pass(nose, 1);
     aim.x += (nose.x - x) * 1.5; aim.y += (nose.y - y) * 1.5; aim.z += (nose.z - z) * 1.5;
     for (const o of trout) if (o !== f && o.at.distanceTo(f.at) < 4) aim.addScaledVector(nose.copy(f.at).sub(o.at).setLength(1), 0.9);
     const turn = clamp(turnTo(f.yaw, Math.atan2(aim.x, aim.z)), -0.7, 0.7);
@@ -136,6 +145,7 @@ const moveTrout = (dt) => {
     f.strength = 0.6;
     f.bend += (clamp(f.turning * 0.3, -0.3, 0.3) - f.bend) * ease(2, dt);
     keepClear(f.at, 0.6, true);
+    trap.pass(f.at, 0.6);
   }
 };
 // Nothing swims through a trout: points too close to one are moved to its side
@@ -195,7 +205,7 @@ const movePrey = (dt) => {
       if (d < 0.26) {
         p.eaten = true;
         eaten++;
-        me.red = Math.min(1, me.red + 0.04); // Fully red after 25
+        me.red = Math.min(1, me.red + 0.04); // Full after 25
         sound.eat();
         puff(mouth);
         if (--p.swarm.left === 0) p.swarm.back = 12;
@@ -262,8 +272,22 @@ canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture(e.point
 canvas.addEventListener("pointermove", point);
 for (const k of ["pointerup", "pointercancel"]) canvas.addEventListener(k, () => { pointer.on = false; });
 
+// Stamina is also how red the throat is: eating adds to it, swimming slowly uses it up and sprinting uses it fast
+const SWIM_COST = 0.008, SPRINT_COST = 0.1, bar = document.querySelector("#stamina"), level = bar.querySelector("i");
+let shown = -1;
+const showStamina = () => {
+  const now = Math.round(me.red * 200) / 200;
+  if (now === shown) return;
+  shown = now;
+  bar.style.setProperty("--level", now);
+  bar.setAttribute("aria-valuenow", Math.round(now * 100));
+};
+const tooTired = () => { if (!calm) level.parentNode.animate([{ translate: "0" }, { translate: "-5px" }, { translate: "5px" }, { translate: "0" }], 260); };
 const steer = (dt) => {
+  if (held.has("sprint") && me.red <= 0) { held.delete("sprint"); tooTired(); }
   const side = pointer.on ? pointer.x : held.has("right") - held.has("left"), rise = pointer.on ? pointer.y : held.has("up") - held.has("down"), sprint = held.has("sprint"), going = sprint || pointer.on || held.has("swim");
+  me.red = Math.max(0, me.red - (sprint ? SPRINT_COST : going ? SWIM_COST : 0) * dt);
+  showStamina();
   idle = side || rise || going ? 0 : idle + dt;
   let turn = -side * 2.1, climb = rise * 0.95;
   // Near the shore the fish turns itself back towards the middle
@@ -278,6 +302,7 @@ const steer = (dt) => {
   swim(me, dt);
   passTrout(me.at, 0.2);
   keepClear(me.at, 0.24);
+  trap.pass(me.at, 0.24);
   const moved = me.at.distanceTo(before) / dt;
   if (moved < me.speed * 0.6) me.speed = Math.min(me.speed, Math.max(0.5, moved)); // Bumped into something
 };
@@ -343,7 +368,9 @@ let last = 0, show = 0;
 const frame = (now) => {
   const gap = now - last;
   last = now;
-  step(clamp(gap / 1000, 0.001, 0.05));
+  // Long frames are split up, so that fast fish can't jump through things
+  const time = clamp(gap / 1000, 0.001, 0.05), parts = Math.ceil(time / 0.02);
+  for (let i = 0; i < parts; i++) step(time / parts);
   show = Math.min(1, show + 0.02);
   if (stale) resize();
   // Plants hidden by the murk don't need drawing, and far ones can be simpler
@@ -371,5 +398,5 @@ page.className = "ready";
 renderer.setAnimationLoop(frame);
 
 // For trying things out in the browser's console
-export const game = { me, others, trout, held, view, prey, swarms, camera, renderer, step, get eaten() { return eaten; }, get detail() { return renderer.getPixelRatio(); }, begin };
+export const game = { me, others, trout, trap, held, view, prey, swarms, camera, renderer, step, get eaten() { return eaten; }, get detail() { return renderer.getPixelRatio(); }, begin };
 window.pond = Object.assign(game, { plants, picture, scene, setDetail(d) { detail = d; stale = true; } });
