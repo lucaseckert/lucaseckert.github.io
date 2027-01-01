@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The pond – Lucas Eckert</title>
+<link rel="icon" href="../shared/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #04211d; color: #eef7ee; font: 16px/1.5 Lato, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  nav { position: fixed; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; pointer-events: none; }
+  nav > * {
+    pointer-events: auto; padding: 8px 16px; border: 1px solid rgb(255 255 255 / .18); border-radius: 99px;
+    background: rgb(4 33 29 / .45); backdrop-filter: blur(8px); color: inherit; font: inherit; font-size: 15px;
+    text-decoration: none; cursor: pointer; transition: background .2s;
+  }
+  nav > :hover { background: rgb(4 33 29 / .8); }
+  nav > :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  #help {
+    position: fixed; left: 0; right: 0; bottom: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px;
+    margin: 0; padding: 0 20px; opacity: 0; transition: opacity 1.5s; pointer-events: none; text-shadow: 0 1px 8px rgb(0 0 0 / .6);
+  }
+  kbd { margin-right: 3px; padding: 2px 8px; border: 1px solid rgb(255 255 255 / .35); border-radius: 6px; background: rgb(4 33 29 / .5); font: inherit; font-size: 14px; }
+  .ready #help { opacity: 1; }
+  .ready.swimming #help { opacity: 0; }
+  #wait { position: fixed; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; transition: opacity .8s; pointer-events: none; }
+  .ready #wait, .failed #wait, #sorry { opacity: 0; }
+  #sorry { position: fixed; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; pointer-events: none; }
+  .failed #sorry { opacity: 1; }
+  .failed #sound, .failed #help { display: none; }
+</style>
+</head>
+<body>
+<canvas aria-label="A stickleback swimming in a pond"></canvas>
+<p id="wait">Filling the pond…</p>
+<p id="sorry" hidden>Sorry, this browser can't draw the pond.</p>
+<p id="help"><span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> Steer</span><span>Hold <kbd>Space</kbd> to swim</span><span>Double-tap and hold to sprint</span><span>Eat copepods to redden your throat</span></p>
+<nav><a href="../">← Back to the site</a><button id="sound" type="button" aria-pressed="true">Sound on</button></nav>
+<script type="module">
+  // Lets "Filling the pond…" appear before the heavy work starts
+  requestAnimationFrame(() => setTimeout(() => import("./game.js").catch((error) => {
+    console.error(error);
+    document.body.className = "failed";
+    document.querySelector("#sorry").hidden = false;
+  })));
+</script>
+</body>
+</html>
