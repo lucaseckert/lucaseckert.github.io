@@ -99,7 +99,7 @@ Could herbarium specimens tell us how plant populations are changing genetically
 :::::
 
 ::: {.highlights-link}
-For some summaries from specific papers and projects, check out my research [Highlights](https://www.lucaseckert.ca/highlights)!
+For some summaries from specific papers and projects, check out my research [Highlights](../highlights/index.qmd)!
 :::
 
 ::::: {.collaborators}

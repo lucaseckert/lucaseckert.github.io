@@ -12,3 +12,6 @@
 
 # Original video footage (only the small web versions are published)
 *.mov
+
+# Full-size figures and photos (small web versions are in highlights/images)
+/highlights/originals/

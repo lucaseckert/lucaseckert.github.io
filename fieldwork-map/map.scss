@@ -94,11 +94,17 @@
   .fw-back { align-self: flex-start; margin-bottom: 0.75rem; padding: 0; color: $olive; }
 }
 
-// Zoom button, over the bottom of the map
-.fieldwork .fw-button {
+// Zoom buttons, over the bottom of the map
+.fw-zooms {
   position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
+  inset: auto 0.5rem 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  pointer-events: none; // The map can still be dragged between the buttons
+}
+.fieldwork .fw-button {
   padding: 0.3rem 1.1rem;
   border-radius: 999px;
   background: #fff;
@@ -106,7 +112,7 @@
   color: $olive;
   font-size: 0.95rem;
   white-space: nowrap;
-  transform: translateX(-50%);
+  pointer-events: auto;
   transition: background 0.2s, color 0.2s;
   &:hover { background: $olive; color: #fff; }
 }

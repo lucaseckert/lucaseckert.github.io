@@ -27,19 +27,50 @@ $footer-fg: $ink;
 /*-- scss:rules --*/
 body { font-size: 1.125rem; line-height: 1.6; }
 
-.navbar-logo { max-height: 34px; }
-.navbar .nav-link.active { font-weight: 700; }
-.navbar .nav-link { padding-block: 0.4rem; }
-// Menu bar height: space above and below the menu
-#quarto-header > .navbar { padding-block: 0.25rem; }
+// Menu bar. Its height, and the size of the fish badge, which hangs below it
+$bar: 58px;
+$badge: 88px;
+#quarto-header > .navbar { min-height: $bar; padding-block: 0; }
 .navbar .navbar-brand { padding-block: 0; }
+.navbar .navbar-title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
 
-// A line slides in under menu items on hover
-.navbar-nav > .nav-item > .nav-link .menu-text {
-  background: linear-gradient($olive, $olive) 0 100% / 0 2px no-repeat;
-  transition: background-size 0.25s ease-out;
+.navbar .navbar-brand-logo {
+  --size: #{$badge};
+  width: var(--size);
+  height: 1px;
+  margin-right: 0.8rem;
+  transition: width 0.25s ease-out;
 }
-.navbar-nav > .nav-item > .nav-link:is(:hover, :focus-visible, .active) .menu-text { background-size: 100% 2px; }
+.navbar .navbar-logo {
+  position: absolute;
+  top: 6px;
+  width: var(--size);
+  height: var(--size);
+  max-height: none;
+  padding: calc(var(--size) * 0.07);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  object-fit: contain;
+  transition: width 0.25s ease-out, height 0.25s ease-out, padding 0.25s ease-out;
+}
+// Tucks into the bar past the header photo, or when the phone menu is open, so it doesn't cover text
+.past-photo .navbar .navbar-brand-logo,
+.navbar:has(.navbar-toggler[aria-expanded="true"]) .navbar-brand-logo { --size: #{$bar - 12px}; }
+@media (prefers-reduced-motion: reduce) { .navbar .navbar-brand-logo, .navbar .navbar-logo { transition: none; } }
+
+// Menu items: grey text, with a soft pill behind the current page and on hover
+.navbar .navbar-nav { gap: 0.25rem; }
+.navbar .navbar-nav > .nav-item > .nav-link {
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  color: #5b5c50;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover, &:focus-visible, &.show { background: #f4f4f1; color: $ink; }
+  &.active { background: #ededea; color: $olive; font-weight: 700; }
+}
 
 // Photos menu: rounded, with a soft shadow
 .navbar .dropdown-menu {
@@ -48,6 +79,7 @@ body { font-size: 1.125rem; line-height: 1.6; }
   border-radius: $radius;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
 
+  @media (min-width: 992px) { margin-top: 0.8rem; }
   .dropdown-item { padding: 0.35rem 0.9rem; border-radius: 8px; }
   .dropdown-item:hover, .dropdown-item:focus-visible { background: $banner-bg; color: $olive; }
 }
@@ -151,6 +183,24 @@ body:not(.home) #quarto-announcement { display: none; }
   text-wrap: pretty;
 }
 
+/* Page sections (research and highlights) */
+#quarto-content > .topics { padding-block: 0 1rem; }
+
+.topics {
+  // Fine divider line above every section
+  > * { padding-block: 2.5rem; border-top: 1px solid $divider; }
+
+  h2 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.6rem; font-weight: 700; }
+  p { margin-bottom: 1rem; }
+  // Stops the pinned menu covering a heading when it is linked to directly
+  section, h2 { scroll-margin-top: 6rem; }
+}
+
+// Sections fade in the first time they are scrolled to (see shared/scripts.html)
+.fade-in > * { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.fade-in:not(.seen) > * { opacity: 0; transform: translateY(20px); }
+@media print { .fade-in > * { opacity: 1 !important; transform: none !important; } }
+
 /* Footer: affiliations on the left, profile icons on the right */
 // Fine divider line above the footer, inset to the content width
 .footer::before {
@@ -186,6 +236,21 @@ body:not(.home) #quarto-announcement { display: none; }
     .nav-footer-right img { transition: none; }
     .nav-footer-right a:hover img, .nav-footer-right a:focus-visible img { transform: none; }
   }
+}
+
+// Where the menu folds behind a button
+@media (max-width: 991.98px) {
+  .navbar .navbar-brand-logo { --size: 76px; margin-right: 0.6rem; }
+  .navbar .navbar-brand-container { height: $bar; max-width: none; }
+  .navbar .navbar-brand, .navbar .navbar-title { overflow: visible; max-width: none; }
+  .navbar .navbar-collapse { padding-block: 0.5rem 0.75rem; }
+}
+
+// Very narrow phones
+@media (max-width: 379.98px) {
+  .navbar .navbar-brand-logo { --size: 62px; margin-right: 0.4rem; }
+  .navbar .navbar-title { font-size: 1.05rem; }
+  .navbar .navbar-container { padding-inline: 0.25rem; }
 }
 
 // Phones and small tablets

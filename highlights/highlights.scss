@@ -1,0 +1,52 @@
+/*-- scss:rules --*/
+// Each highlight: figures on top, text below
+.highlight {
+  > * { max-width: 1000px; margin-inline: auto; }
+  > p:last-child { margin-block: 1.5rem 0; font-size: 1rem; }
+  p:has(> img), figure, .quarto-figure { margin-block: 0; }
+  img { display: block; width: 100%; }
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: var(--columns, 1fr 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  > * { margin: 0; }
+}
+.photos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  img { border-radius: $radius; }
+}
+
+// Phones and small tablets
+@media (max-width: 767.98px) {
+  .figures:not(.photos) { grid-template-columns: minmax(0, 1fr); }
+  .photos { gap: 0.5rem; }
+}
+
+// Button that links to the fieldwork map
+#quarto-content .map-button {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 1rem;
+  border-radius: 999px;
+  background: #ededea;
+  color: $olive;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+  .arrow { display: inline-block; transition: transform 0.2s; }
+
+  &:hover, &:focus-visible {
+    background: $olive;
+    color: #fff;
+    .arrow { transform: translateX(4px); }
+  }
+}
+// On phones it sits on its own line, in line with the text
+@media (max-width: 767.98px) {
+  #quarto-content .map-button { display: block; width: fit-content; margin: 0.6rem 0 0; }
+}

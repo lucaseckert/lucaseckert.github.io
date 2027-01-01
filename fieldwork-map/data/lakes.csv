@@ -1,23 +1,23 @@
-id,name,region,area,role,ecotype,lat,lon,area_ha,max_depth_m,label_side,photo,description
-SL,Spirit Lake,Alaska,Kenai,source,limnetic,60.593038,-150.986174,123.2,21,right,,
-WK,Wik Lake,Alaska,Kenai,source,limnetic,60.72,-151.25,74.1,24.4,left,,
-SR,South Rolly Lake,Alaska,Mat-Su,source,limnetic,61.667,-150.138,43.8,19.2,left,,
-LG,Long Lake,Alaska,Mat-Su,source,limnetic,61.578,-149.764,16.9,7.9,top,,
-WT,Watson Lake,Alaska,Kenai,source,benthic,60.539,-150.467,22.8,4.27,right,,
-TL,Tern Lake,Alaska,Kenai,source,benthic,60.533,-149.55,44.1,3.3,top,,
-FG,Finger Lake,Alaska,Mat-Su,source,benthic,61.6056,-149.2792,135.7,13.4,left,,
-WB,Walby Lake,Alaska,Mat-Su,source,benthic,61.62,-149.213,19.6,5.48,right,,
-GL,G Lake,Alaska,Kenai,recipient,both,60.429949,-151.177817,7,9.4488,top,,"First stocked in 2019 with benthic fish only, which did not establish. It was restocked in 2022 with fish from seven source lakes. Long Lake was left out because its fish were too scarce that year."
-HL,Hope Lake,Alaska,Kenai,recipient,limnetic,60.421443,-151.187714,10.89,8.8392,bottom,,
-CL,Crystal Lake,Alaska,Kenai,recipient,limnetic,60.424369,-151.191116,6.76,9.7536,top,,
-RL,Ranchero Lake,Alaska,Kenai,recipient,limnetic,60.423016,-151.183572,3.12,3.048,right,,
-FL,Fred's Lake,Alaska,Kenai,recipient,limnetic,60.424326,-151.198213,2.47,1.2192,top,,
-LL,Leisure Lake,Alaska,Kenai,recipient,benthic,60.415269,-151.210414,4.49,7.0104,left,,
-CC,CC Lake,Alaska,Kenai,recipient,benthic,60.421843,-151.195096,1.82,3.048,bottom,,
-LP,Leisure Pond,Alaska,Kenai,recipient,benthic,60.419354,-151.207132,0.61,3.1,left,,
-LO,Loon Lake,Alaska,Kenai,recipient,both,60.519303,-151.049581,8.91,6.7056,right,,"One of two lakes to receive both benthic and limnetic fish, from all eight source lakes."
-MAYER,Mayer Lake,Haida Gwaii,,source,limnetic,53.657405,-132.062371,503.3891,,right,,"A large, deep lake with dark, tannin-stained water. Home to ""giant"" stickleback: dark, very large and heavily armoured."
-DRIZZLE,Drizzle Lake,Haida Gwaii,,source,limnetic,53.934427,-132.074178,114.9183,,right,,"A large, deep lake with dark, tannin-stained water. Its ""giant"" stickleback evolved independently of those in Mayer Lake."
-ROADSIDE,Roadside Pond,Haida Gwaii,,recipient,limnetic,53.6249,-132.036489,0.0619,1,right,,"A tiny, shallow, clear pond with no resident fish before the introduction."
-DRIZZLEP,Drizzle Pond,Haida Gwaii,,recipient,limnetic,53.92298,-132.101626,0.1691,1,left,,"A tiny, shallow, clear pond with no resident fish before the introduction."
-MAYERP,Mayer Pond,Haida Gwaii,,recipient,limnetic,53.628325,-132.044728,0.0318,1,left,,"The smallest of the ponds, and the only one without clear water. It had no resident fish before the introduction."
+id,name,region,area,system,role,ecotype,lat,lon,area_ha,max_depth_m,label_side,photo,description
+SL,Spirit Lake,Alaska,Kenai,,source,limnetic,60.593038,-150.986174,123.2,21,right,,
+WK,Wik Lake,Alaska,Kenai,,source,limnetic,60.72,-151.25,74.1,24.4,left,,
+SR,South Rolly Lake,Alaska,Mat-Su,,source,limnetic,61.667,-150.138,43.8,19.2,left,,
+LG,Long Lake,Alaska,Mat-Su,,source,limnetic,61.578,-149.764,16.9,7.9,top,,
+WT,Watson Lake,Alaska,Kenai,,source,benthic,60.539,-150.467,22.8,4.27,right,,
+TL,Tern Lake,Alaska,Kenai,,source,benthic,60.533,-149.55,44.1,3.3,top,,
+FG,Finger Lake,Alaska,Mat-Su,,source,benthic,61.6056,-149.2792,135.7,13.4,left,,
+WB,Walby Lake,Alaska,Mat-Su,,source,benthic,61.62,-149.213,19.6,5.48,right,,
+GL,G Lake,Alaska,Kenai,,recipient,both,60.429949,-151.177817,7,9.4488,top,,"First stocked in 2019 with benthic fish only, which did not establish. It was restocked in 2022 with fish from seven source lakes. Long Lake was left out because its fish were too scarce that year."
+HL,Hope Lake,Alaska,Kenai,,recipient,limnetic,60.421443,-151.187714,10.89,8.8392,bottom,,
+CL,Crystal Lake,Alaska,Kenai,,recipient,limnetic,60.424369,-151.191116,6.76,9.7536,top,,
+RL,Ranchero Lake,Alaska,Kenai,,recipient,limnetic,60.423016,-151.183572,3.12,3.048,right,,
+FL,Fred's Lake,Alaska,Kenai,,recipient,limnetic,60.424326,-151.198213,2.47,1.2192,top,,
+LL,Leisure Lake,Alaska,Kenai,,recipient,benthic,60.415269,-151.210414,4.49,7.0104,bottom,,
+CC,CC Lake,Alaska,Kenai,,recipient,benthic,60.421843,-151.195096,1.82,3.048,bottom,,
+LP,Leisure Pond,Alaska,Kenai,,recipient,benthic,60.419354,-151.207132,0.61,3.1,top,,
+LO,Loon Lake,Alaska,Kenai,,recipient,both,60.519303,-151.049581,8.91,6.7056,top,,"One of two lakes to receive both benthic and limnetic fish, from all eight source lakes."
+MAYER,Mayer Lake,Haida Gwaii,,Mayer,source,limnetic,53.657405,-132.062371,503.3891,,right,,"A large, deep lake with dark, tannin-stained water. Home to ""giant"" stickleback: dark, very large and heavily armoured."
+DRIZZLE,Drizzle Lake,Haida Gwaii,,Drizzle,source,limnetic,53.934427,-132.074178,114.9183,,top,,"A large, deep lake with dark, tannin-stained water. Its ""giant"" stickleback evolved independently of those in Mayer Lake."
+ROADSIDE,Roadside Pond,Haida Gwaii,,Mayer,recipient,limnetic,53.6249,-132.036489,0.0619,1,right,,"A tiny, shallow, clear pond with no resident fish before the introduction."
+DRIZZLEP,Drizzle Pond,Haida Gwaii,,Drizzle,recipient,limnetic,53.92298,-132.101626,0.1691,1,bottom,,"A tiny, shallow, clear pond with no resident fish before the introduction."
+MAYERP,Mayer Pond,Haida Gwaii,,Mayer,recipient,limnetic,53.628325,-132.044728,0.0318,1,left,,"The smallest of the ponds, and the only one without clear water. It had no resident fish before the introduction."

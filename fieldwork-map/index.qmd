@@ -38,7 +38,7 @@ How do populations evolve when they are moved somewhere new? These two sets of e
 <div class="fw-main">
   <div class="fw-map-box">
     <div id="fw-map" role="region" aria-label="Map of study lakes"></div>
-    <button type="button" class="fw-button" data-zoom hidden></button>
+    <div class="fw-zooms" role="group" aria-label="Zoom to"></div>
   </div>
   <div class="fw-panel" aria-live="polite"></div>
 </div>

@@ -9,6 +9,7 @@ Each page has its own folder holding its text, photos, styles and scripts.
 | `index.qmd` | Homepage text (has to stay at the top level) |
 | `home/` | Homepage photos, styles and script, plus the research preview cards (not shown for now) |
 | `research/` | Research page: text in `index.qmd`, project photos in `photos/`, collaborator portraits in `collaborators/` |
+| `highlights/` | Highlights page: text in `index.qmd`, figures in `images/` |
 | `fieldwork-map/` | Evolution in Nature map (not in the menu): lakes, introductions and timeline are spreadsheets in `data/`, header video is in `header/` |
 | `shared/` | Used on every page: logo, footer icons, main styles and scripts |
 | `_quarto.yml` | Site settings: menu, announcement banner, footer |

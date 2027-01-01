@@ -1,16 +1,4 @@
 /*-- scss:rules --*/
-#quarto-content > .topics { padding-block: 0 1rem; }
-
-.topics {
-  // Fine divider line above every section
-  > * { padding-block: 2.5rem; border-top: 1px solid $divider; }
-
-  h2 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.6rem; font-weight: 700; }
-  p { margin-bottom: 1rem; }
-  // Stops the pinned menu covering a heading when it is linked to directly
-  section, h2 { scroll-margin-top: 6rem; }
-}
-
 .topic {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -48,7 +36,7 @@
   .limnetic { --fish: var(--limnetic); }
   circle { fill: var(--fish); stroke: #fff; stroke-width: 2; }
   g path { fill: none; stroke: var(--fish); stroke-width: 1.5; stroke-dasharray: 1 5; stroke-linecap: round; opacity: 0.8; }
-  use { fill: var(--fish); offset-rotate: auto; animation: swim linear infinite; }
+  use { fill: var(--fish); offset-rotate: auto; offset-distance: var(--at); }
 
   .teaser-button {
     position: absolute;
@@ -76,16 +64,6 @@
     aspect-ratio: 460 / 172;
     .teaser-button { top: auto; bottom: 0.6rem; left: 0.6rem; padding: 0.25rem 0.8rem; font-size: 0.85rem; transform: none; }
   }
-}
-
-@keyframes swim {
-  from { offset-distance: 0%; opacity: 0; }
-  12%, 88% { opacity: 1; }
-  to { offset-distance: 100%; opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #quarto-content .map-teaser use { animation: none; offset-distance: var(--at); }
 }
 
 // Papers that open to show a short takeaway
@@ -135,13 +113,9 @@
   &[open]::details-content { height: auto; }
 }
 
-// Sections fade in the first time they are scrolled to (see shared/scripts.html)
-.fade-in > * { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-.fade-in:not(.seen) > * { opacity: 0; transform: translateY(20px); }
 @media (prefers-reduced-motion: reduce) {
   .paper::details-content, .paper summary::after { transition: none; }
 }
-@media print { .fade-in > * { opacity: 1 !important; transform: none !important; } }
 .highlights-link { text-align: center; p { margin: 0; } }
 
 .collaborators {

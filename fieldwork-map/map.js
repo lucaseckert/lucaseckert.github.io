@@ -17,7 +17,6 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
     "Alaska": {
       intro: "In 2019, stickleback from eight source lakes were moved into nine lakes on the Kenai Peninsula, as part of restoring them after invasive fish were removed. Four sources have <em>benthic</em> fish, which feed along the bottom, and four have <em>limnetic</em> fish, which feed in open water. Three lakes received benthic fish, four received limnetic fish, and two received both. Counting a restocking of G Lake in 2022, more than 12,000 fish were moved.",
       land: "These sites are on the traditional and current lands of the Dena’ina Peoples, as well as private land.",
-      close: "Zoom to the introduction lakes",
     },
     "Haida Gwaii": {
       intro: "Beginning in 1993, Tom Reimchen moved “giant” stickleback from two large, dark lakes into three tiny, fishless ponds nearby. The ponds are about a metre deep and very different from the lakes the fish came from.",
@@ -140,8 +139,9 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
 
   const boundsOf = (list) => list.reduce((b, l) => b.extend(l.at), new maplibregl.LngLatBounds());
   // The padding keeps lakes clear of the buttons on the map
+  const padding = () => ({ top: 85, bottom: 105, left: 65, right: 65 });
   const show = (list, maxZoom = 14, jump = calm) =>
-    map.fitBounds(boundsOf(list), { padding: { top: box.clientWidth < 500 ? 85 : 45, bottom: REGIONS[region].close ? 90 : 45, left: 65, right: 65 }, maxZoom, duration: jump ? 0 : 1100 });
+    map.fitBounds(boundsOf(list), { padding: padding(), maxZoom, duration: jump ? 0 : 1100 });
 
   // Lakes too close together to tell apart share one numbered marker until you zoom in
   const grouped = () => {
@@ -175,7 +175,7 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
   const kinds = (lake) => lake.region === "Haida Gwaii" && lake.role === "recipient" ? ["benthic"] : lake.ecotype === "both" ? ["benthic", "limnetic"] : [lake.ecotype];
 
   // Close up, every route at once is a tangle, so only the selected lake's are drawn
-  const closeUp = () => region === "Alaska" && map.getZoom() >= 11;
+  const closeUp = () => region === "Alaska" && map.getZoom() >= 9.5;
   const markers = new Map();
   let drawn = "";
 
@@ -254,19 +254,45 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
       ${moved}`;
   };
 
-  // One button: zooms in to the introduction lakes, or back out to the whole region
+  // Places the zoom buttons go to. In Haida Gwaii there is one for each "system" in lakes.csv,
+  // which covers a lake and everything connected to it.
+  const views = () => {
+    if (region === "Alaska") {
+      const all = here().filter((l) => l.role === "recipient");
+      return [
+        { name: "Zoom to the introduction lakes", lakes: all },
+        { name: "Zoom further", lakes: all.filter((l) => l.id !== "LO") }, // Loon Lake is away from the others
+      ];
+    }
+    return [...new Set(here().map((l) => l.system).filter(Boolean))].map((system) =>
+      ({ name: `Zoom to ${system}`, lakes: here().filter((l) => l.system === system) }));
+  };
+
   let homeZoom = 0;
-  const zoomedIn = () => map.getZoom() > homeZoom + 0.75;
-  const zoomButton = () => {
-    const button = $("[data-zoom]"), text = zoomedIn() ? "Zoom back out" : REGIONS[region].close;
-    button.hidden = !text;
-    button.textContent = text ?? "";
+  const zoomButtons = () => {
+    const zoom = map.getZoom(), edges = map.getBounds(), zoomedIn = zoom > homeZoom + 0.75;
+    const inView = (view) => view.lakes.every((l) => edges.contains(l.at));
+    const reached = (view) => zoomedIn && inView(view) &&
+      zoom > map.cameraForBounds(boundsOf(view.lakes), { padding: padding(), maxZoom: 14 }).zoom - 0.5;
+    let offer = views().filter((view) => !reached(view));
+    // Alaska goes in two steps, so only the next one is offered
+    if (region === "Alaska") {
+      const [all, close] = views();
+      offer = reached(close) ? [] : zoomedIn && inView(close) ? [close] : [all];
+    }
+    const html = offer.map((view) => `<button type="button" class="fw-button" data-zoom="${view.lakes.map((l) => l.id).join()}">${esc(view.name)}</button>`).join("")
+      + (zoomedIn ? '<button type="button" class="fw-button" data-out>Zoom back out</button>' : "");
+    const holder = $(".fw-zooms");
+    if (holder.dataset.now === html) return;
+    const focused = holder.contains(document.activeElement);
+    holder.dataset.now = html;
+    holder.innerHTML = html;
+    if (focused) holder.querySelector("button")?.focus({ preventScroll: true });
   };
 
   const select = (id, move = false) => {
     selected = id;
     write();
-    zoomButton();
     panel.scrollTop = 0;
     if (id && move) {
       const { x, y } = map.project(byId.get(id).at), { clientWidth: w, clientHeight: h } = box;
@@ -288,26 +314,27 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
     select(null);
     show(here(), 11, true);
     homeZoom = map.getZoom();
-    zoomButton();
+    zoomButtons();
     draw();
   };
 
   root.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
-    const { region: r, lake, group } = button.dataset;
+    const { region: r, lake, group, zoom } = button.dataset;
     if (r) { setRegion(r); $(`[data-region="${r}"]`).focus(); }
     else if (lake) select(lake, true);
     else if (group) show(group.split(",").map((id) => byId.get(id)));
     else if ("back" in button.dataset) select(null);
-    else if ("zoom" in button.dataset) show(zoomedIn() ? here() : here().filter((l) => l.role === "recipient" && l.id !== "LO"), zoomedIn() ? 11 : 14);
+    else if (zoom) show(zoom.split(",").map((id) => byId.get(id)));
+    else if ("out" in button.dataset) show(here(), 11);
   });
 
   map.on("zoom", () => {
     const groups = grouped();
     if (groups.map((g) => g.key).join("|") + closeUp() !== drawn) draw(groups);
-    zoomButton();
   });
+  map.on("move", zoomButtons);
   map.once("style.load", () => draw());
 
   // A link such as fieldwork-map/#TL opens the map on that lake

@@ -1,0 +1,70 @@
+---
+pagetitle: "Highlights – Lucas Eckert"
+page-layout: custom
+image: hero-highlights.jpg
+---
+
+:::: {.hero}
+![](hero-highlights.jpg){.hero-image alt=""}
+
+::: {.hero-text}
+# Highlights
+:::
+::::
+
+::: {.summary .content-band}
+Some selected highlights from my research:
+:::
+
+:::::: {.topics .content-band}
+
+::::: {.highlight}
+:::: {.figures}
+![](images/success-design.png){fig-alt="Benthic and limnetic source lakes, and the lakes their fish were moved to"}
+
+![](images/success-results.png){fig-alt="Charts for nine lakes showing how the proportion of each source population changed over two years"}
+::::
+
+**Population success in new environments:** Using a replicated whole-lake transplant experiment of stickleback in the Kenai Peninsula of Alaska, we explored the factors that influence which populations succeed in which environments. We found that some populations were consistently more successful across environmental conditions, suggesting that population characteristics are more important than environmental matching in these contexts. [Eckert *et al.* 2027. Current Biology](https://doi.org/10.1016/j.cub.2026.10.070)
+:::::
+
+::::: {.highlight}
+:::: {.figures style="--columns: 1.06fr 3.33fr"}
+![](images/hybrids-design.png){fig-alt="Which source populations were introduced to which lakes"}
+
+![](images/hybrids-results.png){fig-alt="Inbreeding coefficients for each recipient lake and source population, with negative values in several lakes showing more hybrids than expected"}
+::::
+
+**Hybrid excess following secondary contact:** Again using our replicated whole-lake transplant experiment, we tested how divergence in allopatry among stickleback populations influenced reproductive isolation upon secondary contact. We show that there were actually more hybrids than expected in several cases, challenging our expectation of ecological speciation in these contexts. [Eckert *et al.* 2026. bioRxiv](https://doi.org/10.64898/2026.04.28.721371)
+:::::
+
+::::: {.highlight}
+![](images/herbarium.jpg){fig-alt="Digitized herbarium specimens are grouped by place and year into populations, and mapped around the world"}
+
+**Using herbarium collections to study genetic change:** In a fun side project, we explored the extent to which our vast herbarium collections could be used to understand the genetic state of plant populations globally. By clustering specimens in space and time, we show that we can reconstruct hundreds of thousands of historical plant populations with ample sample sizes for genetic analysis ([Eckert *et al.* 2026. BioScience](https://doi.org/10.1093/biosci/biag048)), and we discuss how such genetic data can be used for genetic monitoring and understanding adaptive responses to global change ([Eckert *et al.* 2026. New Phyt](https://doi.org/10.1111/nph.70454)).
+:::::
+
+::::: {.highlight}
+![](images/rouge-lake.jpg){fig-alt="Photos of Rouge Lake, its location on Haida Gwaii, stickleback with and without lateral plates, and a chart of plate counts before and after the drought"}
+
+**Loss of unique traits:** Rouge Lake in Haida Gwaii contains a population of stickleback listed as Special Concern under COSEWIC due to several evolutionarily unique traits, including an absence of lateral armoured plates. However, we show that a severe drought in 2015 caused dramatic population decline and phenotypic change in many traits, including an increase in lateral plates, raising questions about the status and protection of the population ([Sanderson *et al.* 2026. Evol Appl](https://doi.org/10.1111/eva.70189)). This work also inspired a perspective piece on how selection and drift interact during bottlenecks to produce phenotypic change ([Eckert *et al.* 2026. Can J Zool](https://doi.org/10.1139/cjz-2026-0090)).
+:::::
+
+::::: {.highlight}
+:::: {.figures .photos}
+![](images/alaska-kayak.jpg){fig-alt="A person rowing a small boat on a lake below snowy mountains"}
+
+![](images/alaska-trap.jpg){fig-alt="Stickleback in a minnow trap"}
+
+![](images/alaska-lake.jpg){fig-alt="Spruce trees reflected in a still lake"}
+::::
+
+**Fieldwork in Alaska:** Much of my PhD makes use of a large-scale transplant experiment we are running in Alaska. In 2019, we introduced populations of stickleback to nine natural, but fishless, lakes on the Kenai Peninsula to rehabilitate those ecosystems, and we're using this as an opportunity to track the evolutionary responses of these populations to those new environments. [Alaska Project Website](https://alaskastickleback.com/) [Explore the map [→]{.arrow aria-hidden="true"}](../fieldwork-map/index.qmd){.map-button}
+:::::
+
+::::: {.highlight}
+![](images/reproductive-glands.jpg){fig-alt="Evolutionary transitions between traits, a family tree of fishes with accessory glands marked in red, and estimated differences in evolutionary rates"}
+
+**Parental care selects for reproductive anatomy:** Reproductive accessory glands are organs possessed only by certain fish species, but play crucial functions in securing reproduction and fitness. By estimating evolutionary rates, we show that the presence of parental care likely selected for the development of these organs, rather than sperm competition, challenging our current understanding of the evolution of these organs across taxa. [Eckert *et al.* 2025. Evolution](https://doi.org/10.1093/evolut/qpaf062)
+:::::
+::::::

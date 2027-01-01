@@ -28,7 +28,7 @@ website:
       - text: Research
         href: research/index.qmd
       - text: Highlights
-        href: https://www.lucaseckert.ca/highlights
+        href: highlights/index.qmd
       - text: Publications
         href: https://www.lucaseckert.ca/publications
       - text: Interests
@@ -63,6 +63,7 @@ format:
       - shared/styles.scss
       - home/home.scss
       - research/research.scss
+      - highlights/highlights.scss
       - fieldwork-map/map.scss
     toc: false
     include-after-body: shared/scripts.html
