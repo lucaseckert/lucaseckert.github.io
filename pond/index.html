@@ -19,24 +19,31 @@
   nav > :hover { background: rgb(4 33 29 / .8); }
   nav > :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   #help {
-    position: fixed; left: 0; right: 0; bottom: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px;
+    position: fixed; left: 0; right: 0; bottom: 78px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px;
     margin: 0; padding: 0 20px; opacity: 0; transition: opacity 1.5s; pointer-events: none; text-shadow: 0 1px 8px rgb(0 0 0 / .6);
   }
   kbd { margin-right: 3px; padding: 2px 8px; border: 1px solid rgb(255 255 255 / .35); border-radius: 6px; background: rgb(4 33 29 / .5); font: inherit; font-size: 14px; }
+  #stamina { --level: 0; position: fixed; left: 50%; bottom: 26px; width: min(320px, 70vw); translate: -50%; opacity: 0; transition: opacity 1.5s; pointer-events: none; }
+  #stamina small { display: block; margin-bottom: 5px; text-align: center; font-size: 13px; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+  #stamina div { height: 10px; padding: 2px; border: 1px solid rgb(255 255 255 / .3); border-radius: 99px; background: rgb(4 33 29 / .55); }
+  /* Silver when nearly empty, throat red when full */
+  #stamina i { display: block; height: 100%; width: calc(var(--level) * 100%); border-radius: 99px; background: color-mix(in oklab, #e8352a calc(var(--level) * 130%), #b9cfc4); }
+  .ready #stamina { opacity: 1; }
   .ready #help { opacity: 1; }
   .ready.swimming #help { opacity: 0; }
   #wait { position: fixed; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; transition: opacity .8s; pointer-events: none; }
   .ready #wait, .failed #wait, #sorry { opacity: 0; }
   #sorry { position: fixed; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; pointer-events: none; }
   .failed #sorry { opacity: 1; }
-  .failed #sound, .failed #help { display: none; }
+  .failed #sound, .failed #stamina, .failed #help { display: none; }
 </style>
 </head>
 <body>
 <canvas aria-label="A stickleback swimming in a pond"></canvas>
 <p id="wait">Filling the pond…</p>
 <p id="sorry" hidden>Sorry, this browser can't draw the pond.</p>
-<p id="help"><span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> Steer</span><span>Hold <kbd>Space</kbd> to swim</span><span>Double-tap and hold to sprint</span><span>Eat copepods to redden your throat</span></p>
+<p id="help"><span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> Steer</span><span>Hold <kbd>Space</kbd> to swim</span><span>Double-tap and hold to sprint</span><span>Eat copepods for stamina and a redder throat</span></p>
+<div id="stamina" role="meter" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><small>Stamina</small><div><i></i></div></div>
 <nav><a href="../">← Back to the site</a><button id="sound" type="button" aria-pressed="true">Sound on</button></nav>
 <script type="module">
   // Lets "Filling the pond…" appear before the heavy work starts

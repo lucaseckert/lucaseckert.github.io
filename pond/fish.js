@@ -52,8 +52,8 @@ const sticklebackSkin = () => {
     c.lerp(silver, (1 - smooth(0.03, 0.07, g)) * 0.25);
     c.lerp(dark, (1 - smooth(0.002, 0.008, Math.abs(g - 0.072))) * smooth(-0.01, 0.03, gx) * 0.75);
     c.lerp(dark, (1 - smooth(0.01, 0.035, Math.abs(v - 0.47 - t * 0.9))) * (1 - smooth(0.035, 0.05, t)) * 0.9);
-    const edge = 0.38 + t * 0.5 + n * 0.03 + smooth(0.45, 0.66, t) * 0.4;
-    const red = smooth(edge, edge + 0.13, v) * (1 - smooth(0.5, 0.64, t));
+    const edge = 0.38 + t * 0.5 + n * 0.03 + smooth(0.26, 0.42, t) * 0.4;
+    const red = smooth(edge, edge + 0.13, v) * (1 - smooth(0.33, 0.43, t));
     c.convertLinearToSRGB();
     data.set([c.r * 255, c.g * 255, c.b * 255, red * 255], (j * w + i) * 4);
   }
