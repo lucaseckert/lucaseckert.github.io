@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-14af57031e6ca05edd2a8c27f8bbeabf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-987394a341730dbf45edf6761ba91b87.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <meta property="og:image:width" content="2048">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-content">Skip to main content</a>
+<body class="nav-fixed lake-75 fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -143,8 +143,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="hero">
-<p><img src="hero-interests.jpg" class="hero-image img-fluid" alt=""></p>
+<div class="hero lake-bar">
 <section id="interests" class="level1 hero-text">
 <h1>Interests</h1>
 </section>
@@ -194,6 +193,49 @@ ul.task-list li input[type="checkbox"] {
 (() => {
   const name = document.querySelector(".navbar-title")?.closest("a"), home = document.querySelector(".navbar-nav .nav-link");
   if (name && home) name.href = home.href;
+})();
+
+// Draws the weeds in the thin lake headers, swaying as on the homepage. The bluer the lake, the shorter they are.
+(() => {
+  const bar = document.querySelector(".lake-bar");
+  if (!bar) return;
+  const canvas = document.createElement("canvas"), c = canvas.getContext("2d"), blue = Number(getComputedStyle(bar).getPropertyValue("--blue")) || 0;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const random = (i) => { const n = Math.sin(i * 127.1 + 3.7) * 43758.5; return n - Math.floor(n); }; // The same every time
+  let W, H, next = 0, visible = true;
+  canvas.setAttribute("aria-hidden", "true");
+  bar.prepend(canvas);
+
+  const draw = (time) => {
+    c.clearRect(0, 0, W, H);
+    for (let i = 0; i < Math.round(W / 22); i++) {
+      const x = ((i * 0.618) % 1) * W, y = H + 6, h = H * (0.18 + random(i) * 0.5) * (1 - blue * 0.75), lean = Math.sin(time * 0.7 + random(i + 90) * 6) * h * 0.11;
+      c.strokeStyle = ["#4a6124", "#3a4e1c", "#5d7030"][i % 3];
+      c.lineWidth = 3 + random(i + 50) * 4;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.bezierCurveTo(x + h * 0.05, y - h * 0.35, x - h * 0.08 + lean * 0.4, y - h * 0.7, x + lean, y - h);
+      c.stroke();
+    }
+  };
+  const frame = (now) => {
+    draw(now / 1000);
+    next = visible && !calm.matches ? requestAnimationFrame(frame) : 0;
+  };
+  const start = () => { if (!next) next = requestAnimationFrame(frame); };
+
+  new ResizeObserver(() => {
+    const sharp = Math.min(devicePixelRatio, 2);
+    W = bar.clientWidth;
+    H = bar.clientHeight;
+    canvas.width = W * sharp;
+    canvas.height = H * sharp;
+    c.setTransform(sharp, 0, 0, sharp, 0, 0);
+    c.lineCap = "round";
+    draw(performance.now() / 1000);
+  }).observe(bar);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); }).observe(bar); // Rests when scrolled out of view
+  calm.addEventListener("change", start);
 })();
 
 // Keeps the footer tucked away at the bottom of the window, with only a round "i" button showing.
