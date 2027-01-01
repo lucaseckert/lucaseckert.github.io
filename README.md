@@ -14,6 +14,7 @@ Each page has its own folder holding its text, photos, styles and scripts.
 | `interests/` | Interests page: text in `index.qmd`, pictures in `photos/` |
 | `photos/` | Photos page: captions and order are in `photos.yml`, with a folder of photos for each category |
 | `fieldwork-map/` | Evolution in Nature map (not in the menu): lakes, introductions and timeline are spreadsheets in `data/`, header video is in `header/` |
+| `pond/` | Hidden stickleback game, opened by clicking the fish badge in the menu: page in `index.html`, controls and camera in `game.js`, fish in `fish.js`, plants and rocks in `scenery.js`, light and water in `water.js`. Drawn with the three.js library |
 | `shared/` | Used on every page: logo, footer icons, main styles and scripts |
 | `_quarto.yml` | Site settings: menu, footer |
 
