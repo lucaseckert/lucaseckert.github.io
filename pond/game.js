@@ -29,13 +29,13 @@ const vents = [[-3, 13], [12, -6], [-14, 8], [20, 20], [-24, -4], [4, -18], [30,
 const water = addWater(scene, { vents, glints, tones }), picture = makePicture(renderer, water.uSize);
 
 // Keeps a point out of the ground, surface, rocks and logs. The hollow log is open inside.
-const keepClear = (p, gap) => {
+const keepClear = (p, gap, big = false) => {
   for (const o of obstacles) {
     if (o.a) {
       const { cx, cy, cz, d, inside } = distanceToLog(o, p.x, p.y, p.z), room = o.r * 0.74 - gap;
-      if (o.hollow && !inside) continue;
+      if (o.hollow && !inside && !big) continue;
       let want = d;
-      if (o.hollow && d < o.r * 0.86) want = Math.min(d, room); else if (d < o.r + gap) want = o.r + gap;
+      if (o.hollow && !big && d < o.r * 0.86) want = Math.min(d, room); else if (d < o.r + gap) want = o.r + gap;
       if (want !== d && d > 0.001) p.set(cx + (p.x - cx) / d * want, cy + (p.y - cy) / d * want, cz + (p.z - cz) / d * want);
     } else {
       const dx = p.x - o.x, dy = (p.y - o.y) / o.squash, dz = p.z - o.z, d = Math.hypot(dx, dy, dz), r = o.r + gap;
@@ -50,12 +50,12 @@ const keepClear = (p, gap) => {
 // ---- Fish
 const newFish = (more) => ({ at: new THREE.Vector3(), yaw: 0, pitch: 0, roll: 0, size: 1, speed: 1, phase: Math.random() * 9, fins: Math.random() * 9, strength: 0.5, bend: 0, turning: 0, red: 0, colour: 1, ...more });
 const me = newFish({ at: new THREE.Vector3(1, -6.2, 1), yaw: 0.25, red: 0, speed: 0 });
-const SHOALS = [[-7, 8], [10, -12], [-20, 14], [18, 14], [0, 30]].map(([x, z]) => ({ at: new THREE.Vector3(x, -6, z), goal: new THREE.Vector3(x, -6, z), wait: 0 }));
-const others = Array.from({ length: 26 }, (_, i) => {
-  const shoal = SHOALS[i % SHOALS.length], from = new THREE.Vector3(random(-2, 2), random(-1, 1), random(-2, 2));
+const SHOALS = [[-3, 7], [10, -12], [-20, 14], [18, 14], [0, 30], [-4, -6], [24, -4], [-16, -18], [6, 11]].map(([x, z]) => ({ at: new THREE.Vector3(x, -6, z), goal: new THREE.Vector3(x, -6, z), wait: 0 }));
+const others = Array.from({ length: 54 }, (_, i) => {
+  const shoal = SHOALS[i % SHOALS.length], from = new THREE.Vector3(random(-3, 3), random(-1.3, 1.3), random(-3, 3));
   return newFish({ shoal, from, at: shoal.at.clone().add(from), yaw: random(0, 6.28), size: random(0.62, 0.9), colour: random(0.05, 0.4), red: 0, beat: random(0, 9), fright: 0 });
 });
-const fish = makeFish(scene, 1 + others.length), ahead = new THREE.Vector3(), aim = new THREE.Vector3();
+const fish = makeFish(scene, 1), crowd = makeFish(scene, others.length, { crowd: true }), ahead = new THREE.Vector3(), aim = new THREE.Vector3();
 
 // Moves a fish along its heading and works out how its body bends
 const swim = (f, dt) => {
@@ -70,12 +70,17 @@ const swim = (f, dt) => {
 const moveOthers = (dt, time) => {
   for (const s of SHOALS) {
     s.wait -= dt;
-    if (s.wait < 0 || s.at.distanceTo(s.goal) < 1) {
-      const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * 30, x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const lost = s.at.distanceTo(me.at) > 15 && s.goal.distanceTo(me.at) > 15;
+    if (s.wait < 0 || s.at.distanceTo(s.goal) < 1 || (lost && s.wait < 22)) {
+      // Shoals tend to wander near the player
+      const near = lost || Math.random() < 0.7, a = Math.random() * 6.28, r = near ? 3 + Math.random() * 10 : Math.sqrt(Math.random()) * 30;
+      let x = Math.cos(a) * r + (near ? me.at.x : 0), z = Math.sin(a) * r + (near ? me.at.z : 0);
+      const out = Math.max(1, Math.hypot(x, z) / 34);
+      x /= out; z /= out;
       s.goal.set(x, clamp(ground(x, z) * (0.3 + Math.random() * 0.45), -9, -1.5), z);
       s.wait = 30;
     }
-    s.at.lerp(aim.copy(s.goal).sub(s.at).setLength(0.8 * dt).add(s.at), 1);
+    s.at.lerp(aim.copy(s.goal).sub(s.at).setLength(1.2 * dt).add(s.at), 1);
   }
   for (const f of others) {
     f.beat += dt;
@@ -93,7 +98,54 @@ const moveOthers = (dt, time) => {
     const burst = 0.5 + 0.5 * Math.sin(f.beat * 1.7);
     f.speed += ((f.fright ? 5.5 : clamp(gap * 0.5, 0.15, 2.2) * (0.4 + burst)) - f.speed) * ease(f.fright ? 9 : 2, dt);
     swim(f, dt);
+    passTrout(f.at, 0.2);
     keepClear(f.at, 0.2);
+  }
+};
+
+// ---- Rainbow trout: big, calm and not interested in sticklebacks
+const TROUT = 2, trout = Array.from({ length: TROUT }, (_, i) => {
+  const a = (i / TROUT) * 6.28 + 0.9, r = 14 + i * 3;
+  return newFish({ at: new THREE.Vector3(Math.sin(a) * r, -5, Math.cos(a) * r), yaw: a + 1.5, size: 3 + (i / (TROUT - 1)), goal: new THREE.Vector3(Math.cos(a) * 12, -4.5, Math.sin(a) * 12), wait: 20, pace: 1.1 + (i % 3) * 0.3 });
+});
+const bigFish = makeFish(scene, TROUT, { trout: true }), nose = new THREE.Vector3();
+const moveTrout = (dt) => {
+  for (const f of trout) {
+    f.wait -= dt;
+    if (f.wait < 0 || f.at.distanceTo(f.goal) < 4) {
+      const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * 30, x = Math.cos(a) * r, z = Math.sin(a) * r;
+      f.goal.set(x, ground(x, z) * (0.3 + Math.random() * 0.4), z);
+      f.wait = 35;
+    }
+    // Look a little way ahead, and bend the path around anything there
+    aim.copy(f.goal).sub(f.at).setLength(1);
+    nose.copy(f.at).addScaledVector(heading(f.yaw, f.pitch, ahead), 3);
+    const x = nose.x, y = nose.y, z = nose.z;
+    keepClear(nose, 0.9, true);
+    aim.x += (nose.x - x) * 1.5; aim.y += (nose.y - y) * 1.5; aim.z += (nose.z - z) * 1.5;
+    for (const o of trout) if (o !== f && o.at.distanceTo(f.at) < 4) aim.addScaledVector(nose.copy(f.at).sub(o.at).setLength(1), 0.9);
+    const turn = clamp(turnTo(f.yaw, Math.atan2(aim.x, aim.z)), -0.7, 0.7);
+    f.turning += (turn - f.turning) * ease(1.5, dt);
+    f.yaw += f.turning * dt;
+    f.pitch += (clamp(Math.atan2(aim.y, Math.hypot(aim.x, aim.z)), -0.3, 0.3) - f.pitch) * ease(0.8, dt);
+    f.roll += (f.turning * 0.15 - f.roll) * ease(2, dt);
+    f.speed += (f.pace - f.speed) * ease(1, dt);
+    f.at.addScaledVector(heading(f.yaw, f.pitch, ahead), f.speed * dt);
+    f.phase += (1.6 + f.speed * 1.5) * dt;
+    f.fins += 1.8 * dt;
+    f.strength = 0.6;
+    f.bend += (clamp(f.turning * 0.3, -0.3, 0.3) - f.bend) * ease(2, dt);
+    keepClear(f.at, 0.6, true);
+  }
+};
+// Nothing swims through a trout: points too close to one are moved to its side
+const passTrout = (p, gap) => {
+  for (const f of trout) {
+    heading(f.yaw, f.pitch, ahead);
+    nose.copy(p).sub(f.at);
+    nose.addScaledVector(ahead, -clamp(nose.dot(ahead), -0.3 * f.size, 0.38 * f.size));
+    const d = nose.length(), want = f.size * 0.095 + gap;
+    if (d < want && d > 0.001) p.addScaledVector(nose, want / d - 1);
   }
 };
 
@@ -224,6 +276,7 @@ const steer = (dt) => {
   me.speed += ((sprint ? 7.5 : going ? 2.7 : 0.04) - me.speed) * ease(sprint ? 6 : going ? 3 : 1.6, dt);
   const before = me.at.clone();
   swim(me, dt);
+  passTrout(me.at, 0.2);
   keepClear(me.at, 0.24);
   const moved = me.at.distanceTo(before) / dt;
   if (moved < me.speed * 0.6) me.speed = Math.min(me.speed, Math.max(0.5, moved)); // Bumped into something
@@ -241,6 +294,7 @@ const follow = (dt, time) => {
   heading(view.yaw + view.swing, view.pitch * close, aim);
   camera.position.copy(me.at).addScaledVector(aim, -view.far);
   camera.position.y += 0.08 + 0.52 * close;
+  passTrout(camera.position, 0.25);
   keepClear(camera.position, 0.16);
   view.at.copy(me.at).addScaledVector(heading(view.yaw, view.pitch * close, aim), 1.1 * close);
   view.at.y += 0.05 + 0.2 * close;
@@ -269,14 +323,19 @@ addEventListener("resize", () => { stale = true; });
 
 const step = (dt) => {
   const time = (shared.uTime.value += dt);
+  moveTrout(dt);
   steer(dt);
   moveOthers(dt, time);
   movePrey(dt);
   moveSparks(dt);
   follow(dt, time);
   shared.uFish.value.copy(me.at);
-  [me, ...others].forEach((f, i) => fish.set(i, f));
+  fish.set(0, me);
   fish.update();
+  others.forEach((f, i) => crowd.set(i, f));
+  crowd.update();
+  trout.forEach((f, i) => bigFish.set(i, f));
+  bigFish.update();
   water.update(camera);
   sound.update(me.speed);
 };
@@ -312,5 +371,5 @@ page.className = "ready";
 renderer.setAnimationLoop(frame);
 
 // For trying things out in the browser's console
-export const game = { me, others, held, view, prey, swarms, camera, renderer, step, get eaten() { return eaten; }, get detail() { return renderer.getPixelRatio(); }, begin };
+export const game = { me, others, trout, held, view, prey, swarms, camera, renderer, step, get eaten() { return eaten; }, get detail() { return renderer.getPixelRatio(); }, begin };
 window.pond = Object.assign(game, { plants, picture, scene, setDetail(d) { detail = d; stale = true; } });

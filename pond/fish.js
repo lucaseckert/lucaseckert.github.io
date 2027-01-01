@@ -1,4 +1,4 @@
-// The sticklebacks: shape, colours and swimming movement, all made here in code
+// The sticklebacks and trout: shape, colours and swimming movement, all made here in code
 import * as THREE from "./three.min.js";
 import { inWater } from "./water.js";
 
@@ -18,12 +18,24 @@ const curve = (list, t) => {
   const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
   return b + 0.5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a)));
 };
+const STICKLEBACK = { top: TOP, bottom: BOTTOM, width: WIDTH, eye: { t: 0.108, x: 0.024, y: 0.021, r: 0.031, colours: ["#020506", "#e8d27a", "#25c8d8", "#123a40"] } };
+const TROUT = {
+  top: [0.006, 0.022, 0.039, 0.058, 0.077, 0.091, 0.095, 0.08, 0.058, 0.042, 0.037, 0.04],
+  bottom: [-0.014, -0.028, -0.042, -0.06, -0.079, -0.092, -0.093, -0.076, -0.052, -0.038, -0.034, -0.037],
+  width: [0.01, 0.023, 0.034, 0.045, 0.054, 0.059, 0.057, 0.044, 0.028, 0.017, 0.012, 0.008],
+  eye: { t: 0.082, x: 0.025, y: 0.014, r: 0.0155, colours: ["#020506", "#d9c26a", "#8a7a3a", "#2a2f20"] },
+};
 const LENGTH = 0.95, zAt = (t) => 0.5 - t * LENGTH;
 
 // Skin, as seen from the side: t runs from snout to tail, v from back (0) to belly (1).
 // The fourth channel marks where a breeding male turns red.
-const makeSkin = () => {
-  const w = 1024, h = 512, data = new Uint8Array(w * h * 4), c = new THREE.Color(), set = (k) => new THREE.Color(k);
+const W = 1024, H = 512, set = (k) => new THREE.Color(k);
+const toTexture = (data) => {
+  const skin = new THREE.DataTexture(data, W, H);
+  return Object.assign(skin, { colorSpace: THREE.SRGBColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy: 8, needsUpdate: true });
+};
+const sticklebackSkin = () => {
+  const w = W, h = H, data = new Uint8Array(w * h * 4), c = new THREE.Color();
   const back = set("#0f4450"), flank = set("#1f8a8c"), silver = set("#8fc4b4"), dark = set("#10201f"), gold = set("#8a8a4a");
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const t = i / w, v = j / h, n = noise(t * 24, v * 7) * 0.5 + noise(t * 61 + 3, v * 19) * 0.3;
@@ -45,16 +57,42 @@ const makeSkin = () => {
     c.convertLinearToSRGB();
     data.set([c.r * 255, c.g * 255, c.b * 255, red * 255], (j * w + i) * 4);
   }
-  const skin = new THREE.DataTexture(data, w, h);
-  Object.assign(skin, { colorSpace: THREE.SRGBColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy: 8, needsUpdate: true });
-  return skin;
+  return toTexture(data);
+};
+// Rainbow trout: olive back with dark spots, silver sides with a pink stripe, pale belly
+const troutSkin = () => {
+  const data = new Uint8Array(W * H * 4), c = new THREE.Color();
+  const back = set("#3f5a38"), side = set("#a9b8a4"), belly = set("#e4e6d6"), pink = set("#d0506a"), dark = set("#12180f"), hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const t = i / W, v = j / H, n = noise(t * 21, v * 6) * 0.5;
+    c.copy(back).lerp(side, smooth(0.22, 0.44, v + n * 0.05)).lerp(belly, smooth(0.62, 0.82, v));
+    c.lerp(pink, Math.exp(-(((v - 0.49) / 0.085) ** 2)) * smooth(0.06, 0.2, t) * (0.72 + n * 0.25));
+    c.lerp(pink, (1 - smooth(0.03, 0.055, Math.hypot(t - 0.15, (v - 0.52) * 0.2))) * 0.45); // Rosy cheek
+    // Spots, one at a random place in each small square, fewer lower down
+    const sx = t * 62, sy = v * 15;
+    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) {
+      const gx = Math.floor(sx) + a, gy = Math.floor(sy) + b;
+      if (hash(gx, gy) > 0.8 - smooth(0.28, 0.6, gy / 15) * 0.75) continue;
+      const d = Math.hypot(sx - gx - 0.2 - 0.6 * hash(gx + 9, gy), sy - gy - 0.2 - 0.6 * hash(gx, gy + 9)), r = 0.16 + 0.14 * hash(gx + 3, gy + 5);
+      c.lerp(dark, (1 - smooth(r, r + 0.14, d)) * 0.85);
+    }
+    // Gill cover and mouth
+    const gx = t - 0.135, gy = (v - 0.53) * 0.2, g = Math.hypot(gx, gy);
+    c.lerp(dark, (1 - smooth(0.002, 0.007, Math.abs(g - 0.066))) * smooth(-0.01, 0.03, gx) * 0.6);
+    c.lerp(dark, (1 - smooth(0.01, 0.03, Math.abs(v - 0.5 - t * 1.6))) * (1 - smooth(0.07, 0.085, t)) * 0.8);
+    c.convertLinearToSRGB();
+    data.set([c.r * 255, c.g * 255, c.b * 255, 0], (j * W + i) * 4);
+  }
+  return toTexture(data);
 };
 
-// Collects triangles. kind: 0 skin, 1 plain colour, 2 fin. flap: how far a pectoral fin point is from its base, signed by side.
+// Collects triangles. kind: 0 skin, 1 plain colour, 2 clear fin, 3 solid fin. flap: how far a pectoral fin point is from its base, signed by side.
+let simple = false; // Simpler shapes for fish that are never seen right up close
 const shape = () => {
   const a = { position: [], normal: [], uv: [], color: [], kind: [], flap: [] }, index = [];
   const point = (p, n, uv, c, kind, flap = 0) => { a.position.push(...p); a.normal.push(...n); a.uv.push(...uv); a.color.push(...c); a.kind.push(kind); a.flap.push(flap); return a.kind.length - 1; };
   const grid = (w, h, at) => {
+    if (simple) { w = Math.max(4, Math.round(w * 0.5)); h = Math.max(2, Math.round(h * 0.45)); }
     const first = a.kind.length;
     for (let j = 0; j <= h; j++) for (let i = 0; i <= w; i++) point(...at(i / w, j / h));
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = first + j * (w + 1) + i; index.push(k, k + 1, k + w + 1, k + 1, k + w + 2, k + w + 1); }
@@ -74,11 +112,11 @@ const shape = () => {
 };
 const rgb = (hex) => new THREE.Color(hex).toArray();
 
-const bodyShape = () => {
-  const s = shape();
+const bodyShape = (fish) => {
+  const s = shape(), { eye } = fish;
   const surface = (t, a) => {
-    const top = curve(TOP, t), bottom = curve(BOTTOM, t), mid = (top + bottom) / 2, c = Math.cos(a), q = Math.sin(a);
-    return [curve(WIDTH, t) * Math.sign(q) * Math.abs(q) ** 0.85, mid + (top - bottom) / 2 * c, zAt(t)];
+    const top = curve(fish.top, t), bottom = curve(fish.bottom, t), mid = (top + bottom) / 2, c = Math.cos(a), q = Math.sin(a);
+    return [curve(fish.width, t) * Math.sign(q) * Math.abs(q) ** 0.85, mid + (top - bottom) / 2 * c, zAt(t)];
   };
   s.grid(28, 56, (u, w) => {
     const a = u * Math.PI * 2, t = w ** 1.25, e = 0.004, P = (x) => new THREE.Vector3(...x);
@@ -87,12 +125,13 @@ const bodyShape = () => {
     if (n.x * Math.sin(a) + n.y * Math.cos(a) < 0) n.negate();
     return [surface(t, a), n.toArray(), [t, u < 0.5 ? u * 2 : 2 - u * 2], [1, 1, 1], 0];
   });
-  // Eyes: dark pupil, blue-green iris
+  // Eyes: dark pupil and coloured iris
   for (const side of [-1, 1]) s.grid(20, 24, (u, w) => {
-    const a = u * Math.PI * 2, b = w * Math.PI * 0.6, n = [side * Math.cos(b), Math.sin(b) * Math.cos(a), Math.sin(b) * Math.sin(a)], r = 0.031;
-    const colour = b < 0.55 ? "#020506" : b < 0.62 ? "#e8d27a" : b < 1.12 ? "#25c8d8" : "#123a40";
-    return [[side * 0.024 + n[0] * 0.021, 0.021 + n[1] * r, zAt(0.108) + n[2] * r], n, [0, 0], rgb(colour), 1];
+    const a = u * Math.PI * 2, b = w * Math.PI * 0.6, n = [side * Math.cos(b), Math.sin(b) * Math.cos(a), Math.sin(b) * Math.sin(a)], r = eye.r;
+    const colour = eye.colours[b < 0.55 ? 0 : b < 0.62 ? 1 : b < 1.12 ? 2 : 3];
+    return [[side * eye.x + n[0] * r * 0.68, eye.y + n[1] * r, zAt(eye.t) + n[2] * r], n, [0, 0], rgb(colour), 1];
   });
+  if (fish === TROUT) return s.build();
   // Three spines along the back and one on each side of the belly
   const spine = (base, tip, r) => s.grid(6, 3, (u, w) => {
     const a = u * Math.PI * 2, k = r * (1 - w * 0.95), n = [Math.cos(a), 0, Math.sin(a)];
@@ -103,20 +142,34 @@ const bodyShape = () => {
   return s.build();
 };
 
-const finShape = () => {
-  const s = shape(), clear = [0.75, 0.85, 0.7];
+const finShape = (fish) => {
+  const s = shape(), clear = [0.75, 0.85, 0.7], solid = fish === TROUT ? 3 : 2;
   // A flat fin in the middle of the body, from a base line to an outer edge, both given as [t, y] lists
   const middle = (base, outer, colour) => {
     const pick = (list, u) => { const f = u * (list.length - 1), i = Math.min(list.length - 2, Math.floor(f)), k = f - i; return [0, 1].map((j) => list[i][j] + (list[i + 1][j] - list[i][j]) * k); };
-    s.grid(16, 5, (u, w) => { const a = pick(base, u), b = pick(outer, u); return [[0, a[1] + (b[1] - a[1]) * w, zAt(a[0] + (b[0] - a[0]) * w)], [1, 0, 0], [u, w], colour, 2]; });
+    s.grid(16, 5, (u, w) => { const a = pick(base, u), b = pick(outer, u); return [[0, a[1] + (b[1] - a[1]) * w, zAt(a[0] + (b[0] - a[0]) * w)], [1, 0, 0], [u, w], colour, solid]; });
   };
+  // A pair of fins, one on each side. size: length from base to edge
+  const pair = (t, x, y, size, spread, colour) => {
+    for (const side of [-1, 1]) s.grid(10, 5, (u, w) => {
+      const a = (u - 0.5) * 1.5 + spread, r = size * w * (1 - 0.12 * Math.abs(u - 0.5));
+      return [[side * x, y + (u - 0.5) * size * 0.36 + Math.sin(a) * r, zAt(t) - Math.cos(a) * r], [side, 0, 0], [u, w], colour, solid, side * r];
+    });
+  };
+  if (fish === TROUT) {
+    const olive = [0.2, 0.25, 0.13], rosy = [0.5, 0.3, 0.2];
+    middle([[0.43, 0.09], [0.5, 0.09], [0.58, 0.086]], [[0.49, 0.168], [0.55, 0.15], [0.625, 0.108]], olive);
+    middle([[0.8, 0.05], [0.83, 0.046]], [[0.845, 0.076], [0.868, 0.066]], olive); // The small fatty fin of salmon and trout
+    middle([[0.7, -0.064], [0.78, -0.048]], [[0.755, -0.125], [0.825, -0.07]], rosy);
+    middle([[0.975, 0.039], [0.975, -0.036]], [[1.13, 0.115], [1.115, 0.05], [1.1, 0], [1.115, -0.05], [1.13, -0.112]], olive);
+    pair(0.225, 0.045, -0.058, 0.095, -0.35, rosy);
+    pair(0.52, 0.032, -0.088, 0.07, -0.35, rosy);
+    return s.build();
+  }
   middle([[0.655, 0.068], [0.75, 0.05], [0.89, 0.024]], [[0.70, 0.165], [0.77, 0.14], [0.85, 0.095], [0.935, 0.045]], clear);
   middle([[0.69, -0.058], [0.78, -0.037], [0.89, -0.019]], [[0.74, -0.14], [0.80, -0.122], [0.87, -0.085], [0.935, -0.04]], clear);
   middle([[0.985, 0.021], [0.985, -0.019]], [[1.115, 0.098], [1.137, 0.06], [1.128, 0.02], [1.128, -0.02], [1.137, -0.06], [1.115, -0.096]], clear);
-  for (const side of [-1, 1]) s.grid(10, 5, (u, w) => {
-    const a = (u - 0.5) * 1.5, r = 0.125 * w * (1 - 0.12 * Math.abs(u - 0.5));
-    return [[side * 0.063, -0.03 + (u - 0.5) * 0.045 + Math.sin(a) * r, zAt(0.285) - Math.cos(a) * r], [side, 0, 0], [u, w], clear, 2, side * r];
-  });
+  pair(0.285, 0.063, -0.03, 0.125, 0, clear);
   return s.build();
 };
 
@@ -142,7 +195,13 @@ const swim = (shader) => {
         float red = skin.a * vLook.x;
         diffuseColor.rgb = mix(plain, vec3(.86, .035, .012), min(red, 1.));
       }`)
-    .replace("#include <color_fragment>", "if (vKind > .5) diffuseColor.rgb = vColor.rgb;")
+    .replace("#include <color_fragment>", `
+      if (vKind > .5) diffuseColor.rgb = vColor.rgb;
+      if (vKind > 2.5) { // Rays and dark spots on trout fins
+        diffuseColor.rgb *= .7 + .5 * abs(sin(vAt.x * 37.7));
+        vec2 cell = vAt * vec2(7., 4.5); cell.x += .5 * mod(floor(cell.y), 2.);
+        if (vColor.r < .3) diffuseColor.rgb *= 1. - .8 * smoothstep(.3, .2, length(fract(cell) - .5));
+      }`)
     .replace("#include <emissivemap_fragment>", `
       if (vKind < .5) {
         float rim = pow(1. - abs(dot(normal, normalize(vViewPosition))), 4.);
@@ -153,13 +212,15 @@ const swim = (shader) => {
       if (vKind > 1.5) { // Fin rays, clearer between them and towards the edge
         float rays = smoothstep(.25, 1., abs(sin(vAt.x * 37.7)));
         diffuseColor.a = (.22 + .4 * rays) * (1. - .45 * vAt.y);
+        if (vKind > 2.5) diffuseColor.a = .97 - .3 * vAt.y * (1. - rays);
       }
       #include <opaque_fragment>`);
 };
 
 // A group of fish that swim independently. set(i, ...) moves one of them; call update() once per frame.
-export const makeFish = (scene, count) => {
-  const skin = makeSkin(), group = [bodyShape(), finShape()].map((geometry, k) => {
+export const makeFish = (scene, count, { trout = false, crowd = false } = {}) => {
+  simple = crowd;
+  const kind = trout ? TROUT : STICKLEBACK, skin = trout ? troutSkin() : sticklebackSkin(), group = [bodyShape(kind), finShape(kind)].map((geometry, k) => {
     const material = inWater(new THREE.MeshStandardMaterial({ map: skin, vertexColors: true, roughness: 0.5, metalness: 0, transparent: k === 1, depthWrite: k === 0, side: k ? THREE.DoubleSide : 0 }), swim, "fish");
     const mesh = new THREE.InstancedMesh(geometry, material, count);
     mesh.frustumCulled = false;
