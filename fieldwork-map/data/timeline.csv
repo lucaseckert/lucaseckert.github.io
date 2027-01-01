@@ -1,10 +1,10 @@
 region,year,title
 Alaska,2018,Lakes cleared
-Alaska,2019,Introductions
-Alaska,2020,First sampling
-Alaska,2021,Second sampling
-Alaska,2022,G Lake restocked
-Alaska,2024,G Lake sampled
+Alaska,2019,Introductions (except G Lake)
+Alaska,2020,Sampling
+Alaska,2021,Sampling
+Alaska,2022,G Lake introduction
+Alaska,2023–2027,Sampling
 Haida Gwaii,1993,Roadside Pond
 Haida Gwaii,1997,Drizzle Pond
 Haida Gwaii,2010,Mayer Pond
