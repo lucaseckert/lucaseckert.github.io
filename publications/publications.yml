@@ -1,7 +1,7 @@
 # The list on the publications page, in the order shown. To add a paper, copy an entry and fill it in.
 #
 #   tags:     as many as apply, with spaces between: experimental, divergence, macrogenetics, stickleback,
-#             plants, alaska, haida-gwaii, or other if none fit. The full names are at the top of _list.ejs
+#             plants, alaska, haida-gwaii. Leave out if none fit. The full names are at the top of _list.ejs
 #   year:     or "In review" / "Accepted"
 #   section:  only for papers that aren't accepted yet: review
 #   link, preprint, pdf: each one given gets a button; leave out any you don't have
@@ -26,7 +26,6 @@
   year: Accepted
   journal: FACETS
   authors: Katherine Hébert, Nathan Early, John Reynolds, Diane Srivastava, Brian Starzomski, Michelle Tseng, Guillaume Larocque, James Pagé, Ciara Raudsepp-Hearne, Peter Soroye, Sandra Emery, David Hunt, Pierre Rogy, Christophe Brabant, Stephen Deedes, Camila Diaz-Corzo, Lucas Eckert, ... Laura Pollock
-  tags: other
   preprint: https://doi.org/10.32942/X2T09G
 
 - title: Source population identity predicts success better than environmental matching in stickleback introductions
@@ -120,7 +119,6 @@
   year: 2025
   journal: Evolution
   authors: Lucas Eckert, Jessica Miller, John Fitzpatrick, Sigal Balshine, Benjamin Bolker
-  tags: other
   link: https://doi.org/10.1093/evolut/qpaf062
   pdf: https://drive.google.com/open?id=1wpjfxc9vEkrroA5_bRAA_SZHE4wbCCKO
 
@@ -144,6 +142,5 @@
   year: 2023
   journal: Fisheries Research
   authors: Caitlyn Synyshyn, Lucas Eckert, Adrienne McLean, Megan Cyr, Sigal Balshine
-  tags: other
   link: https://doi.org/10.1016/j.fishres.2022.106524
   pdf: https://drive.google.com/open?id=1pnihrtpBHKZ5kC1muThHEH7ur5nemM_Y
