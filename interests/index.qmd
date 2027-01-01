@@ -1,12 +1,11 @@
 ---
 pagetitle: "Interests – Lucas Eckert"
 page-layout: custom
+body-classes: lake-75
 image: hero-interests.jpg
 ---
 
-:::: {.hero}
-![](hero-interests.jpg){.hero-image alt=""}
-
+:::: {.hero .lake-bar}
 ::: {.hero-text}
 # Interests
 :::

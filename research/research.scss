@@ -103,7 +103,8 @@
 @media (prefers-reduced-motion: reduce) {
   .paper::details-content, .paper summary::after { transition: none; }
 }
-.highlights-link { text-align: center; p { margin: 0; } }
+// Plain text between the cards
+.topics > .highlights-link { padding-block: 0.5rem; background: none; box-shadow: none; text-align: center; p { margin: 0; } }
 
 .collaborators {
   text-align: center;

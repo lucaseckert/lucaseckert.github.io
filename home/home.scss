@@ -12,7 +12,8 @@ $footer: 85px; // Height of the footer on wide screens
   background: linear-gradient(#66762f, #4e6129 55%, #2b3713);
   color: #fff;
 }
-.lake-water { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lake-water, .lake-front { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lake-front { pointer-events: none; } // Fish in front of the text and photo
 
 .lake-intro {
   position: relative;

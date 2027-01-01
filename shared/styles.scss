@@ -150,7 +150,45 @@ $hero-spare: 90px;
 }
 @keyframes hero-drift { to { transform: translateY(calc((100% - #{$hero-spare}) * 0.5)); } } // 1 = photo stays still, 0 = no effect
 
-/* Research summary */
+/* Lake colours. Each page has its place between green (0) and blue (1), set with body-classes at the top of its
+   index.qmd. It colours the header and, very faintly, the page behind the white cards */
+.lake-0 { --blue: 0; }
+.lake-25 { --blue: 0.25; }
+.lake-50 { --blue: 0.5; }
+.lake-75 { --blue: 0.75; }
+.lake-100 { --blue: 1; }
+body[class*="lake-"] {
+  --mix: calc(var(--blue) * 100%);
+  --tint: color-mix(in srgb, #e4edf3 var(--mix), #eef0e3);
+  background: var(--tint);
+  .footer, .nav-footer { background: var(--tint); }
+}
+
+// White card that page content sits on
+%card { border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(29, 44, 34, 0.08), 0 6px 22px rgba(29, 44, 34, 0.07); }
+
+/* Thin lake header, a smaller version of the homepage's lake. The weeds are drawn by scripts.html */
+.lake-bar {
+  min-height: 165px;
+  background: linear-gradient(color-mix(in srgb, #286f9a var(--mix), #66762f), color-mix(in srgb, #14507c var(--mix), #4e6129) 55%, color-mix(in srgb, #06203c var(--mix), #2b3713));
+
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    align-self: end;
+    width: 100%;
+    max-width: $content-width;
+    padding: 2.6rem 1.5rem 1.4rem; // Room at the top for the fish badge
+    text-align: left;
+  }
+  h1 { margin: 0; font-size: clamp(3rem, 7vw, 4.75rem); line-height: 1; letter-spacing: -0.03em; }
+}
+
+/* Summary under the header */
 .summary p {
   margin: 0;
   font-size: 1.2rem;
@@ -160,13 +198,13 @@ $hero-spare: 90px;
 }
 
 /* Page sections (research, highlights and interests) */
-#quarto-content > .topics { padding-block: 0 1rem; }
+#quarto-content > .topics { padding-block: 2rem 2.5rem; }
 
 .topics {
-  // Fine divider line above every section
-  > * { padding-block: 2.5rem; border-top: 1px solid $divider; }
-  // No line needed straight under the header photo
-  .hero + & > :first-child { border-top: 0; }
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  > * { @extend %card; padding: 1.75rem 2rem; }
 
   h2 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.6rem; font-weight: 700; }
   p { margin-bottom: 1rem; }
@@ -188,9 +226,9 @@ $hero-spare: 90px;
 }
 
 // Sections fade in the first time they are scrolled to (see shared/scripts.html)
-.fade-in > * { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-.fade-in:not(.seen) > * { opacity: 0; transform: translateY(20px); }
-@media print { .fade-in > * { opacity: 1 !important; transform: none !important; } }
+.fade-in { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.fade-in:not(.seen) { opacity: 0; transform: translateY(20px); }
+@media print { .fade-in { opacity: 1 !important; transform: none !important; } }
 
 /* Footer: affiliations on the left, profile icons on the right */
 // Fine divider line above the footer, inset to the content width
@@ -292,7 +330,8 @@ $hero-spare: 90px;
 // Phones and small tablets
 @media (max-width: 767.98px) {
   .content-band { padding: 2.5rem 1.25rem; }
-  .topic { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .topic { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .topics > * { padding: 1.25rem; }
   .footer::before { width: calc(100% - 2.5rem); }
   .footer .nav-footer {
     flex-direction: column;

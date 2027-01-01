@@ -1,6 +1,7 @@
 ---
 pagetitle: "Evolution in Nature – Lucas Eckert"
 page-layout: custom
+body-classes: lake-0
 image: header/hero-fieldwork.jpg
 search: false
 # Not in the menu, and search engines are asked to skip it

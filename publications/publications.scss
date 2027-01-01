@@ -1,5 +1,5 @@
 /*-- scss:rules --*/
-// Google Scholar and ORCID icons under the title
+// Google Scholar and ORCID icons beside the title
 .hero-text p:has(img[src*="icons/"]) {
   display: flex;
   justify-content: center;
@@ -43,7 +43,7 @@
   flex-wrap: wrap;
   padding: 4px;
   border-radius: 999px;
-  background: #ededea;
+  background: rgba(37, 38, 26, 0.09);
   button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); color: $olive; font-weight: 700; }
 }
 // Arrow that flips when the tags are open
@@ -97,7 +97,8 @@
 }
 .pub-count { margin: 0.9rem 0 0; padding-left: 0.5rem; color: #6b6c60; font-size: 0.95rem; }
 
-.pub-section h2 { margin: 2rem 0 0.75rem; padding: 0 0 0 1.25rem; border: 0; font-size: 1.3rem; font-weight: 700; }
+.pub-section { @extend %card; margin-top: 1.25rem; padding: 1.5rem 1rem 0.75rem; }
+.pub-section h2 { margin: 0 0 0.75rem; padding: 0 0 0 1.25rem; border: 0; font-size: 1.3rem; font-weight: 700; }
 
 // Each paper: year, details, then buttons. The whole row lifts on hover and opens the paper.
 .pubs { margin: 0; padding: 0; list-style: none; }
@@ -153,8 +154,6 @@
 
 .pub-cover {
   margin-top: 2.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid $divider;
   text-align: center;
   p { margin: 0; }
   p + p { margin-top: 1rem; font-size: 1rem; }
@@ -171,6 +170,7 @@
 // Phones and small tablets
 @media (max-width: 767.98px) {
   .pub-filters .pub-first { order: 1; } // Below the tags
+  .pub-section { padding-inline: 0.6rem; }
   .pub { grid-template-columns: minmax(0, 1fr); padding-inline: 0.5rem; }
   .pub::before { inset-inline: 0.5rem; }
   .pub-section h2 { padding-left: 0.5rem; }

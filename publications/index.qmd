@@ -1,6 +1,7 @@
 ---
 pagetitle: "Publications – Lucas Eckert"
 page-layout: custom
+body-classes: lake-50
 image: hero-publications.jpg
 # The papers are in publications.yml; _list.ejs lays them out
 listing:
@@ -13,9 +14,7 @@ listing:
 include-after-body: scripts.html
 ---
 
-:::: {.hero}
-![](hero-publications.jpg){.hero-image alt=""}
-
+:::: {.hero .lake-bar}
 ::: {.hero-text}
 # Publications
 

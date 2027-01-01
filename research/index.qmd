@@ -1,20 +1,15 @@
 ---
 pagetitle: "Research – Lucas Eckert"
 page-layout: custom
+body-classes: lake-0
 image: hero-research.jpg
 ---
 
-:::: {.hero}
-![](hero-research.jpg){.hero-image .nolightbox alt=""}
-
+:::: {.hero .lake-bar}
 ::: {.hero-text}
 # Research
 :::
 ::::
-
-::: {.summary .content-band}
-My research broadly revolves around the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns of divergence that result.
-:::
 
 ::::::::: {.topics .content-band}
 ::::: {.topic}
