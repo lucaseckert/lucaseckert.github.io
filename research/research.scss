@@ -20,11 +20,10 @@
   svg { display: block; width: 100%; height: 100%; }
   .land { fill: #3f4f27; stroke: #a9b77c; stroke-width: 0.8; }
   .new-home { fill: #fff; stroke: $ink; stroke-width: 2; }
-  .benthic { --fish: var(--benthic); }
-  .limnetic { --fish: var(--limnetic); }
-  circle { fill: var(--fish); stroke: #fff; stroke-width: 2; }
-  g path { fill: none; stroke: var(--fish); stroke-width: 1.5; stroke-dasharray: 1 5; stroke-linecap: round; opacity: 0.8; }
-  use { fill: var(--fish); offset-rotate: auto; offset-distance: var(--at); }
+  .benthic { --dot: var(--benthic); }
+  .limnetic { --dot: var(--limnetic); }
+  circle { fill: var(--dot); stroke: #fff; stroke-width: 2; }
+  g path { fill: none; stroke: var(--dot); stroke-width: 1.5; stroke-dasharray: 1 5; stroke-linecap: round; opacity: 0.8; }
 
   .teaser-button {
     position: absolute;

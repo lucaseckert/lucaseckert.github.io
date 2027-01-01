@@ -15,7 +15,7 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
   const COLOURS = { benthic: "#5fae4b", limnetic: "#3f8fd2" };
   const REGIONS = {
     "Alaska": {
-      intro: "In 2019, stickleback from eight source lakes were moved into nine lakes on the Kenai Peninsula, as part of restoring them after invasive fish were removed. Four sources have <em>benthic</em> fish, which feed along the bottom, and four have <em>limnetic</em> fish, which feed in open water. Three lakes received benthic fish, four received limnetic fish, and two received both. Counting a restocking of G Lake in 2022, more than 12,000 fish were moved.",
+      intro: "In 2019, stickleback from eight source lakes were moved into nine lakes on the Kenai Peninsula, as part of restoring those lakes after invasive fish were removed. Four sources have <em>benthic</em> fish, which feed along the bottom, and four have <em>limnetic</em> fish, which feed in open water. Three lakes received benthic fish, four received limnetic fish, and two received both. Counting a restocking of G Lake in 2022, more than 12,000 fish were moved.",
       land: "These sites are on the traditional and current lands of the Dena’ina Peoples, as well as private land.",
     },
     "Haida Gwaii": {

@@ -6,7 +6,7 @@ project:
 website:
   title: "Lucas Eckert"
   description: "Lucas Eckert, PhD candidate in evolutionary ecology and genomics at McGill University."
-  favicon: shared/logo.png
+  favicon: shared/favicon.png
   open-graph: true
 
   navbar:
@@ -54,4 +54,5 @@ format:
       - photos/photos.scss
       - fieldwork-map/map.scss
     toc: false
+    link-external-newwindow: true
     include-after-body: shared/scripts.html

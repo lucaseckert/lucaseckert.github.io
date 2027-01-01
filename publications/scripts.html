@@ -1,32 +1,52 @@
 <script>
-// Filters for the publications list: one research theme at a time, and first-author papers only
+// Filters for the publications list: by tags, and first-author papers only.
+// With several tags picked, a paper has to have all of them.
 (() => {
   const filters = document.querySelector(".pub-filters");
   if (!filters) return;
   const papers = [...document.querySelectorAll(".pub")];
-  const themes = [...filters.querySelectorAll("[data-theme]")];
+  const all = filters.querySelector(".pub-all");
+  const byTag = filters.querySelector(".pub-by-tag");
+  const tray = filters.querySelector(".pub-tags");
+  const tags = [...tray.querySelectorAll("[data-tag]")];
   const first = filters.querySelector(".pub-first");
   const count = document.querySelector(".pub-count");
-  let theme = "", firstOnly = false;
+  const picked = new Set();
+  let firstOnly = false;
 
+  const fits = (paper, wanted) => {
+    const own = paper.dataset.tags.split(" ");
+    return (!firstOnly || "first" in paper.dataset) && wanted.every((tag) => own.includes(tag));
+  };
   const update = () => {
     let shown = 0;
     for (const paper of papers) {
-      const fits = (!theme || paper.dataset.themes.split(" ").includes(theme)) && (!firstOnly || "first" in paper.dataset);
-      paper.hidden = !fits;
-      shown += fits;
+      paper.hidden = !fits(paper, [...picked]);
+      shown += !paper.hidden;
     }
     for (const section of document.querySelectorAll(".pub-section")) section.hidden = !section.querySelector(".pub:not([hidden])");
-    for (const button of themes) button.setAttribute("aria-pressed", button.dataset.theme === theme);
+    for (const button of tags) {
+      const { tag } = button.dataset, on = picked.has(tag);
+      button.setAttribute("aria-pressed", on);
+      button.disabled = !on && !papers.some((paper) => fits(paper, [...picked, tag])); // Would leave no papers
+    }
+    all.setAttribute("aria-pressed", !picked.size);
+    byTag.setAttribute("aria-pressed", picked.size > 0);
+    byTag.setAttribute("aria-expanded", !tray.hidden);
     first.setAttribute("aria-checked", firstOnly);
-    count.textContent = shown === papers.length ? `${shown} publications` : shown ? `${shown} of ${papers.length} publications` : "No publications match these filters";
+    const names = tags.filter((button) => picked.has(button.dataset.tag)).map((button) => button.textContent);
+    count.textContent = (shown === papers.length ? `${shown} publications` : shown ? `${shown} of ${papers.length} publications` : "No publications match these filters")
+      + (names.length ? `: ${names.join(" + ")}` : "");
   };
 
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
+    const { tag } = button.dataset;
     if (button === first) firstOnly = !firstOnly;
-    else theme = button.dataset.theme === theme ? "" : button.dataset.theme; // Clicking a theme again clears it
+    else if (button === byTag) tray.hidden = !tray.hidden;
+    else if (button === all) { picked.clear(); tray.hidden = true; }
+    else if (!picked.delete(tag)) picked.add(tag);
     update();
   });
   filters.hidden = false;

@@ -1,5 +1,5 @@
 <script>
-// Marks the page as scrolled, so styles.scss can add a line under the menu bar,
+// Marks the page as scrolled, so styles.scss can add a shadow under the menu bar,
 // and as past the header photo, so the fish badge can tuck into the bar
 (() => {
   const photo = document.querySelector(".hero");
@@ -10,6 +10,44 @@
   addEventListener("scroll", mark, { passive: true });
   mark();
 })();
+
+// The fish badge opens the game (logo-href in _quarto.yml), but the name beside it goes to the homepage.
+// Quarto gives both the same link, so the name copies the one from the Home menu item.
+(() => {
+  const name = document.querySelector(".navbar-title")?.closest("a"), home = document.querySelector(".navbar-nav .nav-link");
+  if (name && home) name.href = home.href;
+})();
+
+// Keeps the footer tucked away at the bottom of the window, with only a small tab showing.
+// Hovering or clicking the tab slides it up, and it is always open at the end of the page.
+// The sliding is in styles.scss; without this script the footer is just at the end of the page.
+// Waits for the whole page, as Quarto puts the footer after this script.
+addEventListener("DOMContentLoaded", () => {
+  const footer = document.querySelector("footer.footer");
+  if (!footer) return;
+  const tab = document.createElement("button");
+  tab.type = "button";
+  tab.className = "footer-tab";
+  tab.textContent = "Connect";
+  footer.prepend(tab);
+  const open = (on) => {
+    footer.classList.toggle("open", on);
+    tab.setAttribute("aria-expanded", on);
+  };
+  const mark = () => footer.classList.toggle("at-end", document.documentElement.scrollHeight - innerHeight - scrollY < footer.offsetHeight * 0.6);
+  new ResizeObserver(() => {
+    footer.style.setProperty("--height", `${footer.offsetHeight}px`);
+    mark();
+  }).observe(footer);
+  new ResizeObserver(mark).observe(document.body);
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  tab.addEventListener("click", () => open(!footer.classList.contains("open")));
+  document.addEventListener("click", (event) => { if (!footer.contains(event.target)) open(false); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") open(false); });
+  open(false);
+  footer.classList.add("tucks");
+});
 
 // Fades in the research, highlights and interests page sections as they are scrolled to.
 // Sections already on screen when the page opens are left alone.

@@ -29,7 +29,7 @@
 
 - category: fieldwork
   file: fish-eye-close-up.jpg
-  caption: Fish eye close up
+  caption: Fish eye close-up
 
 - category: fieldwork
   file: swampy-watson-lake.jpg
@@ -41,7 +41,7 @@
 
 - category: fieldwork
   file: kenai-river-drive-by.jpg
-  caption: Kenai river drive by
+  caption: Kenai River drive-by
 
 - category: fieldwork
   file: the-state-mascot.jpg
@@ -65,7 +65,7 @@
 
 - category: fieldwork
   file: marine-close-up.jpg
-  caption: Marine close up
+  caption: Marine close-up
 
 - category: fieldwork
   file: setting-traps-at-tern-lake.jpg
@@ -77,7 +77,7 @@
 
 - category: fieldwork
   file: tricky-lil-nine-spine.jpg
-  caption: Tricky lil nine-spine
+  caption: "Tricky lil' nine-spine"
 
 - category: fieldwork
   file: experimental-enclosures-at-g-lake.jpg
@@ -124,7 +124,7 @@
 
 - category: birds
   file: chestnut-sided-warbler.jpg
-  caption: Chestnut Sided Warbler
+  caption: Chestnut-sided Warbler
   species: Setophaga pensylvanica
 
 - category: birds
@@ -144,7 +144,7 @@
 
 - category: birds
   file: eastern-screech-owl.jpg
-  caption: Eastern Screech Owl
+  caption: Eastern Screech-Owl
   species: Megascops asio
 
 - category: birds
@@ -164,7 +164,7 @@
 
 - category: birds
   file: yellow-rumped-warbler.jpg
-  caption: Yellow Rumped Warbler
+  caption: Yellow-rumped Warbler
   species: Setophaga coronata coronata
 
 - category: birds
@@ -174,12 +174,12 @@
 
 - category: birds
   file: red-tailed-hawk.jpg
-  caption: Red Tailed Hawk
+  caption: Red-tailed Hawk
   species: Buteo jamaicensis
 
 - category: birds
   file: ring-billed-gull.jpg
-  caption: Ring Billed Gull
+  caption: Ring-billed Gull
   species: Larus delawarensis
 
 - category: birds
@@ -189,7 +189,7 @@
 
 - category: birds
   file: white-breasted-nuthatch.jpg
-  caption: White Breasted Nuthatch
+  caption: White-breasted Nuthatch
   species: Sitta carolinensis
 
 - category: birds
@@ -219,7 +219,7 @@
 
 - category: birds
   file: short-billed-gull.jpg
-  caption: Short Billed Gull
+  caption: Short-billed Gull
   species: Larus brachyrhynchus
 
 - category: birds
@@ -229,7 +229,7 @@
 
 - category: birds
   file: chestnut-backed-chickadee.jpg
-  caption: Chestnut Backed Chickadee
+  caption: Chestnut-backed Chickadee
   species: Poecile rufescens
 
 - category: birds
@@ -244,7 +244,7 @@
 
 - category: birds
   file: keel-billed-toucan.jpg
-  caption: Keel-Billed Toucan
+  caption: Keel-billed Toucan
   species: Ramphastos sulfuratus
 
 - category: birds
@@ -264,7 +264,7 @@
 
 - category: birds
   file: white-collared-manakin.jpg
-  caption: White-Collared Manakin
+  caption: White-collared Manakin
   species: Manacus candei
 
 - category: birds
@@ -321,7 +321,7 @@
 
 - category: macro
   file: mexican-grass-carrying-wasp.jpg
-  caption: Mexican Grass Carrying Wasp
+  caption: Mexican Grass-carrying Wasp
   species: Isodontia mexicana
 
 - category: macro
@@ -366,7 +366,7 @@
 
 - category: macro
   file: stripe-legged-robberfly.jpg
-  caption: Stripe Legged Robberfly
+  caption: Stripe-legged Robberfly
   species: Dioctria hyalipennis
 
 - category: macro
@@ -376,22 +376,22 @@
 
 - category: macro
   file: red-banded-leafhopper.jpg
-  caption: Red Banded Leafhopper
+  caption: Red-banded Leafhopper
   species: Graphocephala coccinea
 
 - category: macro
   file: eight-toothed-cuckoo-leaf-cutter-bee.jpg
-  caption: Eight Toothed Cuckoo Leaf Cutter Bee
+  caption: Eight-toothed Cuckoo Leaf-cutter Bee
   species: Coelioxys octodentatus
 
 - category: macro
   file: stilt-legged-fly.jpg
-  caption: Stilt Legged Fly
+  caption: Stilt-legged Fly
   species: Rainieria antennaepes
 
 - category: macro
   file: two-spotted-grass-bug.jpg
-  caption: Two Spotted Grass Bug
+  caption: Two-spotted Grass Bug
   species: Stenotus binotatus
 
 - category: macro

@@ -19,7 +19,7 @@ Evolutionary Ecology & Genomics
 ::::
 
 ::: {.summary .content-band}
-My research broadly revolves around the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns resulting from that adaptive divergence.
+My research broadly revolves around the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns of divergence that result.
 :::
 
 :::::: {.about .content-band}

@@ -13,7 +13,7 @@ image: hero-research.jpg
 ::::
 
 ::: {.summary .content-band}
-My research broadly revolves around the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns resulting from that adaptive divergence.
+My research broadly revolves around the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns of divergence that result.
 :::
 
 ::::::::: {.topics .content-band}
@@ -21,7 +21,7 @@ My research broadly revolves around the causes and consequences of natural selec
 :::: {.topic-text}
 ## Experimental evolution in nature {#experimental-evolution}
 
-Experimental manipulations in nature can provide unique insight into the process of adaptation in real time, though opportunities for such studies are rare. Fortunately, I've had the chance to be involved in a few studies doing exactly this, introducing populations of threespine stickleback into natural settings in Alaska and Haida Gwaii and tracking their evolutionary responses. Through these systems, we can explore how factors like genetic variation, demography, and environment impact the ability for populations to adapt to new environments.
+Experimental manipulations in nature can provide unique insight into the process of adaptation in real time, though opportunities for such studies are rare. Fortunately, I've had the chance to be involved in a few studies doing exactly this, introducing populations of threespine stickleback into natural settings in Alaska and Haida Gwaii and tracking their evolutionary responses. Through these systems, we can explore how factors like genetic variation, demography, and environment affect the ability of populations to adapt to new environments.
 
 ::: {.papers}
 Relevant publications:
@@ -59,9 +59,9 @@ I'm also interested in how the process of adaptation can give rise to ecological
 Relevant publications:
 
 <details class="paper">
-<summary><span>Eckert <em>et al.</em> 2026. bioRxiv</span></summary>
+<summary><span>Eckert <em>et al.</em> Evol Lett (accepted)</span></summary>
 
-When we brought diverged stickleback populations together in natural lakes, they showed no preference for mating with their own kind. In several lakes there were actually more hybrids than expected, which challenges our expectations of ecological speciation. [Read the paper](https://doi.org/10.64898/2026.04.28.721371)
+When we brought diverged stickleback populations together in natural lakes, they showed no preference for mating with their own kind. In several lakes there were actually more hybrids than expected, which challenges our expectations of ecological speciation. [Read the preprint](https://doi.org/10.64898/2026.04.28.721371)
 
 </details>
 :::
@@ -74,7 +74,7 @@ When we brought diverged stickleback populations together in natural lakes, they
 :::: {.topic-text}
 ## Scaling up genetic data {#genetic-data}
 
-Generating genetic data is becoming increasingly cheap and feasible, enabling efforts to compile genetic data to study patterns across broad geographic and taxonomic scales. I've been involved in several areas of research using this approach, including compiling genetic data from numerous stickleback studies to explore global patterns of adaptation and using herbarium specimens to study genetic change across taxa.
+Genetic data are becoming increasingly cheap and feasible to generate, making it possible to compile them and study patterns across broad geographic and taxonomic scales. I've been involved in several areas of research using this approach, including compiling genetic data from numerous stickleback studies to explore global patterns of adaptation and using herbarium specimens to study genetic change across taxa.
 
 ::: {.papers}
 Relevant publications:
@@ -99,7 +99,7 @@ Could herbarium specimens tell us how plant populations are changing genetically
 :::::
 
 ::: {.highlights-link}
-For some summaries from specific papers and projects, check out my research [Highlights](../highlights/index.qmd)!
+For summaries of specific papers and projects, check out my research [Highlights](../highlights/index.qmd)!
 :::
 
 ::::: {.collaborators}

@@ -76,9 +76,9 @@ $badge: 88px;
 #quarto-content a { text-decoration-color: rgba($olive, 0.35); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s; }
 #quarto-content a:hover { text-decoration-color: currentColor; }
 
-// Fine line under the menu bar once the page is scrolled
+// Soft shadow under the menu bar once the page is scrolled
 #quarto-header { transition: box-shadow 0.2s; }
-.scrolled #quarto-header { box-shadow: 0 1px 0 $divider; }
+.scrolled #quarto-header { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14); }
 
 .content-band {
   max-width: $content-width;
@@ -204,6 +204,59 @@ $hero-spare: 90px;
   background: $divider;
 }
 
+// Tucked below the window until it is wanted (see shared/scripts.html). "Sticky" means it settles
+// into its normal place at the end of the page by itself.
+.footer.tucks {
+  position: sticky;
+  z-index: 1000;
+  bottom: calc(-1 * var(--height));
+  transition: bottom 0.35s ease-out 0.15s, box-shadow 0.35s ease-out 0.15s; // The short wait forgives a slip of the mouse
+
+  &.open, &:has(:focus-visible) { bottom: 0; transition-delay: 0s; }
+  @media (hover: hover) { &:hover { bottom: 0; transition-delay: 0s; } }
+  &:not(.at-end) {
+    &.open, &:has(:focus-visible) { box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.16); }
+    @media (hover: hover) { &:hover { box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.16); } }
+    &::before { visibility: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+.footer-tab {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 1.2rem 0.25rem;
+  border: 0;
+  border-radius: $radius $radius 0 0;
+  background: $olive;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+  transition: opacity 0.2s, visibility 0.2s;
+
+  // Arrow that flips when the footer is open
+  &::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-top: 4px;
+    border: solid currentColor;
+    border-width: 2px 0 0 2px;
+    transform: rotate(45deg);
+    transition: transform 0.25s, margin 0.25s;
+  }
+  .open &::after { margin-top: -4px; transform: rotate(225deg); }
+  @media (hover: hover) { .footer:hover &::after { margin-top: -4px; transform: rotate(225deg); } }
+  .at-end & { opacity: 0; visibility: hidden; }
+  &:focus-visible { outline: 2px solid $olive; outline-offset: 2px; }
+}
+@media print { .footer.tucks { position: static; } .footer-tab { display: none; } }
+
 .footer .nav-footer {
   max-width: $content-width;
   margin: 0 auto;
@@ -232,7 +285,11 @@ $hero-spare: 90px;
 // Where the menu folds behind a button
 @media (max-width: 991.98px) {
   .navbar .navbar-brand-logo { --size: 76px; margin-right: 0.6rem; }
-  .navbar .navbar-brand-container { height: $bar; max-width: none; }
+  // Fish and name on the left, menu button on the right
+  .navbar .navbar-brand-container { order: 0; height: $bar; max-width: none; margin-inline: 0 auto !important; }
+  .navbar .navbar-toggler { order: 1; margin: 0; }
+  .navbar .navbar-collapse { order: 2; }
+  .navbar .quarto-navbar-tools { display: none; } // Empty, but would push the button inwards
   .navbar .navbar-brand, .navbar .navbar-title { overflow: visible; max-width: none; }
   .navbar .navbar-collapse { padding-block: 0.5rem 0.75rem; }
 }

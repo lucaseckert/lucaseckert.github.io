@@ -1,10 +1,14 @@
 ```{=html}
 <%
-// Turns publications.yml into the filters and the list. Colours for the themes are in publications.scss.
-const themes = {
+// Turns publications.yml into the filters and the list. To add a tag, name it here, then use it in publications.yml.
+const tags = {
   experimental: "Experimental evolution",
   divergence: "Divergence &amp; speciation",
   macrogenetics: "Macrogenetics",
+  stickleback: "Stickleback",
+  plants: "Plants",
+  alaska: "Alaska",
+  "haida-gwaii": "Haida Gwaii",
   other: "Other",
 };
 const sections = [
@@ -15,13 +19,16 @@ const buttons = [["link", "Link"], ["preprint", "Preprint"], ["pdf", "PDF"]];
 const plain = (text) => text.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
 %>
 <div class="pub-filters" hidden>
-  <div class="pub-themes" role="group" aria-label="Research theme">
-    <button type="button" data-theme="" aria-pressed="true">All</button>
-    <% for (const [id, name] of Object.entries(themes)) { %>
-    <button type="button" data-theme="<%- id %>" aria-pressed="false"><i class="pub-dot <%- id %>"></i><%= name %></button>
-    <% } %>
+  <div class="pub-modes" role="group" aria-label="Filter">
+    <button type="button" class="pub-all" aria-pressed="true">All</button>
+    <button type="button" class="pub-by-tag" aria-pressed="false" aria-expanded="false" aria-controls="pub-tags">Filter by tags<i></i></button>
   </div>
   <button type="button" class="pub-first" role="switch" aria-checked="false"><i></i>First author only</button>
+  <div class="pub-tags" id="pub-tags" role="group" aria-label="Tags" hidden>
+    <% for (const [id, name] of Object.entries(tags)) { %>
+    <button type="button" data-tag="<%- id %>" aria-pressed="false"><%= name %></button>
+    <% } %>
+  </div>
 </div>
 <p class="pub-count" role="status"></p>
 <% for (const [heading, papers] of sections) { if (!papers.length) continue; %>
@@ -29,12 +36,12 @@ const plain = (text) => text.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
   <h2><%- heading %></h2>
   <ul class="pubs">
     <% for (const p of papers) {
-      const own = String(p.theme).split(/[\s,]+/).filter((id) => themes[id]);
+      const own = String(p.tags).split(/[\s,]+/).filter((id) => tags[id]);
       const main = p.link || p.preprint; %>
-    <li class="pub" data-themes="<%- own.join(" ") %>"<%= p.authors.startsWith("Lucas Eckert") ? " data-first" : "" %>>
+    <li class="pub" data-tags="<%- own.join(" ") %>"<%= p.authors.startsWith("Lucas Eckert") ? " data-first" : "" %>>
       <span class="pub-year"><%- p.year %></span>
       <div class="pub-text">
-        <p class="pub-journal"><% for (const id of own) { %><i class="pub-dot <%- id %>" role="img" aria-label="<%= themes[id] %>" title="<%= themes[id] %>"></i><% } %><%- p.journal %></p>
+        <p class="pub-journal"><%- p.journal %></p>
         <h3><% if (main) { %><a href="<%- main %>"><%= p.title %></a><% } else { %><%= p.title %><% } %></h3>
         <p class="pub-authors"><%= p.authors.replace("Lucas Eckert", "<b>Lucas Eckert</b>") %></p>
       </div>
