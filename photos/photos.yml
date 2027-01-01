@@ -1,0 +1,553 @@
+# The photos page, in the order shown. To add a photo, put it in its category's folder and copy an entry here.
+# Photos show best at 3:2 and about 1200 pixels wide.
+#
+#   species: optional scientific name, shown in italics
+#   above:   optional line of text shown above the photo, starting a new group
+
+# ---------- Fieldwork ----------
+
+- category: fieldwork
+  file: checking-out-the-catch.jpg
+  caption: Checking out the catch
+  above: From three field seasons in Alaska
+
+- category: fieldwork
+  file: home-base-at-hope-lake.jpg
+  caption: Home base at Hope Lake
+
+- category: fieldwork
+  file: sampling-fred-lake.jpg
+  caption: Sampling Fred Lake
+
+- category: fieldwork
+  file: fish-processing.jpg
+  caption: Fish processing
+
+- category: fieldwork
+  file: sunset-at-loon-lake.jpg
+  caption: Sunset at Loon Lake
+
+- category: fieldwork
+  file: fish-eye-close-up.jpg
+  caption: Fish eye close up
+
+- category: fieldwork
+  file: swampy-watson-lake.jpg
+  caption: Swampy Watson Lake
+
+- category: fieldwork
+  file: the-famous-mud-lake.jpg
+  caption: The famous Mud Lake
+
+- category: fieldwork
+  file: kenai-river-drive-by.jpg
+  caption: Kenai river drive by
+
+- category: fieldwork
+  file: the-state-mascot.jpg
+  caption: The state mascot
+
+- category: fieldwork
+  file: sorting-through-the-traps.jpg
+  caption: Sorting through the traps
+
+- category: fieldwork
+  file: marine-type.jpg
+  caption: Marine-type
+
+- category: fieldwork
+  file: the-abundant-snowshoe-hare.jpg
+  caption: The abundant Snowshoe Hare
+
+- category: fieldwork
+  file: lavender-eyes.jpg
+  caption: Lavender eyes
+
+- category: fieldwork
+  file: marine-close-up.jpg
+  caption: Marine close up
+
+- category: fieldwork
+  file: setting-traps-at-tern-lake.jpg
+  caption: Setting traps at Tern Lake
+
+- category: fieldwork
+  file: counting-fish.jpg
+  caption: Counting fish
+
+- category: fieldwork
+  file: tricky-lil-nine-spine.jpg
+  caption: Tricky lil nine-spine
+
+- category: fieldwork
+  file: experimental-enclosures-at-g-lake.jpg
+  caption: Experimental enclosures at G Lake
+
+- category: fieldwork
+  file: the-local-fauna.jpg
+  caption: The local fauna
+
+- category: fieldwork
+  file: a-very-benthic-fish-from-tern-lake.jpg
+  caption: A very benthic fish from Tern Lake
+
+- category: fieldwork
+  file: bucket-o-fish.jpg
+  caption: "Bucket o' fish"
+
+- category: fieldwork
+  file: the-ferry-dock.jpg
+  caption: The ferry dock
+  above: And a quick trip to Haida Gwaii
+
+- category: fieldwork
+  file: haida-gwaii-forests.jpg
+  caption: Haida Gwaii forests
+
+- category: fieldwork
+  file: the-bog-by-rouge-lake.jpg
+  caption: The bog by Rouge Lake
+
+- category: fieldwork
+  file: serendipity.jpg
+  caption: Serendipity
+
+- category: fieldwork
+  file: drizzle-lake-cabin.jpg
+  caption: Drizzle Lake cabin
+
+- category: fieldwork
+  file: salmon-streams.jpg
+  caption: Salmon streams
+
+# ---------- Birds ----------
+
+- category: birds
+  file: chestnut-sided-warbler.jpg
+  caption: Chestnut Sided Warbler
+  species: Setophaga pensylvanica
+
+- category: birds
+  file: common-redpoll.jpg
+  caption: Common Redpoll
+  species: Acanthis flammea
+
+- category: birds
+  file: spruce-grouse.jpg
+  caption: Spruce Grouse
+  species: Falcipennis canadensis
+
+- category: birds
+  file: marsh-wren.jpg
+  caption: Marsh Wren
+  species: Cistothorus palustris
+
+- category: birds
+  file: eastern-screech-owl.jpg
+  caption: Eastern Screech Owl
+  species: Megascops asio
+
+- category: birds
+  file: downy-woodpecker.jpg
+  caption: Downy Woodpecker
+  species: Dryobates pubescens
+
+- category: birds
+  file: northern-mockingbird.jpg
+  caption: Northern Mockingbird
+  species: Mimus polyglottos
+
+- category: birds
+  file: american-crow.jpg
+  caption: American Crow
+  species: Corvus brachyrhynchos
+
+- category: birds
+  file: yellow-rumped-warbler.jpg
+  caption: Yellow Rumped Warbler
+  species: Setophaga coronata coronata
+
+- category: birds
+  file: great-blue-heron.jpg
+  caption: Great Blue Heron
+  species: Ardea herodias
+
+- category: birds
+  file: red-tailed-hawk.jpg
+  caption: Red Tailed Hawk
+  species: Buteo jamaicensis
+
+- category: birds
+  file: ring-billed-gull.jpg
+  caption: Ring Billed Gull
+  species: Larus delawarensis
+
+- category: birds
+  file: snowy-owl.jpg
+  caption: Snowy Owl
+  species: Bubo scandiacus
+
+- category: birds
+  file: white-breasted-nuthatch.jpg
+  caption: White Breasted Nuthatch
+  species: Sitta carolinensis
+
+- category: birds
+  file: trumpeter-swan.jpg
+  caption: Trumpeter Swan
+  species: Cygnus buccinator
+
+- category: birds
+  file: baltimore-oriole.jpg
+  caption: Baltimore Oriole
+  species: Icterus galbula
+
+- category: birds
+  file: wood-duck.jpg
+  caption: Wood Duck
+  species: Aix sponsa
+
+- category: birds
+  file: american-coot.jpg
+  caption: American Coot
+  species: Fulica americana
+
+- category: birds
+  file: great-egret.jpg
+  caption: Great Egret
+  species: Ardea alba
+
+- category: birds
+  file: short-billed-gull.jpg
+  caption: Short Billed Gull
+  species: Larus brachyrhynchus
+
+- category: birds
+  file: cackling-goose.jpg
+  caption: Cackling Goose
+  species: Branta hutchinsii
+
+- category: birds
+  file: chestnut-backed-chickadee.jpg
+  caption: Chestnut Backed Chickadee
+  species: Poecile rufescens
+
+- category: birds
+  file: atlantic-puffin.jpg
+  caption: Atlantic Puffin
+  species: Fratercula arctica
+
+- category: birds
+  file: savannah-sparrow.jpg
+  caption: Savannah Sparrow
+  species: Passerculus sandwichensis
+
+- category: birds
+  file: keel-billed-toucan.jpg
+  caption: Keel-Billed Toucan
+  species: Ramphastos sulfuratus
+
+- category: birds
+  file: great-curassow.jpg
+  caption: Great Curassow
+  species: Crax rubra
+
+- category: birds
+  file: blue-dacnis.jpg
+  caption: Blue Dacnis
+  species: Dacnis cayana
+
+- category: birds
+  file: social-flycatcher.jpg
+  caption: Social Flycatcher
+  species: Myiozetetes similis
+
+- category: birds
+  file: white-collared-manakin.jpg
+  caption: White-Collared Manakin
+  species: Manacus candei
+
+- category: birds
+  file: semipalmated-plover.jpg
+  caption: Semipalmated Plover
+  species: Charadrius semipalmatus
+
+# ---------- Macro ----------
+
+- category: macro
+  file: locust-borer.jpg
+  caption: Locust Borer
+  species: Megacyllene robiniae
+
+- category: macro
+  file: peppered-jumping-spider.jpg
+  caption: Peppered Jumping Spider
+  species: Pelegrina galathea
+
+- category: macro
+  file: narcissus-bulb-fly.jpg
+  caption: Narcissus Bulb Fly
+  species: Merodon equestris
+
+- category: macro
+  file: cabbage-white.jpg
+  caption: Cabbage White
+  species: Pieris rapae
+
+- category: macro
+  file: wool-carder-bee.jpg
+  caption: Wool Carder Bee
+  species: Anthidium manicatum
+
+- category: macro
+  file: jagged-ambush-bug.jpg
+  caption: Jagged Ambush Bug
+  species: Phymata americana
+
+- category: macro
+  file: spotted-cucumber-beetle.jpg
+  caption: Spotted Cucumber Beetle
+  species: Diabrotica undecimpunctata
+
+- category: macro
+  file: goldenrod-crab-spider.jpg
+  caption: Goldenrod Crab Spider
+  species: Misumena vatia
+
+- category: macro
+  file: green-immigrant-leaf-weevil.jpg
+  caption: Green Immigrant Leaf Weevil
+  species: Polydrusus formosus
+
+- category: macro
+  file: mexican-grass-carrying-wasp.jpg
+  caption: Mexican Grass Carrying Wasp
+  species: Isodontia mexicana
+
+- category: macro
+  file: eastern-calligrapher.jpg
+  caption: Eastern Calligrapher
+  species: Toxomerus geminatus
+
+- category: macro
+  file: bluebottle-fly.jpg
+  caption: Bluebottle Fly
+  species: Calliphora sp.
+
+- category: macro
+  file: fruit-fly.jpg
+  caption: Fruit Fly
+  species: Strauzia sp.
+
+- category: macro
+  file: common-meadow-katydid.jpg
+  caption: Common Meadow Katydid
+  species: Orchelimum vulgare
+
+- category: macro
+  file: clavate-tortoise-beetle.jpg
+  caption: Clavate Tortoise Beetle
+  species: Helocassis clavata
+
+- category: macro
+  file: hobomok-skipper.jpg
+  caption: Hobomok Skipper
+  species: Lon hobomok
+
+- category: macro
+  file: great-golden-digger-wasp.jpg
+  caption: Great Golden Digger Wasp
+  species: Sphex ichneumoneus
+
+- category: macro
+  file: soldier-beetle.jpg
+  caption: Soldier Beetle
+  species: Cantharis livida
+
+- category: macro
+  file: stripe-legged-robberfly.jpg
+  caption: Stripe Legged Robberfly
+  species: Dioctria hyalipennis
+
+- category: macro
+  file: cluster-fly.jpg
+  caption: Cluster Fly
+  species: Pollenia sp.
+
+- category: macro
+  file: red-banded-leafhopper.jpg
+  caption: Red Banded Leafhopper
+  species: Graphocephala coccinea
+
+- category: macro
+  file: eight-toothed-cuckoo-leaf-cutter-bee.jpg
+  caption: Eight Toothed Cuckoo Leaf Cutter Bee
+  species: Coelioxys octodentatus
+
+- category: macro
+  file: stilt-legged-fly.jpg
+  caption: Stilt Legged Fly
+  species: Rainieria antennaepes
+
+- category: macro
+  file: two-spotted-grass-bug.jpg
+  caption: Two Spotted Grass Bug
+  species: Stenotus binotatus
+
+- category: macro
+  file: owl-butterfly.jpg
+  caption: Owl Butterfly
+  species: Caligo sp.
+
+- category: macro
+  file: cuckoo-orchid-bee.jpg
+  caption: Cuckoo Orchid Bee
+  species: Exaerete sp.
+
+- category: macro
+  file: border-anole.jpg
+  caption: Border Anole
+  species: Anolis limifrons
+
+- category: macro
+  file: green-basilisk.jpg
+  caption: Green Basilisk
+  species: Basiliscus plumifrons
+
+# ---------- Film ----------
+
+- category: film
+  file: vancouver-bc.jpg
+  caption: Vancouver, BC
+
+- category: film
+  file: squamish-bc.jpg
+  caption: Squamish, BC
+
+- category: film
+  file: gaspesie-qc.jpg
+  caption: Gaspésie, QC
+
+- category: film
+  file: frontenac-on.jpg
+  caption: Frontenac, ON
+
+- category: film
+  file: kenai-ak.jpg
+  caption: Kenai, AK
+
+- category: film
+  file: haida-gwaii-bc.jpg
+  caption: Haida Gwaii, BC
+
+- category: film
+  file: vancouver-bc-2.jpg
+  caption: Vancouver, BC
+
+- category: film
+  file: vancouver-bc-3.jpg
+  caption: Vancouver, BC
+
+- category: film
+  file: mitlenatch-island-bc.jpg
+  caption: Mitlenatch Island, BC
+
+- category: film
+  file: kootenay-bc.jpg
+  caption: Kootenay, BC
+
+- category: film
+  file: montreal-qc.jpg
+  caption: Montreal, QC
+
+- category: film
+  file: seldovia-ak.jpg
+  caption: Seldovia, AK
+
+- category: film
+  file: skagit-wa.jpg
+  caption: Skagit, WA
+
+- category: film
+  file: gaspesie-qc-2.jpg
+  caption: Gaspésie, QC
+
+- category: film
+  file: soldotna-ak.jpg
+  caption: Soldotna, AK
+
+- category: film
+  file: montreal-qc-2.jpg
+  caption: Montreal, QC
+
+- category: film
+  file: squamish-bc-2.jpg
+  caption: Squamish, BC
+
+- category: film
+  file: homer-ak.jpg
+  caption: Homer, AK
+
+- category: film
+  file: tonasket-wa.jpg
+  caption: Tonasket, WA
+
+- category: film
+  file: grands-jardins-qc.jpg
+  caption: Grands-Jardins, QC
+
+- category: film
+  file: haida-gwaii-bc-2.jpg
+  caption: Haida Gwaii, BC
+
+- category: film
+  file: kananaskis-ab.jpg
+  caption: Kananaskis, AB
+
+- category: film
+  file: montreal-qc-3.jpg
+  caption: Montreal, QC
+
+- category: film
+  file: haida-gwaii-bc-3.jpg
+  caption: Haida Gwaii, BC
+
+- category: film
+  file: alajuela-cr.jpg
+  caption: Alajuela, CR
+
+- category: film
+  file: alajuela-cr-2.jpg
+  caption: Alajuela, CR
+
+- category: film
+  file: bonavista-nl.jpg
+  caption: Bonavista, NL
+
+- category: film
+  file: la-manche-nl.jpg
+  caption: La Manche, NL
+
+- category: film
+  file: blacks-harbour-nb.jpg
+  caption: Blacks Harbour, NB
+
+- category: film
+  file: grand-manan-nb.jpg
+  caption: Grand Manan, NB
+
+- category: film
+  file: kouchibouguac-nb.jpg
+  caption: Kouchibouguac, NB
+
+- category: film
+  file: peggys-cove-ns.jpg
+  caption: Peggys Cove, NS
+
+- category: film
+  file: montreal-qc-4.jpg
+  caption: Montreal, QC
+
+- category: film
+  file: mud-lake-ak.jpg
+  caption: Mud Lake, AK

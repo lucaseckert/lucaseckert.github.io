@@ -1,0 +1,29 @@
+---
+pagetitle: "Photos – Lucas Eckert"
+page-layout: custom
+image: headers/fieldwork.jpg
+# The photos are in photos.yml; _gallery.ejs lays them out
+listing:
+  id: photo-list
+  contents: photos.yml
+  template: _gallery.ejs
+  sort-ui: false
+  filter-ui: false
+  page-size: 1000
+resources:
+  - headers/*.jpg
+include-after-body: scripts.html
+---
+
+:::: {.hero}
+![](headers/fieldwork.jpg){.hero-image alt=""}
+
+::: {.hero-text}
+# Photos
+:::
+::::
+
+::::: {.photos-page .content-band}
+::: {#photo-list}
+:::
+:::::

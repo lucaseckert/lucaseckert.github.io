@@ -7,15 +7,6 @@ website:
   favicon: shared/logo.png
   open-graph: true
 
-  # Banner above the menu. Edit the text for new papers, or delete this block to remove it.
-  announcement:
-    content: "**New paper in Current Biology:** Source population identity predicts success better than environmental matching in stickleback introductions. [Read it!](https://doi.org/10.1016/j.cub.2026.10.070){.banner-button}"
-    dismissable: true
-    type: light
-    position: above-navbar
-
-  # Pages not rebuilt yet link to the current Google Site.
-  # As each one is made here, swap its URL for the file, e.g. research/index.qmd
   navbar:
     logo: shared/logo.png
     logo-alt: "Cartoon stickleback head"
@@ -30,19 +21,11 @@ website:
       - text: Highlights
         href: highlights/index.qmd
       - text: Publications
-        href: https://www.lucaseckert.ca/publications
+        href: publications/index.qmd
       - text: Interests
-        href: https://www.lucaseckert.ca/interests
+        href: interests/index.qmd
       - text: Photos
-        menu:
-          - text: Fieldwork
-            href: https://www.lucaseckert.ca/photos/fieldwork
-          - text: Birds
-            href: https://www.lucaseckert.ca/photos/birds
-          - text: Macro
-            href: https://www.lucaseckert.ca/photos/macro
-          - text: Film
-            href: https://www.lucaseckert.ca/photos/film
+        href: photos/index.qmd
 
   page-footer:
     border: false
@@ -64,6 +47,8 @@ format:
       - home/home.scss
       - research/research.scss
       - highlights/highlights.scss
+      - publications/publications.scss
+      - photos/photos.scss
       - fieldwork-map/map.scss
     toc: false
     include-after-body: shared/scripts.html

@@ -1,16 +1,4 @@
 /*-- scss:rules --*/
-.topic {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 2rem 3rem;
-  align-items: start;
-
-  p:last-child { margin-bottom: 0; }
-  img { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: $radius; object-fit: cover; }
-  // Trims the faint edge line on photos with a white background
-  .white-photo { clip-path: inset(3px 0 round $radius); }
-}
-
 // Preview of the fieldwork map, under the first photo
 .topic-side {
   display: grid;
@@ -154,5 +142,4 @@
 // Phones and small tablets
 @media (max-width: 767.98px) {
   .collaborators li { width: 130px; }
-  .topic { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }

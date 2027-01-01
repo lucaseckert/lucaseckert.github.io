@@ -1,0 +1,47 @@
+<script>
+// Tabs for the photos page: one category at a time, each with its own header photo.
+// A link such as photos/#birds opens that category.
+(() => {
+  const tabs = document.querySelector(".photo-tabs");
+  if (!tabs) return;
+  const buttons = [...tabs.querySelectorAll("button")];
+  const galleries = [...document.querySelectorAll(".gallery")];
+  const header = document.querySelector(".hero-image");
+  const headers = new Map([["fieldwork", header]]);
+
+  // Header photos are added the first time they are needed, then faded between
+  const showHeader = (id) => {
+    if (!headers.has(id)) {
+      const photo = header.cloneNode();
+      photo.src = `headers/${id}.jpg`;
+      photo.classList.add("away");
+      header.parentElement.append(photo);
+      headers.set(id, photo);
+      photo.decode().catch(() => {}).then(() => { if (current() === id) fade(id); });
+    } else fade(id);
+  };
+  const fade = (id) => headers.forEach((photo, name) => photo.classList.toggle("away", name !== id));
+  const current = () => buttons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.show;
+
+  const show = (id) => {
+    for (const button of buttons) button.setAttribute("aria-pressed", button.dataset.show === id);
+    for (const gallery of galleries) gallery.hidden = gallery.dataset.category !== id;
+    showHeader(id);
+  };
+  const fromLink = () => {
+    const id = location.hash.slice(1);
+    return buttons.some((b) => b.dataset.show === id) ? id : "fieldwork";
+  };
+
+  tabs.addEventListener("click", (event) => {
+    const id = event.target.closest("button")?.dataset.show;
+    if (!id) return;
+    history.replaceState(null, "", `#${id}`);
+    show(id);
+  });
+  addEventListener("hashchange", () => show(fromLink()));
+  tabs.hidden = false;
+  document.body.classList.add("photo-tabs-on");
+  show(fromLink());
+})();
+</script>

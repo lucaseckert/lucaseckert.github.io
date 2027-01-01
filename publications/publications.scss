@@ -1,0 +1,175 @@
+/*-- scss:rules --*/
+// Google Scholar and ORCID icons under the title
+.hero-text p:has(img[src*="icons/"]) {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  img { width: 42px; height: 42px; object-fit: contain; transition: transform 0.2s ease-out; }
+  img[src*="orcid"] { border-radius: 50%; object-fit: cover; } // Trims the white around it
+  a:hover img, a:focus-visible img { transform: translateY(-3px) scale(1.1); }
+}
+
+#quarto-content > .publications { padding-block: 2.25rem 3rem; }
+.publications {
+  [hidden] { display: none !important; }
+  button { border: 0; font: inherit; }
+}
+
+// Theme colours
+.pub-dot {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--dot);
+  &.experimental { --dot: #5fae4b; }
+  &.divergence { --dot: #3f8fd2; }
+  &.macrogenetics { --dot: #c9569b; }
+  &.other { --dot: #b4b4a8; }
+}
+
+// Filters: a rounded track of themes, and a switch for first-author papers
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 1.05rem;
+    border-radius: 999px;
+    background: none;
+    color: #5b5c50;
+    font-size: 1rem;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    &:hover { color: $ink; }
+    &:focus-visible { outline: 2px solid $olive; outline-offset: 2px; }
+  }
+}
+.pub-themes {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 4px;
+  border-radius: 999px;
+  background: #ededea;
+  button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); color: $olive; font-weight: 700; }
+}
+.pub-filters .pub-first {
+  padding-inline: 0.5rem;
+  i {
+    position: relative;
+    width: 40px;
+    height: 24px;
+    border-radius: 999px;
+    background: #cfcfc8;
+    transition: background 0.2s;
+    &::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s;
+    }
+  }
+  &[aria-checked="true"] { color: $olive; i { background: $olive; &::after { transform: translateX(16px); } } }
+}
+.pub-count { margin: 0.9rem 0 0; padding-left: 0.5rem; color: #6b6c60; font-size: 0.95rem; }
+
+.pub-section h2 { margin: 2rem 0 0.75rem; padding: 0 0 0 1.25rem; border: 0; font-size: 1.3rem; font-weight: 700; }
+
+// Each paper: year, details, then buttons. The whole row lifts on hover and opens the paper.
+.pubs { margin: 0; padding: 0; list-style: none; }
+.pub {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 1.35rem 1.25rem;
+  border-radius: $radius;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+  animation: pub-in 0.3s ease-out;
+
+  // Fine line between papers, hidden around the one being hovered
+  &::before { content: ""; position: absolute; inset: 0 1.25rem auto; height: 1px; background: $divider; transition: opacity 0.2s; }
+  &:has(h3 a):hover {
+    z-index: 1;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.11);
+    transform: translateY(-2px);
+    &::before, & + .pub::before { opacity: 0; }
+  }
+
+  p { margin: 0; }
+  h3 { margin: 0.3rem 0 0.35rem; font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
+}
+#quarto-content .pub h3 a {
+  color: $ink;
+  font-weight: inherit;
+  text-decoration: none;
+  &::after { content: ""; position: absolute; inset: 0; border-radius: $radius; } // Makes the whole row clickable
+  &:focus-visible { outline: none; &::after { outline: 2px solid $olive; } }
+}
+.pub:hover h3 a { color: $olive !important; }
+.pub-year { color: #6b6c60; font-size: 1rem; line-height: 1.6; }
+.pub-journal { display: flex; align-items: center; gap: 0.5rem; color: #5b5c50; font-size: 1rem; }
+.pub-authors { color: #5b5c50; font-size: 0.95rem; line-height: 1.5; b { color: $ink; } }
+
+.pub-links { display: flex; align-items: center; gap: 0.4rem; }
+#quarto-content .pub-links a {
+  position: relative;
+  z-index: 1;
+  padding: 0.2rem 0.95rem;
+  border-radius: 999px;
+  background: #ededea;
+  color: $olive;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  &:hover, &:focus-visible { background: $olive; color: #fff; }
+}
+
+.pub-note { margin: 1rem 1.25rem 0; color: #6b6c60; font-size: 0.95rem; text-align: right; p { margin: 0; } }
+
+.pub-cover {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid $divider;
+  text-align: center;
+  p { margin: 0; }
+  p + p { margin-top: 1rem; font-size: 1rem; }
+  img { width: min(340px, 80%); border-radius: $radius; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16); transition: transform 0.25s ease-out, box-shadow 0.25s; }
+  a:hover img { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+}
+
+@keyframes pub-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pub { animation: none; transition: none; }
+  .pub:has(h3 a):hover, .pub-cover a:hover img, .hero-text a:hover img { transform: none !important; }
+}
+
+// Where the filters need more than one line
+@media (max-width: 991.98px) {
+  .pub-themes { border-radius: 24px; }
+  .pub-filters .pub-themes button { padding-inline: 0.8rem; }
+}
+
+// Phones and small tablets
+@media (max-width: 767.98px) {
+  .pub { grid-template-columns: minmax(0, 1fr); padding-inline: 0.5rem; }
+  .pub::before { inset-inline: 0.5rem; }
+  .pub-section h2 { padding-left: 0.5rem; }
+  .pub-year { font-size: 0.95rem; }
+  .pub-links { margin-top: 0.75rem; }
+}

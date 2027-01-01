@@ -1,0 +1,40 @@
+---
+pagetitle: "Publications – Lucas Eckert"
+page-layout: custom
+image: hero-publications.jpg
+# The papers are in publications.yml; _list.ejs lays them out
+listing:
+  id: pub-list
+  contents: publications.yml
+  template: _list.ejs
+  sort-ui: false
+  filter-ui: false
+  page-size: 1000
+include-after-body: scripts.html
+---
+
+:::: {.hero}
+![](hero-publications.jpg){.hero-image alt=""}
+
+::: {.hero-text}
+# Publications
+
+[![Google Scholar](/shared/icons/google-scholar.png)](https://scholar.google.com/citations?user=kuzOpLMAAAAJ&hl=en)
+[![ORCID](/shared/icons/orcid.png)](https://orcid.org/0000-0003-3718-773X)
+:::
+::::
+
+::::: {.publications .content-band}
+::: {#pub-list}
+:::
+
+::: {.pub-note}
+\* indicates equal authorship
+:::
+
+:::: {.pub-cover}
+[![](evolution-cover.jpg){fig-alt="Cover of the July 2025 issue of Evolution, with a close-up of a fish's eye beside its newly hatched young"}](https://doi.org/10.1093/evolut/qpaf062)
+
+On the cover: [Eckert *et al.* 2025. Evolution](https://doi.org/10.1093/evolut/qpaf062)
+::::
+:::::

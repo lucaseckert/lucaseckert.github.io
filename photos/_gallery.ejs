@@ -1,0 +1,33 @@
+```{=html}
+<%
+// Turns photos.yml into the category tabs and galleries. The text above each gallery is here.
+const categories = {
+  fieldwork: ["Fieldwork", ""],
+  birds: ["Birds", 'Check out all <a href="https://ebird.org/media/catalog?searchField=user&amp;userId=USER1369132&amp;q=Lucas%20Eckert">my bird pics on eBird</a>!'],
+  macro: ["Macro", 'For more small things, check out all <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=lucaseckert&amp;verifiable=any">my observations on iNat</a>!'],
+  film: ["Film", "Still learning..."],
+};
+// Scientific names are in italics, except "sp."
+const latin = (name) => `<em>${name.replace(/ sp\.$/, "")}</em>${/ sp\.$/.test(name) ? " sp." : ""}`;
+%>
+<div class="photo-tabs" role="group" aria-label="Photo category" hidden>
+  <% for (const [id, [name]] of Object.entries(categories)) { %>
+  <button type="button" data-show="<%= id %>"><%= name %></button>
+  <% } %>
+</div>
+<% for (const [id, [name, intro]] of Object.entries(categories)) { %>
+<section class="gallery" data-category="<%= id %>" aria-label="<%= name %>">
+  <h2><%= name %></h2>
+  <% if (intro) { %><p class="gallery-text"><%= intro %></p><% } %>
+  <div class="gallery-grid">
+    <% for (const photo of items.filter((p) => p.category === id)) { %>
+    <% if (photo.above) { %><p class="gallery-text"><%- photo.above %></p><% } %>
+    <figure>
+      <img src="<%= id %>/<%= photo.file %>" alt="<%- photo.caption %>" width="1200" height="800" loading="lazy" decoding="async">
+      <figcaption><%- photo.caption %><% if (photo.species) { %> (<%= latin(photo.species) %>)<% } %></figcaption>
+    </figure>
+    <% } %>
+  </div>
+</section>
+<% } %>
+```

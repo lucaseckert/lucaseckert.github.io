@@ -10,15 +10,20 @@ Each page has its own folder holding its text, photos, styles and scripts.
 | `home/` | Homepage photos, styles and script, plus the research preview cards (not shown for now) |
 | `research/` | Research page: text in `index.qmd`, project photos in `photos/`, collaborator portraits in `collaborators/` |
 | `highlights/` | Highlights page: text in `index.qmd`, figures in `images/` |
+| `publications/` | Publications page: the papers are listed in `publications.yml`, filters are in `scripts.html` |
+| `interests/` | Interests page: text in `index.qmd`, pictures in `photos/` |
+| `photos/` | Photos page: captions and order are in `photos.yml`, with a folder of photos for each category |
 | `fieldwork-map/` | Evolution in Nature map (not in the menu): lakes, introductions and timeline are spreadsheets in `data/`, header video is in `header/` |
 | `shared/` | Used on every page: logo, footer icons, main styles and scripts |
-| `_quarto.yml` | Site settings: menu, announcement banner, footer |
+| `_quarto.yml` | Site settings: menu, footer |
 
 `fieldwork-map/maplibre/` is the [MapLibre](https://maplibre.org) map library and shouldn't need editing. Files starting with `_` aren't turned into pages.
 
 ## Common jobs
 
 - **Preview:** run `quarto preview` in this folder.
+- **Add a publication:** copy an entry in `publications/publications.yml` and fill it in.
+- **Add a photo:** put it in its category folder in `photos/` and copy an entry in `photos/photos.yml`.
 - **Change colours or fonts:** edit the top of `shared/styles.scss`.
-- **Change the announcement banner or menu:** edit `_quarto.yml`.
+- **Change the menu:** edit `_quarto.yml`.
 - **Add a page:** make a folder with an `index.qmd` in it, then add it to the menu in `_quarto.yml`. If it needs its own styles, add a `.scss` file and list it under `theme`.

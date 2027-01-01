@@ -1,0 +1,45 @@
+---
+pagetitle: "Interests – Lucas Eckert"
+page-layout: custom
+image: hero-interests.jpg
+---
+
+:::: {.hero}
+![](hero-interests.jpg){.hero-image alt=""}
+
+::: {.hero-text}
+# Interests
+:::
+::::
+
+::::::: {.topics .content-band}
+::::: {.topic}
+:::: {.topic-text}
+## Community Science {#community-science}
+
+I've always come at science from a natural history perspective. So how could I not love community science platforms that combine a love of nature with an interest in science? My interest in birds specifically was sparked through a research internship in undergrad, and since then birding has become a favourite pastime of mine. Following my avid engagement with [eBird](https://ebird.org/profile/MTM2OTEzMg/CA), I discovered [iNaturalist](https://www.inaturalist.org/people/3944958) and found out that birds aren't the only cool things living out there.
+::::
+
+![](photos/butterfly.jpg){fig-alt="A pale butterfly feeding on yellow flowers"}
+:::::
+
+::::: {.topic}
+:::: {.topic-text}
+## Hiking & Camping {#hiking-camping}
+
+No surprise that my love of nature is paired with a love of outdoor activities, most notably camping and hiking. I hope to get out every summer and find a new trail or park to explore, and have a long list of trips I want to do in the future. At the moment, I'm keen to stay local and explore all the nature that Quebec has to offer.
+::::
+
+![](photos/camping.jpg){fig-alt="A tent among trees at sunset, with mountains in the distance"}
+:::::
+
+::::: {.topic}
+:::: {.topic-text}
+## Photography {#photography}
+
+Photography is fun and happens to complement my other interests perfectly. I've always been interested in photography, but only really got into it through taking pictures of [birds](../photos/index.qmd#birds). Since then, I've acquired a passion for [macro](../photos/index.qmd#macro) photography, for insects and other small things, and [film](../photos/index.qmd#film) photography for landscapes and everything else. And check out some of my photos of [fieldwork](../photos/index.qmd#fieldwork)!
+::::
+
+![](photos/camera.jpg){fig-alt="Holding a film camera in a snowy forest"}
+:::::
+:::::::

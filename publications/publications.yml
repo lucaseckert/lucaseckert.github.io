@@ -1,0 +1,148 @@
+# The list on the publications page, in the order shown. To add a paper, copy an entry and fill it in.
+#
+#   theme:    experimental, divergence, macrogenetics or other. For two themes, write both: experimental divergence
+#   year:     or "In review" / "Accepted"
+#   section:  only for papers that aren't accepted yet: review
+#   link, preprint, pdf: each one given gets a button; leave out any you don't have
+#
+# Papers whose authors start with "Lucas Eckert" count as first author. Use <em> </em> for italics.
+
+- title: Linking genetic diversity to range shift dynamics
+  section: review
+  year: In review
+  journal: Ecology Letters
+  authors: Lucas Eckert, Isaac Eckert, Chloé Schmidt, Colin Garroway
+  theme: macrogenetics
+
+- title: Hybrid excess upon secondary contact in replicated experimental introductions
+  year: Accepted
+  journal: Evolution Letters
+  authors: Lucas Eckert, Daniel Bolnick, Catherine Peichel, Andrew Hendry, Rowan Barrett
+  theme: divergence
+  preprint: https://doi.org/10.64898/2026.04.28.721371
+
+- title: "Blitz the Gap: a nation-wide effort to guide citizen science toward the needs of biodiversity science"
+  year: Accepted
+  journal: FACETS
+  authors: Katherine Hébert, Nathan Early, John Reynolds, Diane Srivastava, Brian Starzomski, Michelle Tseng, Guillaume Larocque, James Pagé, Ciara Raudsepp-Hearne, Peter Soroye, Sandra Emery, David Hunt, Pierre Rogy, Christophe Brabant, Stephen Deedes, Camila Diaz-Corzo, Lucas Eckert, ... Laura Pollock
+  theme: other
+  preprint: https://doi.org/10.32942/X2T09G
+
+- title: Source population identity predicts success better than environmental matching in stickleback introductions
+  year: 2027
+  journal: Current Biology
+  authors: Lucas Eckert, Daniel Bolnick, Alison Derry, Grant Haines, Alexis Heckley, Åsa Lind, Catherine Peichel, Allison Roth, Natalie Steinel, Kristen Vlahiotis, Jesse Weber, Andrew Hendry, Rowan Barrett
+  theme: experimental
+  link: https://doi.org/10.1016/j.cub.2026.10.070
+  pdf: https://drive.google.com/open?id=1Vouvlw_ZW7BGB6bW0zWKPqV4f-kNjNI7
+
+- title: "Speeding up shape: the StickleSnake pipeline for automated landmarking of threespine stickleback (<em>Gasterosteus aculeatus</em>) from photographs"
+  year: 2026
+  journal: Canadian Journal of Zoology
+  authors: Benjamin Sulser, Thomas Schiller, Lucas Eckert, Catherine Peichel
+  theme: other
+  link: https://doi.org/10.1139/cjz-2026-0075
+
+- title: The combined effect of selection and drift on phenotypic change during bottlenecks
+  year: 2026
+  journal: Canadian Journal of Zoology
+  authors: Lucas Eckert, Rowan Barrett*, Andrew Hendry*, Sarah Sanderson*
+  theme: other
+  link: https://doi.org/10.1139/cjz-2026-0090
+  pdf: https://drive.google.com/open?id=1xq1IF8IPMbt_JGYVZ2yX0Qq2EIO82491
+
+- title: The utility of herbarium collections for genetic monitoring
+  year: 2026
+  journal: BioScience
+  authors: Isaac Eckert, Lucas Eckert, Olivia Rahn, Cameron So, Simon Joly, Laura Pollock
+  theme: macrogenetics
+  link: https://doi.org/10.1093/biosci/biag048
+  pdf: https://drive.google.com/open?id=1OKLfigLizmAFQ_2iUtYOnUcgCEGOd5GO
+
+- title: State of the World’s Plants and Fungi 2026
+  year: 2026
+  journal: Royal Botanic Gardens, Kew
+  authors: Antonelli <em>et al.</em> (414 authors, including Lucas Eckert)
+  theme: macrogenetics
+  link: https://www.kew.org/science/state-of-the-worlds-plants-and-fungi
+  pdf: https://drive.google.com/open?id=1N1vOxTr1M3wg8TzL2rNMrbFGUI25Yl3I
+
+- title: Eco-evolutionary dynamics of infection and immunity in experimentally founded lake populations of threespine stickleback
+  year: 2026
+  journal: American Naturalist
+  authors: Daniel Bolnick, Lucas Eckert, Rowan Barrett, Emma Choi, Grant Haines, Andrew Hendry, Emily Kerns, Åsa Lind, Kathryn Milligan-McClellan, Catherine Peichel, Kristofer Sasser, Alice Thornton, Cole Wolf, Natalie Steinel, Jesse Weber
+  theme: experimental
+  link: https://doi.org/10.1086/741682
+  pdf: https://drive.google.com/open?id=19BHsfaRiuhMYTaPVGg7oIOSi7qSxW6Lm
+
+- title: Correlates of post-introduction displacement in a conservation translocation of threespine stickleback
+  year: 2026
+  journal: Freshwater Biology
+  authors: Alexis Heckley, Rowan Barrett, Alison Bell, Daniel Bolnick, Francis Dinh, Lucas Eckert, Grant Haines, Catherine Peichel, Andrew Hendry, Kiyoko Gotanda
+  theme: experimental
+  link: https://doi.org/10.1111/fwb.70214
+  pdf: https://drive.google.com/open?id=1aBgCxN0vE-Jd_eJXzBFrBdiHJafa7l-a
+
+- title: Contemporary evolution of an at-risk stickleback population during a severe drought
+  year: 2026
+  journal: Evolutionary Applications
+  authors: Sarah Sanderson, Lucas Eckert, Rowan Barrett, Tom Reimchen, Andrew Hendry
+  theme: other
+  link: https://doi.org/10.1111/eva.70189
+  pdf: https://drive.google.com/open?id=1Jd6K0ztVQB03cCGGAlSVV_VaXERVXoYZ
+
+- title: Random and non-random variation in flower colour along an urban-rural gradient in the introduced mustard <em>Hesperis matronalis</em>
+  year: 2026
+  journal: Annals of Botany
+  authors: Katherine Maunder, Kaitlyn Dawson, Lauryn Joslin, Lucas Eckert, Marlene Kraml, Chloë Dean-Moore, Christopher Eckert
+  theme: other
+  link: https://doi.org/10.1093/aob/mcag035
+  pdf: https://drive.google.com/open?id=1uqzk7L5--XHQdFEQl4iQYc1I8yeRQ3sp
+
+- title: Using herbarium collections to study genetic responses to global change
+  year: 2026
+  journal: New Phytologist
+  authors: Lucas Eckert, Isaac Eckert, Olivia Rahn, Cameron So, Rowan Barrett
+  theme: macrogenetics
+  link: https://doi.org/10.1111/nph.70454
+  pdf: https://drive.google.com/open?id=1G7kzfxtD9b9FbbUQnTV0f-uvd32ygpZh
+
+- title: "Together again: the invasive mustard <em>Hesperis matronalis</em> suffers devastating seed predation by a recently adventive specialist weevil"
+  year: 2025
+  journal: BioControl
+  authors: David Ensing, Tyler Nelson, Chandra Moffat, Lauryn Joslin, Lucas Eckert, Marlene Kraml, Christopher Eckert
+  theme: other
+  link: https://doi.org/10.1007/s10526-025-10338-w
+  pdf: https://drive.google.com/open?id=1_Q3foVfh4pySpACGOKHpL8vMjsdNW1Tx
+
+- title: Parental care drives the evolution of male reproductive accessory glands across ray-finned fishes
+  year: 2025
+  journal: Evolution
+  authors: Lucas Eckert, Jessica Miller, John Fitzpatrick, Sigal Balshine, Benjamin Bolker
+  theme: other
+  link: https://doi.org/10.1093/evolut/qpaf062
+  pdf: https://drive.google.com/open?id=1wpjfxc9vEkrroA5_bRAA_SZHE4wbCCKO
+
+- title: Viral-induced flower color breaking reveals that Turnip mosaic virus infection prevalence increases with urbanization in the invasive mustard <em>Hesperis matronalis</em>
+  year: 2025
+  journal: International Journal of Plant Sciences
+  authors: Kaitlyn Dawson, Katherine Maunder, Lucas Eckert, Marlene Kraml, Chloë Dean-Moore, Lauryn Joslin, Christopher Eckert
+  theme: other
+  link: https://doi.org/10.1086/737468
+  pdf: https://drive.google.com/open?id=1JEXfgQI3FmEpprVfUaEvPyCWMxPDM-M9
+
+- title: Collective behavior diverges independently of the benthic-limnetic axis in stickleback
+  year: 2025
+  journal: Behavioral Ecology and Sociobiology
+  authors: Kevin Neumann, Lucas Eckert, Damaris Miranda, Andrew Kemp, Alison Bell
+  theme: divergence
+  link: https://doi.org/10.1007/s00265-025-03599-z
+  pdf: https://drive.google.com/open?id=13wNRsVbzmKbBkBi3lXoBZiZiz1Ipe5Y6
+
+- title: Subtle fisheries gear model differences substantially influence catch rates of an invasive fish
+  year: 2023
+  journal: Fisheries Research
+  authors: Caitlyn Synyshyn, Lucas Eckert, Adrienne McLean, Megan Cyr, Sigal Balshine
+  theme: other
+  link: https://doi.org/10.1016/j.fishres.2022.106524
+  pdf: https://drive.google.com/open?id=1pnihrtpBHKZ5kC1muThHEH7ur5nemM_Y

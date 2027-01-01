@@ -1,5 +1,5 @@
 /*-- scss:defaults --*/
-// Styles for every page: colours, menu, banner, header photo and footer.
+// Styles for every page: colours, menu, header photo and footer.
 // Each page's own styles are in its folder.
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
 
@@ -7,7 +7,7 @@
 $olive: #4b4a00;
 $ink: #25261a;
 $divider: #d3d3d3;
-$banner-bg: #f3f3f3;
+$pale: #f3f3f3;
 
 // Widest the page content gets; raise it for smaller side margins
 $content-width: 1200px;
@@ -68,20 +68,8 @@ $badge: 88px;
   font-size: 1rem;
   transition: background 0.2s, color 0.2s;
 
-  &:hover, &:focus-visible, &.show { background: #f4f4f1; color: $ink; }
+  &:hover, &:focus-visible { background: #f4f4f1; color: $ink; }
   &.active { background: #ededea; color: $olive; font-weight: 700; }
-}
-
-// Photos menu: rounded, with a soft shadow
-.navbar .dropdown-menu {
-  padding: 0.4rem;
-  border: 0;
-  border-radius: $radius;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
-
-  @media (min-width: 992px) { margin-top: 0.8rem; }
-  .dropdown-item { padding: 0.35rem 0.9rem; border-radius: 8px; }
-  .dropdown-item:hover, .dropdown-item:focus-visible { background: $banner-bg; color: $olive; }
 }
 
 // Links in the text: a light underline that darkens on hover
@@ -91,38 +79,6 @@ $badge: 88px;
 // Fine line under the menu bar once the page is scrolled
 #quarto-header { transition: box-shadow 0.2s; }
 .scrolled #quarto-header { box-shadow: 0 1px 0 $divider; }
-
-// The banner shows on the homepage only; delete this line to show it everywhere
-body:not(.home) #quarto-announcement { display: none; }
-
-// Announcement banner: centred text, fine line between it and the menu
-#quarto-announcement {
-  position: relative;
-  padding: 0.6rem 3rem;
-  border: 0;
-  border-bottom: 1px solid $divider;
-  background: $banner-bg;
-  color: $ink;
-  font-size: 0.85rem;
-
-  .quarto-announcement-content { margin: 0 auto; text-align: center; }
-  .quarto-announcement-action { position: absolute; top: 0.8rem; right: 1rem; }
-
-  .banner-button {
-    display: inline-block;
-    margin-left: 0.75rem;
-    padding: 0.15rem 0.85rem;
-    border: 1px solid $olive;
-    border-radius: 999px;
-    background: transparent;
-    color: $olive;
-    font-weight: 400;
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s;
-
-    &:hover, &:focus-visible { background: $olive; color: #fff; }
-  }
-}
 
 .content-band {
   max-width: $content-width;
@@ -174,6 +130,26 @@ body:not(.home) #quarto-announcement { display: none; }
   p + p { margin-top: 0.35rem; }
 }
 
+$hero-spare: 90px;
+// Header photo scrolls at half the speed of the page, so the text seems to float over it.
+// The browser does this itself, in step with the scrolling (a script would lag and flicker).
+// Browsers that don't support it yet just scroll the photo normally.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { view-timeline: --hero block; view-timeline-inset: $bar 0px; }
+    .hero .hero-image {
+      // Extra photo above the frame, so no background shows if a slow computer skips a beat
+      top: -$hero-spare;
+      height: calc(100% + #{$hero-spare});
+      will-change: transform;
+      animation: hero-drift linear both;
+      animation-timeline: --hero;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+  }
+}
+@keyframes hero-drift { to { transform: translateY(calc((100% - #{$hero-spare}) * 0.5)); } } // 1 = photo stays still, 0 = no effect
+
 /* Research summary */
 .summary p {
   margin: 0;
@@ -183,17 +159,32 @@ body:not(.home) #quarto-announcement { display: none; }
   text-wrap: pretty;
 }
 
-/* Page sections (research and highlights) */
+/* Page sections (research, highlights and interests) */
 #quarto-content > .topics { padding-block: 0 1rem; }
 
 .topics {
   // Fine divider line above every section
   > * { padding-block: 2.5rem; border-top: 1px solid $divider; }
+  // No line needed straight under the header photo
+  .hero + & > :first-child { border-top: 0; }
 
   h2 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.6rem; font-weight: 700; }
   p { margin-bottom: 1rem; }
   // Stops the pinned menu covering a heading when it is linked to directly
   section, h2 { scroll-margin-top: 6rem; }
+}
+
+// Text on the left, photo on the right (research and interests)
+.topic {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem 3rem;
+  align-items: start;
+
+  p:last-child { margin-bottom: 0; }
+  img { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: $radius; object-fit: cover; }
+  // Trims the faint edge line on photos with a white background
+  .white-photo { clip-path: inset(3px 0 round $radius); }
 }
 
 // Sections fade in the first time they are scrolled to (see shared/scripts.html)
@@ -255,8 +246,8 @@ body:not(.home) #quarto-announcement { display: none; }
 
 // Phones and small tablets
 @media (max-width: 767.98px) {
-  #quarto-announcement .banner-button { margin: 0.4rem 0 0; }
   .content-band { padding: 2.5rem 1.25rem; }
+  .topic { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .footer::before { width: calc(100% - 2.5rem); }
   .footer .nav-footer {
     flex-direction: column;

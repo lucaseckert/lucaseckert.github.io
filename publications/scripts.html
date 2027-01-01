@@ -1,0 +1,35 @@
+<script>
+// Filters for the publications list: one research theme at a time, and first-author papers only
+(() => {
+  const filters = document.querySelector(".pub-filters");
+  if (!filters) return;
+  const papers = [...document.querySelectorAll(".pub")];
+  const themes = [...filters.querySelectorAll("[data-theme]")];
+  const first = filters.querySelector(".pub-first");
+  const count = document.querySelector(".pub-count");
+  let theme = "", firstOnly = false;
+
+  const update = () => {
+    let shown = 0;
+    for (const paper of papers) {
+      const fits = (!theme || paper.dataset.themes.split(" ").includes(theme)) && (!firstOnly || "first" in paper.dataset);
+      paper.hidden = !fits;
+      shown += fits;
+    }
+    for (const section of document.querySelectorAll(".pub-section")) section.hidden = !section.querySelector(".pub:not([hidden])");
+    for (const button of themes) button.setAttribute("aria-pressed", button.dataset.theme === theme);
+    first.setAttribute("aria-checked", firstOnly);
+    count.textContent = shown === papers.length ? `${shown} publications` : shown ? `${shown} of ${papers.length} publications` : "No publications match these filters";
+  };
+
+  filters.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button === first) firstOnly = !firstOnly;
+    else theme = button.dataset.theme === theme ? "" : button.dataset.theme; // Clicking a theme again clears it
+    update();
+  });
+  filters.hidden = false;
+  update();
+})();
+</script>
