@@ -6,38 +6,26 @@ image: home/hero-moss.jpg
 include-after-body: home/scripts.html
 ---
 
-:::: {.hero}
-![](home/hero-moss.jpg){.hero-image .nolightbox alt=""}
+:::::: {.lake}
+```{=html}
+<canvas class="lake-water" aria-hidden="true"></canvas>
+```
 
-::: {.hero-text}
+::::: {.lake-intro}
+::: {.portrait}
+![](home/lucas-eckert.jpg){.nolightbox fig-alt="Lucas Eckert on a grassy hillside above the sea"}
+:::
+
+:::: {.lake-text}
 # Lucas Eckert
 
+::: {.lake-role}
 PhD Candidate, Department of Biology, McGill University
 
 Evolutionary Ecology & Genomics
 :::
-::::
 
-::: {.summary .content-band}
 My research broadly revolves around the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns of divergence that result.
-:::
-
-:::::: {.about .content-band}
-:::: {.about-photo}
-![](home/lucas-eckert.jpg){.portrait fig-alt="Lucas Eckert on a grassy hillside above the sea"}
-
-All photos on this website are my own.
-
-Email me: [lucas.eckert@mail.mcgill.ca](mailto:lucas.eckert@mail.mcgill.ca)
-::::
-
-::::: {.bluesky-column}
-:::: {.bluesky-post}
-```{=html}
-<!-- To show a different post: on Bluesky, open the post's menu, choose "Embed post", and paste the code here -->
-<blockquote class="bluesky-embed" data-bluesky-uri="at://did:plc:iz6x4swga7ey5ab4xkneocej/app.bsky.feed.post/3ldchmaqbdc2r" data-bluesky-cid="bafyreieo6rgtgjqpdtubqoarf4ljephwiulytbdarsdhfjgwfm3at7avgi"><p lang="en">Hi everyone! I’m a PhD candidate at McGill University, studying the ecology and genomics of rapid adaptation of stickleback in Alaska 🐟<br><br>Excited to meet some new people and hear about cool research!<br><br><a href="https://bsky.app/profile/did:plc:iz6x4swga7ey5ab4xkneocej/post/3ldchmaqbdc2r?ref_src=embed">[image or embed]</a></p>&mdash; Lucas Eckert (<a href="https://bsky.app/profile/did:plc:iz6x4swga7ey5ab4xkneocej?ref_src=embed">@lucaseckert.bsky.social</a>) <a href="https://bsky.app/profile/did:plc:iz6x4swga7ey5ab4xkneocej/post/3ldchmaqbdc2r?ref_src=embed">14 December 2024 at 18:34</a></blockquote>
-<script async src="https://embed.bsky.app/static/embed.js" charset="utf-8"></script>
-```
 ::::
 :::::
 ::::::

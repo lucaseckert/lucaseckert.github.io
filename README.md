@@ -7,7 +7,7 @@ Each page has its own folder holding its text, photos, styles and scripts.
 | Where | What |
 |---|---|
 | `index.qmd` | Homepage text (has to stay at the top level) |
-| `home/` | Homepage photos, styles and script, plus the research preview cards (not shown for now) |
+| `home/` | Homepage photos and styles, the animated lake in `scripts.html`, plus the research preview cards (not shown for now) |
 | `research/` | Research page: text in `index.qmd`, project photos in `photos/`, collaborator portraits in `collaborators/` |
 | `highlights/` | Highlights page: text in `index.qmd`, figures in `images/` |
 | `publications/` | Publications page: the papers and their tags are listed in `publications.yml`, filters are in `scripts.html` |
