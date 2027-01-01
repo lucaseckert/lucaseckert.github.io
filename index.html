@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-efd87394d3262fed51dcb9d0238a0d9a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-14af57031e6ca05edd2a8c27f8bbeabf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -143,29 +143,20 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="hero">
-<p><img src="home/hero-moss.jpg" class="hero-image nolightbox img-fluid" alt=""></p>
-<section id="lucas-eckert" class="level1 hero-text">
+<div class="lake">
+<canvas class="lake-water" aria-hidden="true"></canvas>
+<div class="lake-intro">
+<div class="portrait">
+<p><img src="home/lucas-eckert.jpg" class="nolightbox img-fluid" alt="Lucas Eckert on a grassy hillside above the sea"></p>
+</div>
+<section id="lucas-eckert" class="level1 lake-text">
 <h1>Lucas Eckert</h1>
+<div class="lake-role">
 <p>PhD Candidate, Department of Biology, McGill University</p>
 <p>Evolutionary Ecology &amp; Genomics</p>
-</section>
 </div>
-<div class="summary content-band">
 <p>My research broadly revolves around the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns of divergence that result.</p>
-</div>
-<div class="about content-band">
-<div class="about-photo">
-<p><img src="home/lucas-eckert.jpg" class="portrait img-fluid" alt="Lucas Eckert on a grassy hillside above the sea"></p>
-<p>All photos on this website are my own.</p>
-<p>Email me: <a href="mailto:lucas.eckert@mail.mcgill.ca">lucas.eckert@mail.mcgill.ca</a></p>
-</div>
-<div class="bluesky-column">
-<div class="bluesky-post">
-<!-- To show a different post: on Bluesky, open the post's menu, choose "Embed post", and paste the code here -->
-<blockquote class="bluesky-embed blockquote" data-bluesky-uri="at://did:plc:iz6x4swga7ey5ab4xkneocej/app.bsky.feed.post/3ldchmaqbdc2r" data-bluesky-cid="bafyreieo6rgtgjqpdtubqoarf4ljephwiulytbdarsdhfjgwfm3at7avgi"><p lang="en">Hi everyone! I’m a PhD candidate at McGill University, studying the ecology and genomics of rapid adaptation of stickleback in Alaska 🐟<br><br>Excited to meet some new people and hear about cool research!<br><br><a href="https://bsky.app/profile/did:plc:iz6x4swga7ey5ab4xkneocej/post/3ldchmaqbdc2r?ref_src=embed">[image or embed]</a></p>— Lucas Eckert (<a href="https://bsky.app/profile/did:plc:iz6x4swga7ey5ab4xkneocej?ref_src=embed">@lucaseckert.bsky.social</a>) <a href="https://bsky.app/profile/did:plc:iz6x4swga7ey5ab4xkneocej/post/3ldchmaqbdc2r?ref_src=embed">14 December 2024 at 18:34</a></blockquote>
-<script async="" src="https://embed.bsky.app/static/embed.js" charset="utf-8"></script>
-</div>
+</section>
 </div>
 </div>
 
@@ -195,10 +186,11 @@ ul.task-list li input[type="checkbox"] {
 // Keeps the footer tucked away at the bottom of the window, with only a round "i" button showing.
 // Hovering or clicking the button slides it up, and it is always open at the end of the page.
 // The sliding is in styles.scss; without this script the footer is just at the end of the page.
+// The homepage has an ordinary footer, as it is short enough to show it straight away.
 // Waits for the whole page, as Quarto puts the footer after this script.
 addEventListener("DOMContentLoaded", () => {
   const footer = document.querySelector("footer.footer");
-  if (!footer) return;
+  if (!footer || document.body.classList.contains("home")) return;
   const tab = document.createElement("button");
   tab.type = "button";
   tab.className = "footer-tab";
@@ -243,19 +235,137 @@ addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 <script>
-// Bluesky limits posts to 600px wide, so enlarge the post to fill its column
+// The homepage lake. It very gradually changes from shallow, green and weedy to deep, blue and open, then back again.
+// Fish swim across, and each new one suits the lake as it is then: benthic when it is green, limnetic when it is blue.
 (() => {
-  const column = document.querySelector(".bluesky-column");
-  const post = document.querySelector(".bluesky-post");
-  if (!column || !post) return;
-  const fit = () => {
-    const scale = Math.max(1, column.clientWidth / 600);
-    post.style.transform = scale > 1 ? `scale(${scale})` : "";
-    column.style.height = scale > 1 ? `${post.offsetHeight * scale}px` : "";
+  const FADE = 80; // Seconds to change from green to blue, and the same again to change back
+  const canvas = document.querySelector(".lake-water");
+  if (!canvas) return;
+  const c = canvas.getContext("2d"), lake = canvas.parentElement, text = lake.querySelector(".lake-text");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // ---------- Drawing a stickleback ----------
+  // Body outline (the same as in the pond game), from snout to tail: top and bottom, for a fish of length 1
+  const T = [0, .025, .07, .14, .24, .35, .5, .65, .78, .88, .95, 1];
+  const TOP = [.004, .021, .044, .068, .088, .098, .095, .073, .046, .027, .02, .021];
+  const BOT = [.012, .028, .046, .067, .088, .1, .098, .072, .041, .023, .018, .019];
+  const at = (l, t) => { let i = 0; while (i < T.length - 2 && t > T[i + 1]) i++; const u = (t - T[i]) / (T[i + 1] - T[i]), s = u * u * (3 - 2 * u); return l[i] + (l[i + 1] - l[i]) * (u * .5 + s * .5); };
+  const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join()})`; };
+  // x, y is the middle of the fish; angle is the heading; phase drives the tail beat
+  const drawStickleback = (c, { x, y, length: L, angle = 0, phase = 0, beat = 1, deep = 1, hue = 0, red = 0, plates = .7, alpha = 1, detail = L > 46 }) => {
+    c.save(); c.translate(x, y); c.rotate(angle); if (Math.cos(angle) < 0) c.scale(1, -1); c.scale(L, L); c.globalAlpha *= alpha; c.lineJoin = c.lineCap = "round";
+    const back = mix("#4b4a1c", "#2c4a63", hue), side = mix("#8d8a4e", "#7fa3b5", hue), belly = mix("#e6dfb4", "#e9f0ee", hue), line = mix("#2b2b10", "#1b2f40", hue), fin = mix("#a7a160", "#9dbccb", hue);
+    // Fish beat their tails from side to side, which from here is towards and away from us. So the body
+    // doesn't move up and down: it looks shorter where it is turned, and a little bigger where it is nearer.
+    const STEPS = 24, turn = (t) => 0.95 * beat * t * t * Math.sin(phase - t * 3.4); // Angle of the body at t, in radians
+    const along = [0], near = [0];
+    for (let i = 1; i <= STEPS; i++) { const a = turn((i - 0.5) / STEPS); along.push(along[i - 1] + Math.cos(a) / STEPS); near.push(near[i - 1] + Math.sin(a) / STEPS); }
+    const read = (list, t) => { const i = Math.min(STEPS - 1, Math.floor(t * STEPS)); return list[i] + (list[i + 1] - list[i]) * (t * STEPS - i); };
+    const P = (t, v) => { const d = (v < 0 ? at(TOP, t) : at(BOT, t)) * deep; return [.5 - read(along, t), v * d * (1 + read(near, t) * .5)]; }; // v: -1 back, 1 belly
+    const path = (pts, close) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); if (close) c.closePath(); };
+    const run = (a, b, v, n = 14) => Array.from({ length: n + 1 }, (_, i) => P(a + (b - a) * i / n, v));
+    // Tail
+    const bend = 1.15 * beat * Math.sin(phase - 3.9), long = Math.cos(bend), tall = 1 + Math.sin(bend) * .14 + near[STEPS] * .5, root = .5 - along[STEPS], tip = root - .155 * long;
+    c.fillStyle = fin; c.beginPath(); c.moveTo(root + .012, -.018); c.quadraticCurveTo(root - .07 * long, -.05 * tall, tip, -.085 * tall); c.quadraticCurveTo(tip + .03 * long, 0, tip, .085 * tall); c.quadraticCurveTo(root - .07 * long, .05 * tall, root + .012, .018); c.fill();
+    c.fillStyle = line; c.globalAlpha *= .22 * Math.max(0, -Math.sin(bend)); c.fill(); c.globalAlpha = alpha; // Darker when it is turned away
+    if (detail) { c.strokeStyle = line; c.globalAlpha *= .45; c.lineWidth = .004; for (const k of [-.6, -.3, 0, .3, .6]) { c.beginPath(); c.moveTo(root, k * .02); c.lineTo(tip + .02 * long, k * .1 * tall); c.stroke(); } c.globalAlpha = alpha; }
+    // Soft fins on the back and underneath
+    for (const v of [-1, 1]) { const a = v < 0 ? .58 : .64, b = .88, [p, q] = [P(a, v), P(b, v)]; c.fillStyle = fin; c.beginPath(); c.moveTo(...p); c.quadraticCurveTo(p[0] - .05, p[1] + v * .085, p[0] - .1, p[1] + v * .05 - v * .005); c.lineTo(...q); run(b, a, v, 6).forEach((r) => c.lineTo(...r)); c.fill(); }
+    // Three spines on the back, one underneath
+    c.fillStyle = line; for (const [t, h, v] of [[.3, .085, -1], [.42, .095, -1], [.555, .04, -1], [.46, .075, 1]]) { const p = P(t, v * .96), q = P(t + .035, v * .96); c.beginPath(); c.moveTo(...p); c.lineTo(p[0] - .045, p[1] + v * h); c.lineTo(...q); c.fill(); }
+    // Body
+    const g = c.createLinearGradient(0, -.1 * deep, 0, .1 * deep); g.addColorStop(0, back); g.addColorStop(.36, back); g.addColorStop(.56, side); g.addColorStop(.74, belly); g.addColorStop(1, belly);
+    path([...run(0, 1, -1, 26), ...run(1, 0, 1, 26)], true); c.fillStyle = g; c.fill();
+    if (detail) {
+      c.save(); c.clip();
+      if (red > 0) { const r = c.createRadialGradient(.37, .085, 0, .37, .085, .13); r.addColorStop(0, `rgba(205,52,24,${red})`); r.addColorStop(.6, `rgba(205,52,24,${red * .7})`); r.addColorStop(1, "rgba(205,52,24,0)"); c.fillStyle = r; c.fillRect(.1, -.02, .5, .22); }
+      c.fillStyle = back; for (let i = 0; i < 9; i++) { const p = P(.3 + i * .075, -.05 + (i % 2) * .16); c.globalAlpha = alpha * .55; c.beginPath(); c.ellipse(p[0], p[1], .022, .03 * deep, .3, 0, 7); c.fill(); } c.globalAlpha = alpha;
+      const n = Math.round(3 + plates * 10); c.strokeStyle = line; c.globalAlpha = alpha * .42; c.lineWidth = .005; for (let i = 0; i < n; i++) { const t = .3 + i * .042; path([P(t, -.45), P(t + .012, .05), P(t - .004, .55)]); c.stroke(); } c.globalAlpha = alpha;
+      c.restore();
+      c.strokeStyle = line; c.lineWidth = .007; c.beginPath(); c.arc(.315, .005, .066 * Math.sqrt(deep), 1.75, 4.45); c.stroke(); // Gill cover
+      c.lineWidth = .009; path([[.497, .006], [.475, .02], [.462, .024]]); c.stroke(); // Mouth
+      c.fillStyle = fin; c.globalAlpha = alpha * .9; const f = Math.sin(phase * .9) * .018; c.beginPath(); c.moveTo(.2, .012); c.quadraticCurveTo(.14, -.03 + f, .095, .005 + f); c.quadraticCurveTo(.095, .05 + f, .2, .045); c.fill(); c.globalAlpha = alpha;
+    }
+    // Eye
+    const e = [.392, -.014 * deep]; c.fillStyle = line; c.beginPath(); c.arc(...e, .036, 0, 7); c.fill(); c.fillStyle = red > .3 ? "#7fd0d8" : mix("#ece3b8", "#dfeaf0", hue); c.beginPath(); c.arc(...e, .03, 0, 7); c.fill(); c.fillStyle = "#0b0d0b"; c.beginPath(); c.arc(...e, .0185, 0, 7); c.fill();
+    if (detail) { c.fillStyle = "#fff"; c.beginPath(); c.arc(e[0] + .007, e[1] - .008, .006, 0, 7); c.fill(); }
+    c.restore();
   };
-  const watcher = new ResizeObserver(fit);
-  watcher.observe(column);
-  watcher.observe(post);
+
+  // ---------- The lake ----------
+  const SHALLOW = ["#66762f", "#4e6129", "#2b3713"], DEEP = ["#286f9a", "#14507c", "#06203c"]; // Top, middle, bottom
+  const WEEDS = ["#4a6124", "#3a4e1c", "#5d7030"];
+  const weeds = Array.from({ length: 44 }, (_, i) => ({ x: (i * 0.618) % 1, height: 0.16 + Math.random() * 0.36, width: 3 + Math.random() * 5, sway: Math.random() * 6, colour: WEEDS[i % 3] }));
+  let W, H, time = 0, last = 0, change = 0, fish = [], lanes = [];
+
+  // Fish keep to lanes above and below the paragraphs, so they don't swim through the small text
+  const fit = () => {
+    const sharp = Math.min(devicePixelRatio, 2), box = lake.getBoundingClientRect(), small = text.querySelector(".lake-role").getBoundingClientRect(), end = text.getBoundingClientRect();
+    W = box.width; H = box.height;
+    canvas.width = W * sharp; canvas.height = H * sharp;
+    c.setTransform(sharp, 0, 0, sharp, 0, 0);
+    const from = small.top - box.top - 35, to = end.bottom - box.top + 45;
+    lanes = [];
+    for (let y = W < 768 ? to : 60; y < H - 45; y += 38) if (y < from || y > to) lanes.push(y);
+    if (!lanes.length) lanes = [H - 60];
+    for (const f of fish) if (!lanes.includes(f.y)) f.y = lanes.reduce((a, b) => Math.abs(b - f.y) < Math.abs(a - f.y) ? b : a);
+  };
+
+  const arrive = (x) => {
+    const away = Math.random() < 0.3 ? -1 : 1, size = Math.random();
+    // The emptiest of a few lanes picked at random
+    const gap = (y) => Math.min(H, ...fish.map((f) => Math.abs(f.y - y)));
+    const y = Array.from({ length: 4 }, () => lanes[Math.floor(Math.random() * lanes.length)]).reduce((a, b) => gap(b) > gap(a) ? b : a);
+    const length = (W < 768 ? 64 : 92) + size * (W < 768 ? 34 : 66);
+    const hue = Math.min(1, Math.max(0, change + (Math.random() - 0.5) * 0.16));
+    return { x: x ?? (away > 0 ? -length : W + length), y, away, length, hue, speed: (W < 768 ? 26 : 42) + Math.random() * 24, phase: Math.random() * 6, bob: Math.random() * 6, wait: x === undefined ? Math.random() * 5 : 0 };
+  };
+
+  const draw = () => {
+    const sky = c.createLinearGradient(0, 0, 0, H);
+    [0, 0.55, 1].forEach((stop, i) => sky.addColorStop(stop, mix(SHALLOW[i], DEEP[i], change)));
+    c.fillStyle = sky;
+    c.fillRect(0, 0, W, H);
+    c.lineCap = "round";
+    for (const w of weeds) {
+      const h = w.height * H * (1 - change), x = w.x * W, lean = Math.sin(time * 0.7 + w.sway) * h * 0.06;
+      if (h < 1) continue;
+      c.strokeStyle = w.colour;
+      c.lineWidth = w.width * Math.min(1, 0.3 + h / 160);
+      c.beginPath();
+      c.moveTo(x, H + 8);
+      c.bezierCurveTo(x + h * 0.04, H + 8 - h * 0.35, x - h * 0.06, H + 8 - h * 0.7, x + lean, H + 8 - h);
+      c.stroke();
+    }
+    for (const f of fish) if (f.wait <= 0) {
+      const rise = Math.cos(time * 0.5 + f.bob) * 0.07;
+      drawStickleback(c, { x: f.x, y: f.y + Math.sin(time * 0.5 + f.bob) * 9, length: f.length, angle: f.away > 0 ? rise : Math.PI - rise, phase: f.phase, beat: 0.9, hue: f.hue, deep: 1.25 - f.hue * 0.42, plates: 0.3 + f.hue * 0.4 });
+    }
+  };
+
+  const frame = (now) => {
+    const step = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (calm.matches) return;
+    time += step;
+    change = (1 - Math.cos(time / FADE * Math.PI)) / 2;
+    fish.forEach((f, i) => {
+      if (f.wait > 0) { f.wait -= step; return; }
+      f.x += f.away * f.speed * step;
+      f.phase += step * (2.6 + f.speed * 0.055);
+      if (f.away > 0 ? f.x > W + f.length : f.x < -f.length) fish[i] = arrive();
+    });
+    draw();
+    requestAnimationFrame(frame);
+  };
+
+  fit();
+  const COUNT = W < 768 ? 3 : 6;
+  for (let i = 0; i < COUNT; i++) fish.push(arrive((i + 0.2 + Math.random() * 0.6) / COUNT * W));
+  new ResizeObserver(() => { fit(); draw(); }).observe(lake);
+  const start = () => { last = performance.now(); draw(); if (!calm.matches) requestAnimationFrame(frame); };
+  calm.addEventListener("change", start);
+  start();
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

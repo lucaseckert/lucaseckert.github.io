@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-efd87394d3262fed51dcb9d0238a0d9a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-14af57031e6ca05edd2a8c27f8bbeabf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -199,10 +199,11 @@ ul.task-list li input[type="checkbox"] {
 // Keeps the footer tucked away at the bottom of the window, with only a round "i" button showing.
 // Hovering or clicking the button slides it up, and it is always open at the end of the page.
 // The sliding is in styles.scss; without this script the footer is just at the end of the page.
+// The homepage has an ordinary footer, as it is short enough to show it straight away.
 // Waits for the whole page, as Quarto puts the footer after this script.
 addEventListener("DOMContentLoaded", () => {
   const footer = document.querySelector("footer.footer");
-  if (!footer) return;
+  if (!footer || document.body.classList.contains("home")) return;
   const tab = document.createElement("button");
   tab.type = "button";
   tab.className = "footer-tab";
