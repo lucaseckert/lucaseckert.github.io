@@ -12,7 +12,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: 460 / 112;
+  aspect-ratio: 460 / 148;
   border-radius: $radius;
   background: #2a7485;
   text-decoration: none;
@@ -48,7 +48,7 @@
 // Where the banner is narrow, it is a little taller and the button sits below the lakes
 @media (max-width: 1099.98px) {
   #quarto-content .map-teaser {
-    aspect-ratio: 460 / 172;
+    aspect-ratio: 460 / 190;
     .teaser-button { top: auto; bottom: 0.6rem; left: 0.6rem; padding: 0.25rem 0.8rem; font-size: 0.85rem; transform: none; }
   }
 }

@@ -25,7 +25,9 @@ PhD Candidate, Department of Biology, McGill University
 Evolutionary Ecology & Genomics
 :::
 
-I study the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns of divergence that result.
+I study the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns of divergence that result from this adaptation.
+
+[Learn more [→]{.arrow aria-hidden="true"}](research/index.qmd){.learn-more}
 ::::
 :::::
 

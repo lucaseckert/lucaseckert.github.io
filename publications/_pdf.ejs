@@ -1,0 +1,40 @@
+```{=html}
+<%
+// The papers that have a PDF on Google Drive, for the script below to pick from.
+// (Avoid dollar-and-braces strings in this file: the template would try to fill them in itself)
+const papers = {};
+for (const p of items) {
+  const id = String(p.pdf).match(/drive\.google\.com.*[?&]id=([\w-]+)/)?.[1];
+  if (id) papers[id] = { title: p.title, journal: p.journal + ", " + p.year, link: p.link || p.preprint };
+}
+%>
+<div class="pdf-head">
+  <div>
+    <p class="pdf-journal"></p>
+    <h1>Paper not found</h1>
+  </div>
+  <div class="pdf-buttons">
+    <a class="pdf-download" hidden>Download PDF</a>
+    <a class="pdf-journal-link" hidden>Journal page</a>
+    <a href="index.html">All publications</a>
+  </div>
+</div>
+<script>
+(() => {
+  const papers = <%= JSON.stringify(papers).replace(/</g, "\\u003c") %>;
+  const id = new URLSearchParams(location.search).get("id");
+  if (!Object.hasOwn(papers, id)) return;
+  const paper = papers[id], page = document.querySelector(".pdf-page"), find = (name) => page.querySelector(name);
+  find("h1").innerHTML = paper.title; // Titles can have italics
+  document.title = find("h1").textContent + " – Lucas Eckert";
+  find(".pdf-journal").textContent = paper.journal;
+  const show = (link, href) => { link.href = href; link.hidden = false; };
+  show(find(".pdf-download"), "https://drive.google.com/uc?export=download&id=" + id);
+  if (paper.link) show(find(".pdf-journal-link"), paper.link);
+  const frame = document.createElement("iframe");
+  frame.title = "PDF: " + find("h1").textContent;
+  frame.src = "https://drive.google.com/file/d/" + id + "/preview";
+  find(".pdf-head").after(frame);
+})();
+</script>
+```

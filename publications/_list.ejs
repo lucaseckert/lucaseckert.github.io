@@ -15,6 +15,8 @@ const sections = [
   ["Published / accepted", items.filter((p) => p.section !== "review")],
 ];
 const buttons = [["link", "Link"], ["preprint", "Preprint"], ["pdf", "PDF"]];
+// PDFs on Google Drive open in the site's own viewer (pdf.qmd), in a new tab
+const pdfPage = (url) => url.replace(/^.*drive\.google\.com.*[?&]id=([\w-]+).*$/, "pdf.html?id=$1");
 const plain = (text) => text.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
 %>
 <div class="pub-filters" hidden>
@@ -45,7 +47,7 @@ const plain = (text) => text.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
         <p class="pub-authors"><%= p.authors.replace("Lucas Eckert", "<b>Lucas Eckert</b>") %></p>
       </div>
       <div class="pub-links">
-        <% for (const [key, name] of buttons) if (p[key]) { %><a href="<%- p[key] %>" aria-label="<%- name %>: <%= plain(p.title) %>"><%- name %></a><% } %>
+        <% for (const [key, name] of buttons) if (p[key]) { %><a href="<%- key === "pdf" ? pdfPage(p[key]) : p[key] %>"<%= key === "pdf" ? ' target="_blank"' : "" %> aria-label="<%- name %>: <%= plain(p.title) %>"><%- name %></a><% } %>
       </div>
     </li>
     <% } %>

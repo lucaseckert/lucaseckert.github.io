@@ -177,3 +177,35 @@
   .pub-year { font-size: 0.95rem; }
   .pub-links { margin-top: 0.75rem; }
 }
+
+// Page that shows a paper's PDF (pdf.qmd)
+.no-menu #quarto-header, .no-menu .footer { display: none !important; }
+#quarto-content > .pdf-page { padding-block: 1.5rem 2rem; }
+.pdf-page {
+  [hidden] { display: none !important; }
+  iframe { display: block; width: 100%; height: max(480px, calc(100vh - 3rem)); border: 0; border-radius: $radius; background: #fff; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12); }
+}
+.pdf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.25rem;
+  > :first-child { flex: 1 1 24rem; }
+  h1 { margin: 0; font-size: 1.4rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  p { margin: 0; color: #5b5c50; font-size: 1rem; }
+}
+.pdf-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#quarto-content .pdf-buttons a {
+  padding: 0.35rem 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: $olive;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  &.pdf-download { background: $olive; color: #fff; font-weight: 700; }
+  &:hover, &:focus-visible { background: $ink; color: #fff; }
+  &:focus-visible { outline: 2px solid $olive; outline-offset: 2px; }
+}

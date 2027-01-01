@@ -51,6 +51,26 @@ $footer: 85px; // Height of the footer on wide screens
   .lake-role { margin-bottom: 1.25rem; font-weight: 700; }
 }
 
+// Button under the blurb that links to the research page
+#quarto-content .learn-more {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.4rem 1.4rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  color: $olive;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+  transition: background 0.2s, color 0.2s;
+  .arrow { display: inline-block; transition: transform 0.2s; }
+
+  &:hover, &:focus-visible { background: $olive; color: #fff; .arrow { transform: translateX(4px); } }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
+
 /* Research preview cards (_research-cards.qmd, not shown for now) */
 .research {
   h2 { margin: 0 0 1.5rem; border: 0; font-size: 2rem; font-weight: 900; }

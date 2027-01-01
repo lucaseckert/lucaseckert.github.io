@@ -16,6 +16,20 @@
   h2 { margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.25; text-wrap: balance; }
   p { margin: 0; }
 }
+// Links to papers stand out from the text as small buttons
+#quarto-content .highlight-text p a:not(.map-button) {
+  padding: 0.1rem 0.6rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  @media (min-width: 400px) { white-space: nowrap; } // Kept on one line where there is room
+  border-radius: 999px;
+  background: #ededea;
+  color: $olive;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  &:hover, &:focus-visible { background: $olive; color: #fff; }
+}
 
 .figures {
   display: grid;

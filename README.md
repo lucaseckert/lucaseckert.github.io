@@ -10,7 +10,7 @@ Each page has its own folder holding its text, photos, styles and scripts.
 | `home/` | Homepage photos and styles, the animated lake in `scripts.html`, plus the research preview cards (not shown for now) |
 | `research/` | Research page: text in `index.qmd`, project photos in `photos/`, collaborator portraits in `collaborators/` |
 | `highlights/` | Highlights page: text in `index.qmd`, figures in `images/` |
-| `publications/` | Publications page: the papers and their tags are listed in `publications.yml`, filters are in `scripts.html` |
+| `publications/` | Publications page: the papers and their tags are listed in `publications.yml`, filters are in `scripts.html`. `pdf.qmd` is the page that shows a paper's PDF from Google Drive |
 | `interests/` | Interests page: text in `index.qmd`, pictures in `photos/` |
 | `photos/` | Photos page: captions and order are in `photos.yml`, with a folder of photos for each category |
 | `fieldwork-map/` | Stickleback Introductions map (not in the menu): lakes, introductions and timeline are spreadsheets in `data/`, a header video is in `header/` (not used for now) |

@@ -48,7 +48,7 @@ Again using our replicated whole-lake transplant experiment, we tested how diver
 ::: {.highlight-text}
 ## Using herbarium collections to study genetic change
 
-In a fun side project, we explored the extent to which our vast herbarium collections could be used to understand the genetic state of plant populations globally. By clustering specimens in space and time, we show that digitized collections could support around 162,000 measures of genetic diversity and change, covering more than 41,000 species and the past 250 years ([Eckert *et al.* 2026. BioScience](https://doi.org/10.1093/biosci/biag048)), and we discuss how such genetic data can be used to monitor genetic change and understand adaptive responses to global change ([Eckert *et al.* 2026. New Phyt](https://doi.org/10.1111/nph.70454)).
+In a fun side project, we explored the extent to which our vast herbarium collections could be used to understand the genetic state of plant populations globally. By clustering specimens in space and time, we show that digitized collections could support around 162,000 measures of genetic diversity and change, covering more than 41,000 species and the past 250 years [Eckert *et al.* 2026. BioScience](https://doi.org/10.1093/biosci/biag048), and we discuss how such genetic data can be used to monitor genetic change and understand adaptive responses to global change. [Eckert *et al.* 2026. New Phyt](https://doi.org/10.1111/nph.70454)
 :::
 :::::
 
@@ -58,7 +58,7 @@ In a fun side project, we explored the extent to which our vast herbarium collec
 ::: {.highlight-text}
 ## Loss of unique traits
 
-Rouge Lake in Haida Gwaii contains a population of stickleback listed as Special Concern by COSEWIC due to several evolutionarily unique traits, including the absence of lateral plates in many fish. However, we show that a severe drought in 2015 caused a dramatic population decline and phenotypic change in many traits, including an increase in lateral plates, raising questions about the status and protection of the population ([Sanderson *et al.* 2026. Evol Appl](https://doi.org/10.1111/eva.70189)). This work also inspired a perspective piece on how selection and drift interact during bottlenecks to produce phenotypic change ([Eckert *et al.* 2026. Can J Zool](https://doi.org/10.1139/cjz-2026-0090)).
+Rouge Lake in Haida Gwaii contains a population of stickleback listed as Special Concern by COSEWIC due to several evolutionarily unique traits, including the absence of lateral plates in many fish. However, we show that a severe drought in 2015 caused a dramatic population decline and phenotypic change in many traits, including an increase in lateral plates, raising questions about the status and protection of the population. [Sanderson *et al.* 2026. Evol Appl](https://doi.org/10.1111/eva.70189) This work also inspired a perspective piece on how selection and drift interact during bottlenecks to produce phenotypic change. [Eckert *et al.* 2026. Can J Zool](https://doi.org/10.1139/cjz-2026-0090)
 :::
 :::::
 

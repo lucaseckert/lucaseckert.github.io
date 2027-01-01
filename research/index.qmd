@@ -22,14 +22,14 @@ Experimental manipulations in nature can provide unique insight into the process
 Relevant publications:
 
 <details class="paper">
-<summary><span>Eckert <em>et al.</em> 2027. Current Bio</span></summary>
+<summary><span>Eckert <em>et al.</em> 2027. Current Biology</span></summary>
 
 Which populations succeed in which environments? Across our whole-lake transplants in Alaska, some stickleback populations were consistently more successful whatever the conditions, suggesting that population characteristics matter more than environmental matching. [Read the paper](https://doi.org/10.1016/j.cub.2026.10.070)
 
 </details>
 
 <details class="paper">
-<summary><span>Bolnick <em>et al.</em> 2026. Am Nat</span></summary>
+<summary><span>Bolnick <em>et al.</em> 2026. American Naturalist</span></summary>
 
 We tracked a tapeworm parasite and a heritable immune trait for seven years in nine newly founded stickleback populations. The populations first escaped the parasite, then infection and immunity fluctuated strongly from year to year, as expected if host and parasite were shaping each other. [Read the paper](https://doi.org/10.1086/741682)
 
@@ -54,7 +54,7 @@ I'm also interested in how the process of adaptation can give rise to ecological
 Relevant publications:
 
 <details class="paper">
-<summary><span>Eckert <em>et al.</em> Evol Lett (accepted)</span></summary>
+<summary><span>Eckert <em>et al.</em> Evolution Letters (accepted)</span></summary>
 
 When we brought diverged stickleback populations together in natural lakes, they showed no preference for mating with their own kind. In several lakes there were actually more hybrids than expected, which challenges our expectations of ecological speciation. [Read the preprint](https://doi.org/10.64898/2026.04.28.721371)
 
@@ -75,7 +75,7 @@ Genetic data are becoming increasingly cheap and feasible to generate, making it
 Relevant publications:
 
 <details class="paper">
-<summary><span>Eckert <em>et al.</em> 2026. New Phyt</span></summary>
+<summary><span>Eckert <em>et al.</em> 2026. New Phytologist</span></summary>
 
 The world's roughly 406 million herbarium specimens are a largely untapped source of genetic data. We discuss how they could be used for genetic monitoring, understanding local extinctions, and finding the targets of selection under global change. [Read the paper](https://doi.org/10.1111/nph.70454)
 

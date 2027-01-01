@@ -1,0 +1,19 @@
+---
+pagetitle: "Paper"
+page-layout: custom
+body-classes: lake-50 no-menu
+# Shows one paper's PDF with a download button. The PDF buttons on the publications page open it as
+# pdf.html?id=..., where the id is the one in the paper's Google Drive link in publications.yml
+listing:
+  id: pdf-view
+  contents: publications.yml
+  template: _pdf.ejs
+  sort-ui: false
+  filter-ui: false
+  page-size: 1000
+---
+
+::::: {.pdf-page .content-band}
+::: {#pdf-view}
+:::
+:::::
