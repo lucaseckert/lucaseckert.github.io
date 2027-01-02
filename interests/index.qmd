@@ -1,5 +1,6 @@
 ---
 pagetitle: "Interests"
+description-meta: "What Lucas Eckert enjoys outside of research, including birding, community science, hiking and camping."
 page-layout: custom
 body-classes: lake-75
 image: hero-interests.jpg

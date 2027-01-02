@@ -100,7 +100,7 @@
 .pub-section { @extend %card; margin-top: 1.25rem; padding: 1.5rem 1rem 0.75rem; }
 .pub-section h2 { margin: 0 0 0.75rem; padding: 0 0 0 1.25rem; border: 0; font-size: 1.3rem; font-weight: 700; }
 
-// Each paper: year, details, then buttons. The whole row lifts on hover and opens the paper.
+// Each paper: year, details, then buttons. The whole row lifts on hover and opens the summary, if there is one.
 .pubs { margin: 0; padding: 0; list-style: none; }
 .pub {
   position: relative;
@@ -115,7 +115,7 @@
 
   // Fine line between papers, hidden around the one being hovered
   &::before { content: ""; position: absolute; inset: 0 1.25rem auto; height: 1px; background: $divider; transition: opacity 0.2s; }
-  &:has(h3 a):hover {
+  &:has(.pub-open):hover {
     z-index: 1;
     background: #fff;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.11);
@@ -126,19 +126,44 @@
   p { margin: 0; }
   h3 { margin: 0.3rem 0 0.35rem; font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
 }
-#quarto-content .pub h3 a {
+.pub-open {
+  padding: 0;
+  background: none;
   color: $ink;
-  font-weight: inherit;
-  text-decoration: none;
+  font-weight: inherit !important;
+  text-align: left;
   &::after { content: ""; position: absolute; inset: 0; border-radius: $radius; } // Makes the whole row clickable
   &:focus-visible { outline: none; &::after { outline: 2px solid $olive; } }
 }
-.pub:hover h3 a { color: $olive !important; }
-.pub-year { color: #6b6c60; font-size: 1rem; line-height: 1.6; }
+.pub:hover .pub-open, .pub-open[aria-expanded="true"] { color: $olive; }
+.pub-summary {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+  p { overflow: hidden; max-width: 42em; font-size: 1rem; line-height: 1.55; &::before { content: ""; display: block; height: 0.75rem; } }
+}
+.pub:has(.pub-open[aria-expanded="true"]) { .pub-summary { grid-template-rows: 1fr; } .pub-plus { transform: rotate(45deg); } }
+// Round + under the year that turns into an x when open, as on the research page
+.pub .pub-links { padding-top: 1.6rem; } // Level with the title, so they stay put when a summary opens
+.pub-plus {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  // Only shows when pointing at the paper, or while its summary is open. Always there on touchscreens
+  @media (hover: hover) { opacity: 0; }
+  border-radius: 50%;
+  background:
+    linear-gradient($olive, $olive) center / 0.7rem 1.5px no-repeat,
+    linear-gradient($olive, $olive) center / 1.5px 0.7rem no-repeat,
+    #ededea;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.pub:hover .pub-plus, .pub:has(.pub-open:focus-visible, .pub-open[aria-expanded="true"]) .pub-plus { opacity: 1; }
+.pub-year { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; color: #6b6c60; font-size: 1rem; line-height: 1.6; }
 .pub-journal { display: flex; align-items: center; gap: 0.5rem; color: #5b5c50; font-size: 1rem; }
 .pub-authors { color: #5b5c50; font-size: 0.95rem; line-height: 1.5; b { color: $ink; } }
 
-.pub-links { display: flex; align-items: center; gap: 0.4rem; }
+.pub-links { display: flex; align-items: center; align-self: start; gap: 0.4rem; }
 #quarto-content .pub-links a {
   position: relative;
   z-index: 1;
@@ -163,8 +188,8 @@
 
 @keyframes pub-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .pub, .pub-tags { animation: none; transition: none; }
-  .pub:has(h3 a):hover, .pub-cover a:hover img, .hero-text a:hover img { transform: none !important; }
+  .pub, .pub-tags, .pub-summary, .pub-plus { animation: none; transition: none; }
+  .pub:has(.pub-open):hover, .pub-cover a:hover img, .hero-text a:hover img { transform: none !important; }
 }
 
 // Phones and small tablets
@@ -174,8 +199,8 @@
   .pub { grid-template-columns: minmax(0, 1fr); padding-inline: 0.5rem; }
   .pub::before { inset-inline: 0.5rem; }
   .pub-section h2 { padding-left: 0.5rem; }
-  .pub-year { font-size: 0.95rem; }
-  .pub-links { margin-top: 0.75rem; }
+  .pub-year { flex-direction: row; align-items: center; justify-content: space-between; font-size: 0.95rem; }
+  .pub-links { padding-top: 0 !important; margin-top: 0.75rem; }
 }
 
 // Page that shows a paper's PDF (pdf.qmd)

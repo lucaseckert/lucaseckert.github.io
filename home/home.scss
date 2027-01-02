@@ -11,6 +11,7 @@ $footer: 85px; // Height of the footer on wide screens
   overflow: hidden;
   background: linear-gradient(#66762f, #4e6129 55%, #2b3713);
   color: #fff;
+  -webkit-tap-highlight-color: transparent;
 }
 .lake-water, .lake-front { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lake-front { pointer-events: none; } // Fish in front of the text and photo
@@ -50,6 +51,10 @@ $footer: 85px; // Height of the footer on wide screens
   > p { max-width: 38em; text-wrap: pretty; }
   .lake-role { margin-bottom: 1.25rem; font-weight: 700; }
 }
+
+// Error page (404.qmd): the same lake, with centred text and no portrait
+.not-found .lake-intro { grid-template-columns: minmax(0, 1fr); text-align: center; }
+.not-found .lake-text > p { margin-inline: auto; }
 
 // Small credit in the bottom right corner
 .lake-credit {

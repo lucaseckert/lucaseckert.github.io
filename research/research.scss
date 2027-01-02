@@ -100,6 +100,20 @@
   &[open]::details-content { height: auto; }
 }
 
+// "Read the paper" button, which follows the text if there is room
+#quarto-content .paper p a {
+  display: inline-block;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  background: #ededea;
+  color: $olive;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+  &:hover, &:focus-visible { background: $olive; color: #fff; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .paper::details-content, .paper summary::after { transition: none; }
 }

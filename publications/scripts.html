@@ -1,4 +1,13 @@
 <script>
+// Clicking a paper opens its summary
+document.querySelector(".publications")?.addEventListener("click", (event) => {
+  const button = event.target.closest(".pub-open");
+  if (!button) return;
+  const open = button.getAttribute("aria-expanded") !== "true";
+  button.setAttribute("aria-expanded", open);
+  button.closest(".pub").querySelector(".pub-summary").inert = !open;
+});
+
 // Filters for the publications list: by tags, and first-author papers only.
 // With several tags picked, a paper has to have all of them.
 (() => {

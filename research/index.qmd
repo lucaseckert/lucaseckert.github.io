@@ -1,5 +1,6 @@
 ---
 pagetitle: "Research"
+description-meta: "Lucas Eckert's research on adaptation in the wild, including experimental evolution with threespine stickleback introduced to new lakes."
 page-layout: custom
 body-classes: lake-0
 image: hero-research.jpg
@@ -54,7 +55,7 @@ I'm also interested in how the process of adaptation can give rise to ecological
 Relevant publications:
 
 <details class="paper">
-<summary><span>Eckert <em>et al.</em> Evolution Letters (accepted)</span></summary>
+<summary><span>Eckert <em>et al.</em> (accepted). Evolution Letters</span></summary>
 
 When we brought diverged stickleback populations together in natural lakes, they showed no preference for mating with their own kind. In several lakes there were actually more hybrids than expected, which challenges our expectations of ecological speciation. [Read the preprint](https://doi.org/10.64898/2026.04.28.721371)
 

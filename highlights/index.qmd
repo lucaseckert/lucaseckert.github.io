@@ -1,5 +1,6 @@
 ---
 pagetitle: "Highlights"
+description-meta: "Key findings from Lucas Eckert's research in evolution and ecology, with figures and links to the papers."
 page-layout: custom
 body-classes: lake-25
 image: hero-highlights.jpg
@@ -37,7 +38,7 @@ Using a replicated whole-lake transplant experiment with stickleback on the Kena
 ::: {.highlight-text}
 ## Hybrid excess following secondary contact
 
-Again using our replicated whole-lake transplant experiment, we tested how divergence in allopatry among stickleback populations influenced reproductive isolation upon secondary contact. We show that there were actually more hybrids than expected in several cases, challenging our expectation of ecological speciation in these contexts. Eckert *et al.* Evolution Letters (accepted). [Preprint](https://doi.org/10.64898/2026.04.28.721371)
+Again using our replicated whole-lake transplant experiment, we tested how divergence in allopatry among stickleback populations influenced reproductive isolation upon secondary contact. We show that there were actually more hybrids than expected in several cases, challenging our expectation of ecological speciation in these contexts. Eckert *et al.* (accepted). Evolution Letters. [Preprint](https://doi.org/10.64898/2026.04.28.721371)
 :::
 :::::
 

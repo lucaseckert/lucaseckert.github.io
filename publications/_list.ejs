@@ -37,14 +37,14 @@ const plain = (text) => text.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
   <h2><%- heading %></h2>
   <ul class="pubs">
     <% for (const p of papers) {
-      const own = String(p.tags).split(/[\s,]+/).filter((id) => tags[id]);
-      const main = p.link || p.preprint; %>
+      const own = String(p.tags).split(/[\s,]+/).filter((id) => tags[id]); %>
     <li class="pub" data-tags="<%- own.join(" ") %>"<%= p.authors.startsWith("Lucas Eckert") ? " data-first" : "" %>>
-      <span class="pub-year"><%- p.year %></span>
+      <span class="pub-year"><%- p.year %><% if (p.summary) { %><i class="pub-plus"></i><% } %></span>
       <div class="pub-text">
         <p class="pub-journal"><%- p.journal %></p>
-        <h3><% if (main) { %><a href="<%- main %>"><%= p.title %></a><% } else { %><%= p.title %><% } %></h3>
+        <h3><% if (p.summary) { %><button type="button" class="pub-open" aria-expanded="false"><%= p.title %></button><% } else { %><%= p.title %><% } %></h3>
         <p class="pub-authors"><%= p.authors.replace("Lucas Eckert", "<b>Lucas Eckert</b>") %></p>
+        <% if (p.summary) { %><div class="pub-summary" inert><p><%= p.summary %></p></div><% } %>
       </div>
       <div class="pub-links">
         <% for (const [key, name] of buttons) if (p[key]) { %><a href="<%- key === "pdf" ? pdfPage(p[key]) : p[key] %>"<%= key === "pdf" ? ' target="_blank"' : "" %> aria-label="<%- name %>: <%= plain(p.title) %>"><%- name %></a><% } %>

@@ -1,13 +1,12 @@
 ---
 pagetitle: "Stickleback Introductions"
+description-meta: "An interactive map of threespine stickleback introductions in Alaska and Haida Gwaii, showing where each population came from and where it went."
 page-layout: custom
 body-classes: lake-0
 image: header/hero-fieldwork.jpg
 search: false
-# Not in the menu, and search engines are asked to skip it
 include-in-header:
   text: |
-    <meta name="robots" content="noindex">
     <link rel="stylesheet" href="maplibre/maplibre-gl.css">
 include-after-body:
   text: |

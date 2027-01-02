@@ -11,13 +11,6 @@
   mark();
 })();
 
-// The fish badge opens the game (logo-href in _quarto.yml), but the name beside it goes to the homepage.
-// Quarto gives both the same link, so the name copies the one from the Home menu item.
-(() => {
-  const name = document.querySelector(".navbar-title")?.closest("a"), home = document.querySelector(".navbar-nav .nav-link");
-  if (name && home) name.href = home.href;
-})();
-
 // Draws the weeds in the thin lake headers, swaying as on the homepage. The bluer the lake, the shorter they are.
 (() => {
   const bar = document.querySelector(".lake-bar");

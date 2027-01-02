@@ -4,6 +4,7 @@
 #             plants, alaska, haida-gwaii. Leave out if none fit. The full names are at the top of _list.ejs
 #   year:     or "In review" / "Accepted"
 #   section:  only for papers that aren't accepted yet: review
+#   summary:  a few plain sentences that open when the paper is clicked. Without one, clicking does nothing
 #   link, preprint, pdf: each one given gets a button; leave out any you don't have
 #
 # Papers whose authors start with "Lucas Eckert" count as first author. Use <em> </em> for italics.
@@ -32,6 +33,7 @@
   year: 2027
   journal: Current Biology
   authors: Lucas Eckert, Daniel Bolnick, Alison Derry, Grant Haines, Alexis Heckley, Åsa Lind, Catherine Peichel, Allison Roth, Natalie Steinel, Kristen Vlahiotis, Jesse Weber, Andrew Hendry, Rowan Barrett
+  summary: When animals are moved somewhere new, do they do best in places that resemble home? We introduced stickleback from eight source lakes into nine lakes in Alaska and followed which populations took hold. Some did well almost everywhere, which suggests that who you introduce can matter more than how closely the new lake matches the old one.
   tags: experimental stickleback alaska
   link: https://doi.org/10.1016/j.cub.2026.10.070
   pdf: https://drive.google.com/open?id=1Vouvlw_ZW7BGB6bW0zWKPqV4f-kNjNI7
@@ -40,6 +42,7 @@
   year: 2026
   journal: Canadian Journal of Zoology
   authors: Benjamin Sulser, Thomas Schiller, Lucas Eckert, Catherine Peichel
+  summary: Measuring fish from photographs is slow, especially when the photos are taken in the field under changing conditions. We built StickleSnake, a set of tools that uses machine learning to read labels, measure rulers, find the stickleback in a photo and mark key points on its body. We tested it on photos from our experiment in Alaska and found that it saves a lot of time and money when measuring many fish.
   tags: stickleback alaska
   link: https://doi.org/10.1139/cjz-2026-0075
 
@@ -47,6 +50,7 @@
   year: 2026
   journal: Canadian Journal of Zoology
   authors: Lucas Eckert, Rowan Barrett*, Andrew Hendry*, Sarah Sanderson*
+  summary: When a population passes through a bottleneck, it can change through natural selection, through chance, or both. We used computer simulations, inspired by a stickleback population that went through a severe drought, to explore how the two interact. We found that bottlenecks make extreme changes possible, but it can be hard to pin down the cause from a single event, and we suggest routes for further work.
   tags: stickleback haida-gwaii
   link: https://doi.org/10.1139/cjz-2026-0090
   pdf: https://drive.google.com/open?id=1xq1IF8IPMbt_JGYVZ2yX0Qq2EIO82491
@@ -55,6 +59,7 @@
   year: 2026
   journal: BioScience
   authors: Isaac Eckert, Lucas Eckert, Olivia Rahn, Cameron So, Simon Joly, Laura Pollock
+  summary: To protect plants, we need to know how their genetic diversity is changing, but those data are scarce. We asked whether the world’s herbarium collections of preserved plants could help fill the gap. We found that digitized specimens could cluster together to support around 162,000 measures of population genetic diversity and change, covering more than 41,000 species and the past 250 years.
   tags: macrogenetics plants
   link: https://doi.org/10.1093/biosci/biag048
   pdf: https://drive.google.com/open?id=1OKLfigLizmAFQ_2iUtYOnUcgCEGOd5GO
@@ -63,6 +68,7 @@
   year: 2026
   journal: Royal Botanic Gardens, Kew
   authors: Antonelli <em>et al.</em> (414 authors, including Lucas Eckert)
+  summary: This report from the Royal Botanic Gardens, Kew brings together work by more than 400 experts on how digitized plant and fungal specimens are changing research and conservation. We contributed to part of one chapter, on what DNA from herbarium specimens can tell us about the past and future of plant populations.
   tags: macrogenetics plants
   link: https://www.kew.org/science/state-of-the-worlds-plants-and-fungi
   pdf: https://drive.google.com/open?id=1N1vOxTr1M3wg8TzL2rNMrbFGUI25Yl3I
@@ -71,6 +77,7 @@
   year: 2026
   journal: American Naturalist
   authors: Daniel Bolnick, Lucas Eckert, Rowan Barrett, Emma Choi, Grant Haines, Andrew Hendry, Emily Kerns, Åsa Lind, Kathryn Milligan-McClellan, Catherine Peichel, Kristofer Sasser, Alice Thornton, Cole Wolf, Natalie Steinel, Jesse Weber
+  summary: Hosts and parasites shape each other’s evolution, but this is hard to see happening in nature. We tracked a tapeworm and an immune response to it for seven years in nine newly founded stickleback populations in Alaska. The new populations escaped the parasite at first, but infection and immunity then swung strongly from year to year, while both stayed fairly stable in the original lakes.
   tags: experimental stickleback alaska
   link: https://doi.org/10.1086/741682
   pdf: https://drive.google.com/open?id=19BHsfaRiuhMYTaPVGg7oIOSi7qSxW6Lm
@@ -79,6 +86,7 @@
   year: 2026
   journal: Freshwater Biology
   authors: Alexis Heckley, Rowan Barrett, Alison Bell, Daniel Bolnick, Francis Dinh, Lucas Eckert, Grant Haines, Catherine Peichel, Andrew Hendry, Kiyoko Gotanda
+  summary: When animals are released somewhere new, what predicts how far they go? We released stickleback from seven source lakes into one lake in Alaska, then compared fish caught at the release site with fish caught farthest from it. After a month, the fish that had gone farthest were actually less exploratory, but we no longer saw that pattern a year later.
   tags: experimental stickleback alaska
   link: https://doi.org/10.1111/fwb.70214
   pdf: https://drive.google.com/open?id=1aBgCxN0vE-Jd_eJXzBFrBdiHJafa7l-a
@@ -87,6 +95,7 @@
   year: 2026
   journal: Evolutionary Applications
   authors: Sarah Sanderson, Lucas Eckert, Rowan Barrett, Tom Reimchen, Andrew Hendry
+  summary: Rouge Lake in Haida Gwaii has an unusual stickleback population, listed as Special Concern in Canada, in which many fish have no bony plates along their sides. We compared fish from before and after a severe drought nearly dried up the lake in 2015. The population recovered in number, but fish without plates fell from 51% to 13%, showing that a population can survive a disaster but still lose what makes it unique.
   tags: stickleback haida-gwaii
   link: https://doi.org/10.1111/eva.70189
   pdf: https://drive.google.com/open?id=1Jd6K0ztVQB03cCGGAlSVV_VaXERVXoYZ
@@ -95,6 +104,7 @@
   year: 2026
   journal: Annals of Botany
   authors: Katherine Maunder, Kaitlyn Dawson, Lauryn Joslin, Lucas Eckert, Marlene Kraml, Chloë Dean-Moore, Christopher Eckert
+  summary: Dame’s rocket is a garden plant that has spread into the wild, with white, pink or purple flowers. We surveyed 136 wild stands in eastern Ontario, from urban to rural areas, over three generations. We found a wider mix of colours in urban areas, probably because of chance and repeated garden introductions, while purple became more common toward rural areas, perhaps because it once had an advantage there.
   tags: plants
   link: https://doi.org/10.1093/aob/mcag035
   pdf: https://drive.google.com/open?id=1uqzk7L5--XHQdFEQl4iQYc1I8yeRQ3sp
@@ -103,6 +113,7 @@
   year: 2026
   journal: New Phytologist
   authors: Lucas Eckert, Isaac Eckert, Olivia Rahn, Cameron So, Rowan Barrett
+  summary: The world’s herbaria hold roughly 406 million preserved plants, and most of the genetic information in them has never been used. We discuss how these collections could reveal how plants are responding to global change. We could use them to track genetic diversity over time, understand why populations disappear, find the genes involved in adaptation, and test how well we can predict genetic change.
   tags: macrogenetics plants
   link: https://doi.org/10.1111/nph.70454
   pdf: https://drive.google.com/open?id=1G7kzfxtD9b9FbbUQnTV0f-uvd32ygpZh
@@ -111,6 +122,7 @@
   year: 2025
   journal: BioControl
   authors: David Ensing, Tyler Nelson, Chandra Moffat, Lauryn Joslin, Lucas Eckert, Marlene Kraml, Christopher Eckert
+  summary: Invasive plants can thrive because they have left their natural enemies behind. While studying the invasive plant dame’s rocket, we discovered that something was eating many of its seeds, and we used DNA to identify it as a weevil first detected in North America in 2018. We found that the weevil greatly reduces how many seeds the plants produce, so it could help control the invasion, but we recommend more testing before anyone spreads it on purpose.
   tags: plants
   link: https://doi.org/10.1007/s10526-025-10338-w
   pdf: https://drive.google.com/open?id=1_Q3foVfh4pySpACGOKHpL8vMjsdNW1Tx
@@ -119,6 +131,7 @@
   year: 2025
   journal: Evolution
   authors: Lucas Eckert, Jessica Miller, John Fitzpatrick, Sigal Balshine, Benjamin Bolker
+  summary: Males of some fish species have extra reproductive glands, but it has been unclear why they evolved. We compared 607 species across the fish family tree and found that the glands evolved almost six times faster in groups where fathers care for the young. We found no sign that competition between the sperm of rival males, the other leading explanation, drove their evolution.
   link: https://doi.org/10.1093/evolut/qpaf062
   pdf: https://drive.google.com/open?id=1wpjfxc9vEkrroA5_bRAA_SZHE4wbCCKO
 
@@ -126,6 +139,7 @@
   year: 2025
   journal: International Journal of Plant Sciences
   authors: Kaitlyn Dawson, Katherine Maunder, Lucas Eckert, Marlene Kraml, Chloë Dean-Moore, Lauryn Joslin, Christopher Eckert
+  summary: Cities change where plants grow, which could also change how plant diseases spread. We checked about 38,000 dame’s rocket plants in 132 Ontario populations for the broken flower colours caused by turnip mosaic virus. We found that populations were more likely to be infected where there was more human activity, and that large populations in those areas were more likely to stay infected across generations.
   tags: plants
   link: https://doi.org/10.1086/737468
   pdf: https://drive.google.com/open?id=1JEXfgQI3FmEpprVfUaEvPyCWMxPDM-M9
@@ -134,6 +148,7 @@
   year: 2025
   journal: Behavioral Ecology and Sociobiology
   authors: Kevin Neumann, Lucas Eckert, Damaris Miranda, Andrew Kemp, Alison Bell
+  summary: Stickleback from similar habitats often evolve similar traits, but does that include how they behave in groups? We compared groups of fish from several bottom-feeding (benthic) and open-water (limnetic) populations under the same conditions. We found that populations differed in how tightly they grouped, but habitat type did not explain it, even though it did predict their body shape and how quickly they left shelter.
   tags: divergence stickleback
   link: https://doi.org/10.1007/s00265-025-03599-z
   pdf: https://drive.google.com/open?id=13wNRsVbzmKbBkBi3lXoBZiZiz1Ipe5Y6
@@ -142,5 +157,6 @@
   year: 2023
   journal: Fisheries Research
   authors: Caitlyn Synyshyn, Lucas Eckert, Adrienne McLean, Megan Cyr, Sigal Balshine
+  summary: Researchers often catch fish with minnow traps, but the exact model of trap is easily overlooked. We compared two models, one silver and one black, for catching the invasive round goby. We caught about twice as many fish in the silver traps, not because of their colour, but because fish escaped from the black ones far more easily.
   link: https://doi.org/10.1016/j.fishres.2022.106524
   pdf: https://drive.google.com/open?id=1pnihrtpBHKZ5kC1muThHEH7ur5nemM_Y

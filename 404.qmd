@@ -1,0 +1,32 @@
+---
+pagetitle: "Page not found"
+page-layout: custom
+body-classes: home not-found
+search: false
+# The same animated lake as the homepage
+include-after-body: home/scripts.html
+---
+
+:::::: {.lake}
+```{=html}
+<canvas class="lake-water" aria-hidden="true"></canvas>
+```
+
+::::: {.lake-intro}
+:::: {.lake-text}
+# Wrong stream
+
+::: {.lake-role}
+Page not found
+:::
+
+Even stickleback get lost sometimes.
+
+[Swim home [→]{.arrow aria-hidden="true"}](index.qmd){.learn-more}
+::::
+:::::
+
+```{=html}
+<canvas class="lake-front" aria-hidden="true"></canvas>
+```
+::::::

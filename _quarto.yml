@@ -12,7 +12,6 @@ website:
   navbar:
     logo: shared/logo.png
     logo-alt: "Cartoon stickleback head"
-    logo-href: /pond/index.html  # the fish badge opens the stickleback game
     pinned: true  # keeps the menu visible while scrolling
     collapse-below: lg
     search: false

@@ -1,5 +1,6 @@
 ---
 pagetitle: "Publications"
+description-meta: "Papers by Lucas Eckert on evolution, ecology and genomics, with PDFs and short plain-language summaries."
 page-layout: custom
 body-classes: lake-50
 image: hero-publications.jpg

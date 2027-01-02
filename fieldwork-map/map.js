@@ -243,6 +243,7 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
 
   // A lake's photos come from the photo and fish_photo columns in lakes.csv, with a placeholder until there is one.
   // Without a fish photo, nothing is shown. Haida Gwaii ponds and streams without a photo borrow their source lake's, with a caption.
+  // The photo_caption column sets a caption of your own.
   // Fish photos saved as .png are cutouts with a transparent background, shown without a frame.
   // A .mp4 plays as a silent loop, and needs a still image with the same name ending in .jpg.
   const picture = (file, kind, alt, text) => file.endsWith(".mp4")
@@ -267,14 +268,15 @@ maplibregl.setWorkerUrl(new URL("./maplibre/maplibre-gl-worker.js", import.meta.
     const type = lake.flow ? `${lake.flow === "inlet" ? "Inlet" : "Outlet"} stream` : lake.role === "source" ? "Source lake" : region === "Alaska" ? "Introduction lake" : "Introduction pond";
     const place = { "Kenai": "Kenai Peninsula", "Mat-Su": "Matanuska-Susitna" }[lake.area] ?? region;
     const pictured = !lake.photo && lake.system && lakes.find((l) => l.system === lake.system && l.role === "source") || lake;
+    const caption = pictured.photo_caption || (pictured === lake ? "" : `${pictured.name} (source lake)`);
     const ecotype = lake.ecotype === "both" ? "Benthic and limnetic" : lake.ecotype[0].toUpperCase() + lake.ecotype.slice(1);
     panel.innerHTML = `<button type="button" class="fw-back" data-back>← All lakes</button>
       <h2>${esc(lake.name)}</h2>
       <dl><dt>Type</dt><dd>${type}</dd>
         <dt>Region</dt><dd>${place}</dd>
         ${region === "Alaska" ? `<dt>Ecotype</dt><dd>${ecotype}</dd>` : ""}</dl>
-      ${picture(pictured.photo, "", pictured.name, "Lake photo")}
-      ${pictured === lake ? "" : `<p class="fw-small fw-caption">${esc(pictured.name)} (source lake)</p>`}
+      ${picture(pictured.photo, "", caption || pictured.name, "Lake photo")}
+      ${caption && `<p class="fw-small fw-caption">${esc(caption)}</p>`}
       ${lake.fish_photo && picture(lake.fish_photo, lake.fish_photo.endsWith(".png") ? "cutout" : "of-fish", `Stickleback from ${lake.name}`)}`;
   };
 

@@ -1,5 +1,6 @@
 ---
 pagetitle: "Lucas Eckert"
+description-meta: "Lucas Eckert is a PhD candidate at McGill University who studies natural selection in the wild and how organisms adapt to new and changing environments."
 page-layout: custom
 body-classes: home
 image: home/hero-moss.jpg

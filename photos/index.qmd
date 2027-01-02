@@ -1,5 +1,6 @@
 ---
 pagetitle: "Photos"
+description-meta: "Lucas Eckert's photos of birds, other wildlife and fieldwork."
 page-layout: custom
 body-classes: lake-100
 image: headers/fieldwork.jpg
