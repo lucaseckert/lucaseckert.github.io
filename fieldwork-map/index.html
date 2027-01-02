@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="An interactive map of threespine stickleback introductions in Alaska and Haida Gwaii, showing where each population came from and where it went.">
 
 <title>Stickleback Introductions – Lucas Eckert</title>
 <style>
@@ -46,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bbbc6a940f807e7d85f0377b0406d6ab.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-26997c525634b14e3d5a42f664eaaa28.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,7 +75,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<meta name="robots" content="noindex">
 <link rel="stylesheet" href="maplibre/maplibre-gl.css">
 
 
@@ -92,11 +92,11 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="../pond/index.html" class="navbar-brand navbar-brand-logo">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
     <img src="../shared/logo.png" alt="Cartoon stickleback head" class="navbar-logo light-content">
     <img src="../shared/logo.png" alt="Cartoon stickleback head" class="navbar-logo dark-content">
     </a>
-    <a class="navbar-brand" href="../pond/index.html">
+    <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Lucas Eckert</span>
     </a>
   </div>
@@ -178,13 +178,6 @@ ul.task-list li input[type="checkbox"] {
   };
   addEventListener("scroll", mark, { passive: true });
   mark();
-})();
-
-// The fish badge opens the game (logo-href in _quarto.yml), but the name beside it goes to the homepage.
-// Quarto gives both the same link, so the name copies the one from the Home menu item.
-(() => {
-  const name = document.querySelector(".navbar-title")?.closest("a"), home = document.querySelector(".navbar-nav .nav-link");
-  if (name && home) name.href = home.href;
 })();
 
 // Draws the weeds in the thin lake headers, swaying as on the homepage. The bluer the lake, the shorter they are.

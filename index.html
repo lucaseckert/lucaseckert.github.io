@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Lucas Eckert is a PhD candidate at McGill University who studies natural selection in the wild and how organisms adapt to new and changing environments.">
 
 <title>Lucas Eckert</title>
 <style>
@@ -46,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-bbbc6a940f807e7d85f0377b0406d6ab.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-26997c525634b14e3d5a42f664eaaa28.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -90,11 +91,11 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./pond/index.html" class="navbar-brand navbar-brand-logo">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
     <img src="./shared/logo.png" alt="Cartoon stickleback head" class="navbar-logo light-content">
     <img src="./shared/logo.png" alt="Cartoon stickleback head" class="navbar-logo dark-content">
     </a>
-    <a class="navbar-brand" href="./pond/index.html">
+    <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Lucas Eckert</span>
     </a>
   </div>
@@ -179,13 +180,6 @@ ul.task-list li input[type="checkbox"] {
   };
   addEventListener("scroll", mark, { passive: true });
   mark();
-})();
-
-// The fish badge opens the game (logo-href in _quarto.yml), but the name beside it goes to the homepage.
-// Quarto gives both the same link, so the name copies the one from the Home menu item.
-(() => {
-  const name = document.querySelector(".navbar-title")?.closest("a"), home = document.querySelector(".navbar-nav .nav-link");
-  if (name && home) name.href = home.href;
 })();
 
 // Draws the weeds in the thin lake headers, swaying as on the homepage. The bluer the lake, the shorter they are.
@@ -285,6 +279,7 @@ addEventListener("DOMContentLoaded", () => {
 <script>
 // The homepage lake. It very gradually changes from shallow, green and weedy to deep, blue and open, then back again.
 // Fish swim across, every second one in front of the text and photo, and each new one suits the lake as it is then: benthic when it is green, limnetic when it is blue.
+// About once a minute a male with a red throat swims by. Clicking him opens the stickleback game in pond/.
 (() => {
   const FADE = 45; // Seconds to change from green to blue, and the same again to change back
   const canvas = document.querySelector(".lake-water");
@@ -353,7 +348,7 @@ addEventListener("DOMContentLoaded", () => {
   // The skinniest of every four neighbouring weeds grows in front of the credit in the corner (every eight on phones, where they are closer together)
   const credit = lake.querySelector(".lake-credit"), ordered = [...weeds].sort((a, b) => a.x - b.x);
   for (let i = 0; i < ordered.length; i += 4) ordered.slice(i, i + 4).reduce((a, b) => b.width < a.width ? b : a).inFront = i % 8 ? "wide" : "always";
-  let W, H, time = 0, last = 0, change = 0, fish = [], lanes = [], arrivals = 0;
+  let W, H, time = 0, last = 0, change = 0, fish = [], lanes = [], arrivals = 0, male = null, maleDue = 12 + Math.random() * 12;
 
   // Fish keep to lanes above and below the paragraphs, so they don't swim through the small text
   const fit = () => {
@@ -368,6 +363,7 @@ addEventListener("DOMContentLoaded", () => {
     for (let y = W < 768 ? to : 60; y < H - 45; y += 38) if (y < from || y > to) lanes.push(y);
     if (!lanes.length) lanes = [H - 60];
     for (const f of fish) if (!lanes.includes(f.y)) f.y = lanes.reduce((a, b) => Math.abs(b - f.y) < Math.abs(a - f.y) ? b : a);
+    if (male && calm.matches) male.x = W * 0.72;
   };
 
   const arrive = (x) => {
@@ -379,6 +375,21 @@ addEventListener("DOMContentLoaded", () => {
     const hue = Math.min(1, Math.max(0, change + (Math.random() - 0.5) * 0.16));
     return { inFront: arrivals++ % 2 === 1, x: x ?? (away > 0 ? -length : W + length), y, away, length, hue, speed: (W < 768 ? 26 : 42) + Math.random() * 24, phase: Math.random() * 6, stroke: Math.random(), rate: 0.95 + Math.random() * 0.3, strokes: 1 + Math.floor(Math.random() * 5), glide: 0, pace: 1, bob: Math.random() * 6, wait: x === undefined ? Math.random() * 5 : 0 };
   };
+
+  // The red-throated male, always in front so he can be seen and clicked. If the lake is kept still, he waits in it
+  const MALE_EVERY = 60; // Seconds between visits
+  const sendMale = () => {
+    male = { ...arrive(calm.matches ? W * 0.72 : undefined), male: true, inFront: true, wait: 0 };
+    maleDue = time + MALE_EVERY * (0.85 + Math.random() * 0.3);
+    fish.push(male);
+  };
+  const height = (f) => f.y + Math.sin(time * 0.5 + f.bob) * 9;
+  lake.addEventListener("click", (event) => {
+    if (!male || event.target.closest("a")) return;
+    const box = lake.getBoundingClientRect();
+    // A generous area around him, as he is moving and fingers are wide
+    if (Math.abs(event.clientX - box.left - male.x) < male.length * 0.6 + 12 && Math.abs(event.clientY - box.top - height(male)) < 34) location.href = "/pond/index.html";
+  });
 
   // Stickleback mostly row with their pectoral fins and barely use their tails. Each stroke brings the fin forward, then
   // pulls it back quickly, which pushes the fish forward before it slows again. Every few strokes it glides for a moment.
@@ -426,7 +437,7 @@ addEventListener("DOMContentLoaded", () => {
     over.restore();
     for (const f of fish) if (f.wait <= 0) {
       const rise = Math.cos(time * 0.5 + f.bob) * 0.07;
-      drawStickleback(f.inFront ? over : c, { x: f.x, y: f.y + Math.sin(time * 0.5 + f.bob) * 9, length: f.length, angle: f.away > 0 ? rise : Math.PI - rise, phase: f.phase, beat: 0.28, open: spread(f), flat: feather(f), hue: f.hue, deep: 1.25 - f.hue * 0.42, plates: 0.3 + f.hue * 0.4 });
+      drawStickleback(f.inFront ? over : c, { x: f.x, y: height(f), length: f.length, angle: f.away > 0 ? rise : Math.PI - rise, phase: f.phase, beat: 0.28, open: spread(f), flat: feather(f), hue: f.hue, red: f.male ? 0.95 : 0, deep: 1.25 - f.hue * 0.42, plates: 0.3 + f.hue * 0.4 });
     }
   };
 
@@ -439,8 +450,13 @@ addEventListener("DOMContentLoaded", () => {
     fish.forEach((f, i) => {
       if (f.wait > 0) { f.wait -= step; return; }
       swim(f, step);
-      if (f.away > 0 ? f.x > W + f.length : f.x < -f.length) fish[i] = arrive();
+      if (f.away > 0 ? f.x > W + f.length : f.x < -f.length) {
+        if (f.male) male = null;
+        else fish[i] = arrive();
+      }
     });
+    fish = fish.filter((f) => !f.male || f === male);
+    if (!male && time > maleDue) sendMale();
     draw();
     requestAnimationFrame(frame);
   };
@@ -449,7 +465,7 @@ addEventListener("DOMContentLoaded", () => {
   const COUNT = W < 768 ? 3 : 6;
   for (let i = 0; i < COUNT; i++) fish.push(arrive((i + 0.2 + Math.random() * 0.6) / COUNT * W));
   new ResizeObserver(() => { fit(); draw(); }).observe(lake);
-  const start = () => { last = performance.now(); draw(); if (!calm.matches) requestAnimationFrame(frame); };
+  const start = () => { if (calm.matches && !male) sendMale(); last = performance.now(); draw(); if (!calm.matches) requestAnimationFrame(frame); };
   calm.addEventListener("change", start);
   start();
 })();
