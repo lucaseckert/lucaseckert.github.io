@@ -13,7 +13,7 @@ include-after-body: home/scripts.html
 
 ::::: {.lake-intro}
 ::: {.portrait}
-![](home/lucas-eckert.jpg){.nolightbox fig-alt="Lucas Eckert on a grassy hillside above the sea"}
+![](home/lucas-eckert.jpg){fig-alt="Lucas Eckert on a grassy hillside above the sea"}
 :::
 
 :::: {.lake-text}
@@ -30,6 +30,10 @@ I study the causes and consequences of natural selection in the wild, including 
 [Learn more [→]{.arrow aria-hidden="true"}](research/index.qmd){.learn-more}
 ::::
 :::::
+
+::: {.lake-credit}
+Original illustrations by me, animated by Claude
+:::
 
 ```{=html}
 <canvas class="lake-front" aria-hidden="true"></canvas>

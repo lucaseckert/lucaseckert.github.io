@@ -16,19 +16,14 @@
   h2 { margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.25; text-wrap: balance; }
   p { margin: 0; }
 }
-// Links to papers stand out from the text as small buttons
+// Links to papers are bold and underlined, and wrap with the text
 #quarto-content .highlight-text p a:not(.map-button) {
-  padding: 0.1rem 0.6rem;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  @media (min-width: 400px) { white-space: nowrap; } // Kept on one line where there is room
-  border-radius: 999px;
-  background: #ededea;
   color: $olive;
   font-weight: 700;
-  text-decoration: none;
-  transition: background 0.2s, color 0.2s;
-  &:hover, &:focus-visible { background: $olive; color: #fff; }
+  text-decoration: underline 2px rgba($olive, 0.4);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s;
+  &:hover, &:focus-visible { text-decoration-color: $olive; }
 }
 
 .figures {
@@ -52,10 +47,8 @@
 
 // Button that links to the fieldwork map
 #quarto-content .map-button {
-  display: block;
-  width: fit-content;
-  margin-top: 0.6rem;
-  padding: 0.15rem 1rem;
+  display: inline-block; // Follows the text if there is room, otherwise moves to the next line
+  padding: 0 0.8rem;
   border-radius: 999px;
   background: #ededea;
   color: $olive;

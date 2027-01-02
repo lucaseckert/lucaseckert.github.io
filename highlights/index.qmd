@@ -3,7 +3,6 @@ pagetitle: "Highlights"
 page-layout: custom
 body-classes: lake-25
 image: hero-highlights.jpg
-lightbox: true  # Click a figure to enlarge it
 ---
 
 :::: {.hero .lake-bar}
@@ -15,10 +14,10 @@ lightbox: true  # Click a figure to enlarge it
 :::::: {.topics .content-band}
 
 ::::: {.highlight}
-:::: {.figures}
+:::: {.figures style="--columns: 1.91fr 1.56fr"}
 ![](images/success-design.png){fig-alt="Benthic and limnetic source lakes, and the lakes their fish were moved to"}
 
-![](images/success-results.png){fig-alt="Charts for nine lakes showing how the proportion of each source population changed over two years"}
+![](images/success-results.png){fig-alt="Charts for eight lakes showing how the proportion of each source population changed over two years"}
 ::::
 
 ::: {.highlight-text}
@@ -29,10 +28,10 @@ Using a replicated whole-lake transplant experiment with stickleback on the Kena
 :::::
 
 ::::: {.highlight}
-:::: {.figures style="--columns: 1.06fr 3.33fr"}
+:::: {.figures style="--columns: 1.06fr 2.47fr"}
 ![](images/hybrids-design.png){fig-alt="Which source populations were introduced to which lakes"}
 
-![](images/hybrids-results.png){fig-alt="Inbreeding coefficients for each recipient lake and source population, with negative values in several lakes showing more hybrids than expected"}
+![](images/hybrids-results.png){fig-alt="Inbreeding coefficients for each recipient lake, with negative values in several lakes showing more hybrids than expected"}
 ::::
 
 ::: {.highlight-text}
@@ -43,22 +42,22 @@ Again using our replicated whole-lake transplant experiment, we tested how diver
 :::::
 
 ::::: {.highlight}
-![](images/herbarium.jpg){fig-alt="Digitized herbarium specimens are grouped by place and year into populations, and mapped around the world"}
+![](images/herbarium.jpg){fig-alt="A digitized herbarium specimen and where it was collected, beside world maps of the number of plant populations that could be studied"}
 
 ::: {.highlight-text}
 ## Using herbarium collections to study genetic change
 
-In a fun side project, we explored the extent to which our vast herbarium collections could be used to understand the genetic state of plant populations globally. By clustering specimens in space and time, we show that digitized collections could support around 162,000 measures of genetic diversity and change, covering more than 41,000 species and the past 250 years [Eckert *et al.* 2026. BioScience](https://doi.org/10.1093/biosci/biag048), and we discuss how such genetic data can be used to monitor genetic change and understand adaptive responses to global change. [Eckert *et al.* 2026. New Phyt](https://doi.org/10.1111/nph.70454)
+In a fun side project, we explored the extent to which our vast herbarium collections could be used to understand the genetic state of plant populations globally. By clustering specimens in space and time, we show that digitized collections could support around 162,000 measures of genetic diversity and change, covering more than 41,000 species and the past 250 years ([Eckert *et al.* 2026. BioScience](https://doi.org/10.1093/biosci/biag048)), and we discuss how such genetic data can be used to monitor genetic change and understand adaptive responses to global change. [Eckert *et al.* 2026. New Phyt](https://doi.org/10.1111/nph.70454)
 :::
 :::::
 
 ::::: {.highlight}
-![](images/rouge-lake.jpg){fig-alt="Photos of Rouge Lake, its location on Haida Gwaii, stickleback with and without lateral plates, and a chart of plate counts before and after the drought"}
+![](images/rouge-lake.jpg){fig-alt="Location of Rouge Lake on Haida Gwaii, stickleback with and without lateral plates, and a chart of plate counts before and after the drought"}
 
 ::: {.highlight-text}
 ## Loss of unique traits
 
-Rouge Lake in Haida Gwaii contains a population of stickleback listed as Special Concern by COSEWIC due to several evolutionarily unique traits, including the absence of lateral plates in many fish. However, we show that a severe drought in 2015 caused a dramatic population decline and phenotypic change in many traits, including an increase in lateral plates, raising questions about the status and protection of the population. [Sanderson *et al.* 2026. Evol Appl](https://doi.org/10.1111/eva.70189) This work also inspired a perspective piece on how selection and drift interact during bottlenecks to produce phenotypic change. [Eckert *et al.* 2026. Can J Zool](https://doi.org/10.1139/cjz-2026-0090)
+Rouge Lake in Haida Gwaii contains a population of stickleback listed as Special Concern by COSEWIC due to several evolutionarily unique traits, including the absence of lateral plates in many fish. However, we show that a severe drought in 2015 caused a dramatic population decline and phenotypic change in many traits, including an increase in lateral plates, raising questions about the status and protection of the population. [Sanderson *et al.* 2026. Evol Appl](https://doi.org/10.1111/eva.70189). This work also inspired a perspective piece on how selection and drift interact during bottlenecks to produce phenotypic change. [Eckert *et al.* 2026. Can J Zool](https://doi.org/10.1139/cjz-2026-0090)
 :::
 :::::
 
@@ -74,7 +73,7 @@ Rouge Lake in Haida Gwaii contains a population of stickleback listed as Special
 ::: {.highlight-text}
 ## Fieldwork in Alaska
 
-Much of my PhD makes use of a large-scale transplant experiment we are running in Alaska. In 2019, we introduced populations of stickleback to nine natural, but fishless, lakes on the Kenai Peninsula to rehabilitate those ecosystems, and we're using this as an opportunity to track the evolutionary responses of these populations to those new environments. [Alaska Project Website](https://alaskastickleback.com/) [Explore the map [→]{.arrow aria-hidden="true"}](../fieldwork-map/index.qmd){.map-button}
+Much of my PhD makes use of a large-scale transplant experiment we are running in Alaska. In 2019, we introduced populations of stickleback to nine natural, but fishless, lakes on the Kenai Peninsula to rehabilitate those ecosystems, and we're using this as an opportunity to track the evolutionary responses of these populations to those new environments. [Explore the map [→]{.arrow aria-hidden="true"}](../fieldwork-map/index.qmd){.map-button}
 :::
 :::::
 
