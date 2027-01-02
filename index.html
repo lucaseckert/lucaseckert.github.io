@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6888943909a5b102fa3a6baa8c00a375.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-bbbc6a940f807e7d85f0377b0406d6ab.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -147,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
 <canvas class="lake-water" aria-hidden="true"></canvas>
 <div class="lake-intro">
 <div class="portrait">
-<p><img src="home/lucas-eckert.jpg" class="nolightbox img-fluid" alt="Lucas Eckert on a grassy hillside above the sea"></p>
+<p><img src="home/lucas-eckert.jpg" class="img-fluid" alt="Lucas Eckert on a grassy hillside above the sea"></p>
 </div>
 <section id="lucas-eckert" class="level1 lake-text">
 <h1>Lucas Eckert</h1>
@@ -158,6 +158,9 @@ ul.task-list li input[type="checkbox"] {
 <p>I study the causes and consequences of natural selection in the wild, including how organisms adapt to new and changing environments and the patterns of divergence that result from this adaptation.</p>
 <p><a href="./research/index.html" class="learn-more">Learn more <span class="arrow" aria-hidden="true">→</span></a></p>
 </section>
+</div>
+<div class="lake-credit">
+<p>Original illustrations by me, animated by Claude</p>
 </div>
 <canvas class="lake-front" aria-hidden="true"></canvas>
 </div>
@@ -297,7 +300,8 @@ addEventListener("DOMContentLoaded", () => {
   const at = (l, t) => { let i = 0; while (i < T.length - 2 && t > T[i + 1]) i++; const u = (t - T[i]) / (T[i + 1] - T[i]), s = u * u * (3 - 2 * u); return l[i] + (l[i + 1] - l[i]) * (u * .5 + s * .5); };
   const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join()})`; };
   // x, y is the middle of the fish; angle is the heading; phase drives the tail beat
-  const drawStickleback = (c, { x, y, length: L, angle = 0, phase = 0, beat = 1, deep = 1, hue = 0, red = 0, plates = .7, alpha = 1, detail = L > 46 }) => {
+  // open is how far the pectoral fin (on the side, behind the gills) is swung: 0 folded back, 1 reaching forward. flat turns it edge-on, as when an oar is brought forward
+  const drawStickleback = (c, { x, y, length: L, angle = 0, phase = 0, beat = 1, open = 0, flat = 0, deep = 1, hue = 0, red = 0, plates = .7, alpha = 1, detail = L > 46 }) => {
     c.save(); c.translate(x, y); c.rotate(angle); if (Math.cos(angle) < 0) c.scale(1, -1); c.scale(L, L); c.globalAlpha *= alpha; c.lineJoin = c.lineCap = "round";
     const back = mix("#4b4a1c", "#2c4a63", hue), side = mix("#8d8a4e", "#7fa3b5", hue), belly = mix("#e6dfb4", "#e9f0ee", hue), line = mix("#2b2b10", "#1b2f40", hue), fin = mix("#a7a160", "#9dbccb", hue);
     // Fish beat their tails from side to side, which from here is towards and away from us. So the body
@@ -329,7 +333,12 @@ addEventListener("DOMContentLoaded", () => {
       c.restore();
       c.strokeStyle = line; c.lineWidth = .007; c.beginPath(); c.arc(.315, .005, .066 * Math.sqrt(deep), 1.75, 4.45); c.stroke(); // Gill cover
       c.lineWidth = .009; path([[.497, .006], [.475, .02], [.462, .024]]); c.stroke(); // Mouth
-      c.fillStyle = fin; c.globalAlpha = alpha * .9; const f = Math.sin(phase * .9) * .018; c.beginPath(); c.moveTo(.2, .012); c.quadraticCurveTo(.14, -.03 + f, .095, .005 + f); c.quadraticCurveTo(.095, .05 + f, .2, .045); c.fill(); c.globalAlpha = alpha;
+      // Pectoral fin: rows fore and aft. It swings out towards us, so it looks shorter in the middle of the stroke
+      c.save(); c.translate(.2, .03);
+      const swing = .2 + 1.55 * open, reach = -.15 * Math.cos(swing), out = Math.sin(swing), drop = .012 + .022 * out, wide = (.03 + .016 * out) * (1 - .55 * flat), round = reach * 1.17;
+      c.fillStyle = fin; c.globalAlpha = alpha * .92; c.beginPath(); c.moveTo(0, -.012); c.quadraticCurveTo(reach * .55, drop * .5 - wide, reach, drop - wide); c.quadraticCurveTo(round, drop - wide * .5, round, drop); c.quadraticCurveTo(round, drop + wide * .5, reach, drop + wide); c.quadraticCurveTo(reach * .55, drop * .5 + wide, 0, .012); c.closePath(); c.fill();
+      c.strokeStyle = line; c.lineWidth = .004; c.globalAlpha = alpha * .4; c.stroke(); for (const k of [-.5, 0, .5]) { c.beginPath(); c.moveTo(0, k * .012); c.lineTo(reach, drop + k * wide); c.stroke(); }
+      c.restore();
     }
     // Eye
     const e = [.392, -.014 * deep]; c.fillStyle = line; c.beginPath(); c.arc(...e, .036, 0, 7); c.fill(); c.fillStyle = red > .3 ? "#7fd0d8" : mix("#ece3b8", "#dfeaf0", hue); c.beginPath(); c.arc(...e, .03, 0, 7); c.fill(); c.fillStyle = "#0b0d0b"; c.beginPath(); c.arc(...e, .0185, 0, 7); c.fill();
@@ -341,6 +350,9 @@ addEventListener("DOMContentLoaded", () => {
   const SHALLOW = ["#66762f", "#4e6129", "#2b3713"], DEEP = ["#286f9a", "#14507c", "#06203c"]; // Top, middle, bottom
   const WEEDS = ["#4a6124", "#3a4e1c", "#5d7030"];
   const weeds = Array.from({ length: 44 }, (_, i) => ({ x: (i * 0.618) % 1, height: 0.16 + Math.random() * 0.36, width: 3 + Math.random() * 5, sway: Math.random() * 6, colour: WEEDS[i % 3] }));
+  // The skinniest of every four neighbouring weeds grows in front of the credit in the corner (every eight on phones, where they are closer together)
+  const credit = lake.querySelector(".lake-credit"), ordered = [...weeds].sort((a, b) => a.x - b.x);
+  for (let i = 0; i < ordered.length; i += 4) ordered.slice(i, i + 4).reduce((a, b) => b.width < a.width ? b : a).inFront = i % 8 ? "wide" : "always";
   let W, H, time = 0, last = 0, change = 0, fish = [], lanes = [], arrivals = 0;
 
   // Fish keep to lanes above and below the paragraphs, so they don't swim through the small text
@@ -365,7 +377,26 @@ addEventListener("DOMContentLoaded", () => {
     const y = Array.from({ length: 4 }, () => lanes[Math.floor(Math.random() * lanes.length)]).reduce((a, b) => gap(b) > gap(a) ? b : a);
     const length = (W < 768 ? 64 : 92) + size * (W < 768 ? 34 : 66);
     const hue = Math.min(1, Math.max(0, change + (Math.random() - 0.5) * 0.16));
-    return { inFront: arrivals++ % 2 === 1, x: x ?? (away > 0 ? -length : W + length), y, away, length, hue, speed: (W < 768 ? 26 : 42) + Math.random() * 24, phase: Math.random() * 6, bob: Math.random() * 6, wait: x === undefined ? Math.random() * 5 : 0 };
+    return { inFront: arrivals++ % 2 === 1, x: x ?? (away > 0 ? -length : W + length), y, away, length, hue, speed: (W < 768 ? 26 : 42) + Math.random() * 24, phase: Math.random() * 6, stroke: Math.random(), rate: 0.95 + Math.random() * 0.3, strokes: 1 + Math.floor(Math.random() * 5), glide: 0, pace: 1, bob: Math.random() * 6, wait: x === undefined ? Math.random() * 5 : 0 };
+  };
+
+  // Stickleback mostly row with their pectoral fins and barely use their tails. Each stroke brings the fin forward, then
+  // pulls it back quickly, which pushes the fish forward before it slows again. Every few strokes it glides for a moment.
+  const OPENING = 0.58; // Share of each stroke spent bringing the fin forward
+  const ease = (u) => u * u * (3 - 2 * u);
+  const spread = (f) => f.glide > 0 ? 0 : f.stroke < OPENING ? ease(f.stroke / OPENING) : 1 - ease((f.stroke - OPENING) / (1 - OPENING));
+  const feather = (f) => f.glide > 0 || f.stroke > OPENING ? 0 : Math.sin(f.stroke / OPENING * Math.PI);
+  const swim = (f, step) => {
+    let push = 0;
+    if (f.glide > 0) f.glide -= step;
+    else {
+      if (f.stroke > OPENING) push = Math.sin((f.stroke - OPENING) / (1 - OPENING) * Math.PI);
+      f.stroke += step * f.rate;
+      if (f.stroke >= 1) { f.stroke = 0; if (--f.strokes <= 0) { f.strokes = 3 + Math.floor(Math.random() * 4); f.glide = 0.25 + Math.random() * 0.45; } }
+    }
+    f.pace += (push * 4.3 - f.pace) * (1 - Math.exp(-1 * step)); // 1 is the fish's usual speed
+    f.x += f.away * f.speed * f.pace * step;
+    f.phase += step * (1.8 + f.pace * 1.6);
   };
 
   const draw = () => {
@@ -374,20 +405,28 @@ addEventListener("DOMContentLoaded", () => {
     c.fillStyle = sky;
     c.fillRect(0, 0, W, H);
     over.clearRect(0, 0, W, H);
-    c.lineCap = "round";
+    c.lineCap = over.lineCap = "round";
+    // Weeds are only drawn in front where the credit is, so they stay behind the other text and the photo
+    over.save();
+    over.beginPath();
+    if (credit) over.rect(credit.offsetLeft - 4, credit.offsetTop - 4, credit.offsetWidth + 8, credit.offsetHeight + 8);
+    over.clip();
     for (const w of weeds) {
       const h = w.height * H * (1 - change), x = w.x * W, lean = Math.sin(time * 0.7 + w.sway) * h * 0.06;
       if (h < 1) continue;
-      c.strokeStyle = w.colour;
-      c.lineWidth = w.width * Math.min(1, 0.3 + h / 160);
-      c.beginPath();
-      c.moveTo(x, H + 8);
-      c.bezierCurveTo(x + h * 0.04, H + 8 - h * 0.35, x - h * 0.06, H + 8 - h * 0.7, x + lean, H + 8 - h);
-      c.stroke();
+      for (const layer of w.inFront === "always" || (w.inFront && W >= 768) ? [c, over] : [c]) {
+        layer.strokeStyle = w.colour;
+        layer.lineWidth = w.width * Math.min(1, 0.3 + h / 160);
+        layer.beginPath();
+        layer.moveTo(x, H + 8);
+        layer.bezierCurveTo(x + h * 0.04, H + 8 - h * 0.35, x - h * 0.06, H + 8 - h * 0.7, x + lean, H + 8 - h);
+        layer.stroke();
+      }
     }
+    over.restore();
     for (const f of fish) if (f.wait <= 0) {
       const rise = Math.cos(time * 0.5 + f.bob) * 0.07;
-      drawStickleback(f.inFront ? over : c, { x: f.x, y: f.y + Math.sin(time * 0.5 + f.bob) * 9, length: f.length, angle: f.away > 0 ? rise : Math.PI - rise, phase: f.phase, beat: 0.9, hue: f.hue, deep: 1.25 - f.hue * 0.42, plates: 0.3 + f.hue * 0.4 });
+      drawStickleback(f.inFront ? over : c, { x: f.x, y: f.y + Math.sin(time * 0.5 + f.bob) * 9, length: f.length, angle: f.away > 0 ? rise : Math.PI - rise, phase: f.phase, beat: 0.28, open: spread(f), flat: feather(f), hue: f.hue, deep: 1.25 - f.hue * 0.42, plates: 0.3 + f.hue * 0.4 });
     }
   };
 
@@ -399,8 +438,7 @@ addEventListener("DOMContentLoaded", () => {
     change = (1 - Math.cos(time / FADE * Math.PI)) / 2;
     fish.forEach((f, i) => {
       if (f.wait > 0) { f.wait -= step; return; }
-      f.x += f.away * f.speed * step;
-      f.phase += step * (2.6 + f.speed * 0.055);
+      swim(f, step);
       if (f.away > 0 ? f.x > W + f.length : f.x < -f.length) fish[i] = arrive();
     });
     draw();
