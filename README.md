@@ -17,6 +17,7 @@ Each page has its own folder holding its text, photos, styles and scripts.
 | `fieldwork-map/` | Stickleback Introductions map (not in the menu): lakes, introductions and timeline are spreadsheets in `data/`, the fish video shown for Hope Lake is in `header/` |
 | `pond/` | Hidden stickleback game, opened by clicking the red-throated male that swims across the homepage lake (and the error page) about once a minute: page in `index.html`, controls and camera in `game.js`, fish in `fish.js`, plants and rocks in `scenery.js`, minnow trap in `trap.js`, light and water in `water.js`. Drawn with the three.js library |
 | `shared/` | Used on every page: logo, footer icons, main styles and scripts |
+| `CNAME` | The site's address, lucaseckert.ca, for GitHub Pages (has to stay at the top level) |
 | `_quarto.yml` | Site settings: menu, footer |
 
 `fieldwork-map/maplibre/` is the [MapLibre](https://maplibre.org) map library and shouldn't need editing. Files starting with `_` aren't turned into pages.
